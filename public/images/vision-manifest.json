@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-27T17:17:06.198Z",
+  "assets": {
+    "/images/a-bizarre-run-contact.png": {
+      "path": "/images/a-bizarre-run-contact.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person's hand types on a black keyboard next to a black smartphone lying on a white desk.",
+      "subjectTags": [
+        "keyboard",
+        "typing",
+        "hand",
+        "smartphone",
+        "desk",
+        "office"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T17:17:06.198Z",
+      "sourceEtag": "bb56998af3c994a1611951836a47916d"
+    },
+    "/images/a-bizarre-run-dust-band.png": {
+      "path": "/images/a-bizarre-run-dust-band.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A sandy dirt track winds through low desert scrub at dusk, with two people walking along it and several vehicles parked in the distance.",
+      "subjectTags": [
+        "desert",
+        "dirt-track",
+        "dusk",
+        "people",
+        "vehicles",
+        "scrub"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T17:17:06.198Z",
+      "sourceEtag": "c16ea679f72f1ce9ff211b7137d37a3b"
+    },
+    "/images/a-bizarre-run-gallery-1.png": {
+      "path": "/images/a-bizarre-run-gallery-1.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A jockey rides a racehorse away from the starting gate as handlers and other horses stand behind.",
+      "subjectTags": [
+        "horse-racing",
+        "jockey",
+        "starting-gate",
+        "racehorse",
+        "dirt-track"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 92,
+      "suitableRoles": [
+        "gallery-media",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T17:17:06.198Z",
+      "sourceEtag": "a9d9959c3599ae4d585cfb1fd438b2a3"
+    },
+    "/images/a-bizarre-run-gallery-2.png": {
+      "path": "/images/a-bizarre-run-gallery-2.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A brown horse wearing a dark leather saddle and blue quilted saddle pad stands beside a white fence.",
+      "subjectTags": [
+        "horse",
+        "saddle",
+        "equestrian",
+        "leather",
+        "fence",
+        "tack"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "gallery-media",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T17:17:06.198Z",
+      "sourceEtag": "b66fc4ec315f2ce46372c342282b17e5"
+    },
+    "/images/a-bizarre-run-gallery-3.png": {
+      "path": "/images/a-bizarre-run-gallery-3.png",
+      "width": 795,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A person stands on a rock beside a dirt road as a thick dust cloud drifts across a mountainous landscape.",
+      "subjectTags": [
+        "dust",
+        "dirt-road",
+        "mountains",
+        "silhouette",
+        "landscape"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T17:17:06.198Z",
+      "sourceEtag": "264b056cd63ccf8bd095d298886e508e"
+    },
+    "/images/a-bizarre-run-gallery-4.png": {
+      "path": "/images/a-bizarre-run-gallery-4.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A hand holds a smartphone with a blank white screen in a dark room illuminated by warm lamps.",
+      "subjectTags": [
+        "smartphone",
+        "hand",
+        "dark-room",
+        "screen",
+        "mockup"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T17:17:06.198Z",
+      "sourceEtag": "bcbf5ff601021686deb55da0c69dd33d"
+    },
+    "/images/a-bizarre-run-gallery-5.png": {
+      "path": "/images/a-bizarre-run-gallery-5.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of horse legs and hooves on a dirt track, with dirt kicked up around the hooves and part of a dark tail visible.",
+      "subjectTags": [
+        "horse",
+        "hooves",
+        "dirt-track",
+        "legs",
+        "motion"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "gallery-media",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T17:17:06.198Z",
+      "sourceEtag": "d1bc3f4b6fbcc6565513815cdf4fff3b"
+    },
+    "/images/a-bizarre-run-gallery-6.png": {
+      "path": "/images/a-bizarre-run-gallery-6.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A flat desert landscape stretches to distant mountains under an orange sky at last light, with scrub in shadow.",
+      "subjectTags": [
+        "desert",
+        "horizon",
+        "sunset",
+        "sky",
+        "landscape",
+        "silhouette"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T17:17:06.198Z",
+      "sourceEtag": "043494ab5d10cab26db1763d5cc8c495"
+    },
+    "/images/a-bizarre-run-icon-arrow.png": {
+      "path": "/images/a-bizarre-run-icon-arrow.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Large beige letters spelling GOALS sit inside an arrow outline against a dark, veined marble-like surface.",
+      "subjectTags": [
+        "goals",
+        "arrow",
+        "text",
+        "marble",
+        "graphic",
+        "motivation"
+      ],
+      "composition": "text-heavy-graphic",
+      "textDensity": "heavy",
+      "qualityScore": 91,
+      "suitableRoles": [
+        "section-media",
+        "entity-icon",
+        "decorative-texture"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T17:17:06.198Z",
+      "sourceEtag": "ef5053825afb504f542ee6141572723d"
+    },
+    "/images/a-bizarre-run-masthead.png": {
+      "path": "/images/a-bizarre-run-masthead.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person holds a smartphone in a dark setting, the screen glowing and lighting their hands and face; a chat interface is visible on the phone.",
+      "subjectTags": [
+        "person",
+        "smartphone",
+        "dark",
+        "screen-light",
+        "night",
+        "chat"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T17:17:06.198Z",
+      "sourceEtag": "239cf6bf4d1240cfca5e0b0e458f3f26"
+    },
+    "/images/a-bizarre-run-thumbnail-1.png": {
+      "path": "/images/a-bizarre-run-thumbnail-1.png",
+      "width": 1880,
+      "height": 1160,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Two hands hold a smartphone in landscape orientation, displaying a battle royale mobile game with Arabic interface text.",
+      "subjectTags": [
+        "smartphone",
+        "mobile-game",
+        "hands",
+        "gaming",
+        "arabic-ui",
+        "screen"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T17:17:06.198Z",
+      "sourceEtag": "199dcb9f746da6671b6bd6566b73ef8a"
+    },
+    "/images/a-bizarre-run-thumbnail-2.png": {
+      "path": "/images/a-bizarre-run-thumbnail-2.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "High-angle 3D render of a tiled maze floor with green, red, and blue square patterns, enclosed by tall geometric walls in muted green and grey tones.",
+      "subjectTags": [
+        "3d-render",
+        "maze",
+        "abstract",
+        "tiles",
+        "game-environment",
+        "isometric"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T17:17:06.198Z",
+      "sourceEtag": "fab4a284ee79537fac6560b26f348d1e"
+    },
+    "/images/a-bizarre-run-track.png": {
+      "path": "/images/a-bizarre-run-track.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Several horses and jockeys race close to a rail on a dirt track, kicking up dust, with parked vehicles and trees behind them.",
+      "subjectTags": [
+        "horse-racing",
+        "jockeys",
+        "dirt-track",
+        "action",
+        "dust",
+        "outdoors"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-27T17:17:06.198Z",
+      "sourceEtag": "648bd680dee9707164f73a5be06429dc"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-27T17:17:06.198Z"
+  }
+}

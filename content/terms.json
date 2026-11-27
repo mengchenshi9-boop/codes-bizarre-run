@@ -1,0 +1,77 @@
+{
+  "title": "Terms of Use — Codes Bizarre Run",
+  "description": "How the Codes Bizarre Run code table may be used, what it promises and what it does not: an unofficial A Bizarre Run fan reference, not run by the developer.",
+  "h1": "Terms of Use",
+  "heroText": "These terms cover this site only. They do not change Roblox's terms or the game's own rules.",
+  "ctas": [
+    {
+      "label": "Home",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "primary": false
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "unofficial",
+      "title": "An unofficial reference",
+      "body": "Codes Bizarre Run is a fan reference about the game A Bizarre Run. It is not run by the game's developer, Roblox, or anyone working with them. Game data and codes remain the property of the game's creators.",
+      "items": [
+        {
+          "title": "No endorsement claimed",
+          "body": "A reference to the game, its codes or its Discord is not a claim of official status."
+        }
+      ]
+    },
+    {
+      "id": "accuracy",
+      "title": "What the code table promises",
+      "body": "Codes are checked and dated, and each row names its source. A code marked working can still fail for reasons on your side.",
+      "items": [
+        {
+          "title": "Accuracy of rewards",
+          "body": "When a source does not itemise a reward, the table says so instead of guessing."
+        },
+        {
+          "title": "Expiry without warning",
+          "body": "The developer can end any code at any time. A code can stop working between your visit and the next full check."
+        }
+      ]
+    },
+    {
+      "id": "use",
+      "title": "Using this site",
+      "body": "Copy codes and reuse them in the game. Do not republish the table whole or scrape it."
+    },
+    {
+      "id": "liability",
+      "title": "Limits",
+      "body": "Nothing is sold, so nothing is charged. The site is provided as it is, and in-game losses from a code that stopped working are not the developer's or ours."
+    },
+    {
+      "id": "law",
+      "title": "Governing law",
+      "body": "The site is run by its owner, with no company behind it. Questions about these terms go through the contact form."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "url": "https://site.example/terms/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Codes Bizarre Run",
+      "url": "https://site.example/"
+    }
+  }
+}

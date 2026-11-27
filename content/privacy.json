@@ -1,0 +1,72 @@
+{
+  "title": "Privacy Policy — Codes Bizarre Run",
+  "description": "What Codes Bizarre Run keeps: a message you send through the contact form, and nothing else. No account, no cookie used to track you, no code redemption data.",
+  "h1": "Privacy Policy",
+  "heroText": "This page says what Codes Bizarre Run stores and for how long. It is short because the site stores almost nothing.",
+  "ctas": [
+    {
+      "label": "Home",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "primary": false
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What this site stores",
+      "body": "There is no account and no sign-in, so the site never holds a username or password.",
+      "items": [
+        {
+          "title": "A contact message",
+          "body": "The form on the contact page keeps your message and no more. Only the site's owner reads it, and it is kept 90 days unless you ask for deletion first."
+        },
+        {
+          "title": "Nothing from the game",
+          "body": "Codes are redeemed in A Bizarre Run, never here, so this site never sees your in-game items or counters."
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies and advertising",
+      "body": "The site uses no tracking cookie. Advertising partners may set their own cookies once ads run, under their own policies.",
+      "items": [
+        {
+          "title": "Your choices",
+          "body": "Block third-party cookies in your browser to stop an ad partner's cookie without losing the code table."
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "Your choices and rights",
+      "body": "Ask for a copy of a message you sent or its deletion through the contact form and it is answered, usually within a few days."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "The date at the top of this page changes whenever the policy does. The code table is not affected by a change here."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "url": "https://site.example/privacy/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Codes Bizarre Run",
+      "url": "https://site.example/"
+    }
+  }
+}

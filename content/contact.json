@@ -1,0 +1,76 @@
+{
+  "title": "Contact Codes Bizarre Run",
+  "description": "Write to the people who keep the A Bizarre Run code table: a wrong result, a missing code, a privacy request. Use the form on this page.",
+  "h1": "Contact Codes Bizarre Run",
+  "heroText": "If a code in the table did not work, a reward was wrong, or you want your data deleted, write through the form below and tell us which row it was.",
+  "ctas": [
+    {
+      "label": "Write a message",
+      "href": "/contact/#message-form",
+      "primary": true
+    },
+    {
+      "label": "Home",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/",
+      "primary": false
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write in about",
+      "body": "Every message reaches the person who runs this site, and the form keeps it for them.",
+      "items": [
+        {
+          "title": "A code that did not work",
+          "body": "Give the code, the date you tried it and whether Redeem said invalid or nothing happened. Say which page the code came from."
+        },
+        {
+          "title": "A code we are missing",
+          "body": "Send the code, its rewards, the date it was posted and the link where the developer posted it, so we can check it ourselves."
+        },
+        {
+          "title": "A deleted or broken page",
+          "body": "Name the page and what broke. A copy of the text you see helps."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Tell us what data and say if you wrote before, so we can match the message."
+        }
+      ]
+    },
+    {
+      "id": "message-form",
+      "title": "Send a message",
+      "body": "Write through the form below: paste the code, its rewards and the date, and add the link where you saw it. Your message is kept for the site's owner and nobody else reads it.",
+      "image": {
+        "src": "/images/a-bizarre-run-thumbnail-2.png",
+        "alt": "An official A Bizarre Run game thumbnail from the game's Roblox page",
+        "caption": "Official thumbnail from the A Bizarre Run page on Roblox.",
+        "credit": "A Bizarre Run game thumbnail, Roblox game page",
+        "sourceUrl": "https://www.roblox.com/games/108055619068945/A-Bizarre-Run"
+      }
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Codes Bizarre Run",
+    "url": "https://site.example/contact/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Codes Bizarre Run",
+      "url": "https://site.example/"
+    }
+  }
+}

@@ -1,0 +1,548 @@
+{
+  "title": "Codes Bizarre Run: working codes, last checked Nov 27",
+  "description": "Every A Bizarre Run code we track in one table, each checked Nov 27, 2026, with the reward, the status and the page it came from. Free, no account.",
+  "h1": "A Bizarre Run codes",
+  "heroText": "This is Codes Bizarre Run, an unofficial fan reference for A Bizarre Run. Every code we track sits in one table, with what it pays out, whether it still works, when it was last checked and the page it came from.",
+  "ctas": [
+    {
+      "label": "Copy the 100KINTERESTED code",
+      "href": "/#code-table",
+      "primary": true
+    },
+    {
+      "label": "Code not working? Check the redeem steps",
+      "href": "/#redeem",
+      "primary": false
+    },
+    {
+      "label": "Write to us about a wrong row",
+      "href": "/contact/",
+      "primary": false
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/",
+      "primary": false
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "code-table",
+      "title": "A Bizarre Run codes by status",
+      "body": "Each row carries the reward its source lists and the date we last read that page. A row under the disputed list has two sources that disagree.",
+      "items": [
+        {
+          "title": "Spot the disputed rows",
+          "body": "A row marked \"listed as working elsewhere\" is one the other page still lists as active; treat it as needing a rejoin before you trust it."
+        }
+      ],
+      "table": {
+        "caption": "A Bizarre Run codes, last checked Nov 27, 2026",
+        "columns": [
+          "Code",
+          "Reward",
+          "Listed as",
+          "Last checked",
+          "Source"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "100KINTERESTED",
+              "2 arrows and 2 rokakaka fruits",
+              "working",
+              "2026-11-27",
+              "Try Hard Guides"
+            ],
+            "status": "working",
+            "recordKey": "code-100kinterested",
+            "evidenceRefs": [
+              "ev_034"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://tryhardguides.com/a-bizarre-run-codes/"
+          },
+          {
+            "cells": [
+              "SUPPLYPACKAGE",
+              "Freebies (rewards not itemised by the source)",
+              "working",
+              "2026-11-27",
+              "Try Hard Guides"
+            ],
+            "status": "working",
+            "recordKey": "code-supplypackage",
+            "evidenceRefs": [
+              "ev_034"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://tryhardguides.com/a-bizarre-run-codes/"
+          },
+          {
+            "cells": [
+              "SHUTDOWNSORRY2",
+              "Freebies (rewards not itemised by the source)",
+              "working",
+              "2026-11-27",
+              "Try Hard Guides"
+            ],
+            "status": "working",
+            "recordKey": "code-shutdownsorry2",
+            "evidenceRefs": [
+              "ev_034"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://tryhardguides.com/a-bizarre-run-codes/"
+          },
+          {
+            "cells": [
+              "350KLIKES",
+              "Two strange arrows and two rokakaka fruits",
+              "working",
+              "2026-11-27",
+              "Pocket Tactics"
+            ],
+            "status": "working",
+            "recordKey": "code-350klikes",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.pockettactics.com/a-bizarre-run"
+          },
+          {
+            "cells": [
+              "10MINDELAY",
+              "2k free cash",
+              "working",
+              "2026-11-27",
+              "Pocket Tactics"
+            ],
+            "status": "working",
+            "recordKey": "code-10mindelay",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.pockettactics.com/a-bizarre-run"
+          },
+          {
+            "cells": [
+              "QOLUPD",
+              "One shiny arrow and one rokakaka fruit",
+              "working",
+              "2026-11-27",
+              "Pocket Tactics"
+            ],
+            "status": "working",
+            "recordKey": "code-qolupd",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.pockettactics.com/a-bizarre-run"
+          },
+          {
+            "cells": [
+              "STAGE3FIX",
+              "Rewards not named by the source",
+              "working",
+              "2026-11-27",
+              "Pocket Tactics"
+            ],
+            "status": "working",
+            "recordKey": "code-stage3fix",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.pockettactics.com/a-bizarre-run"
+          },
+          {
+            "cells": [
+              "300KLIKES",
+              "1 shiny arrow and cash",
+              "listed as working elsewhere, removed by the stricter page",
+              "expired",
+              "2026-11-27"
+            ],
+            "status": "expired",
+            "recordKey": "code-300klikes",
+            "evidenceRefs": [
+              "ev_035",
+              "ev_034"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.pockettactics.com/a-bizarre-run"
+          },
+          {
+            "cells": [
+              "250KLIKES",
+              "2 arrows and 2 rokakaka fruits",
+              "listed as working elsewhere, removed by the stricter page",
+              "expired",
+              "2026-11-27"
+            ],
+            "status": "expired",
+            "recordKey": "code-250klikes",
+            "evidenceRefs": [
+              "ev_035",
+              "ev_034"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.pockettactics.com/a-bizarre-run"
+          },
+          {
+            "cells": [
+              "200KLIKES",
+              "Freebies (rewards not itemised by the source)",
+              "listed as working elsewhere, removed by the stricter page",
+              "expired",
+              "2026-11-27"
+            ],
+            "status": "expired",
+            "recordKey": "code-200klikes",
+            "evidenceRefs": [
+              "ev_035",
+              "ev_034"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.pockettactics.com/a-bizarre-run"
+          },
+          {
+            "cells": [
+              "150KLIKES",
+              "2 rokakaka fruits, 2 arrows and 1 spin ticket",
+              "listed as working elsewhere, removed by the stricter page",
+              "expired",
+              "2026-11-27"
+            ],
+            "status": "expired",
+            "recordKey": "code-150klikes",
+            "evidenceRefs": [
+              "ev_035",
+              "ev_034"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.pockettactics.com/a-bizarre-run"
+          },
+          {
+            "cells": [
+              "WIRED",
+              "Freebies (rewards not itemised by the source)",
+              "listed as working elsewhere, removed by the stricter page",
+              "expired",
+              "2026-11-27"
+            ],
+            "status": "expired",
+            "recordKey": "code-wired",
+            "evidenceRefs": [
+              "ev_035",
+              "ev_034"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.pockettactics.com/a-bizarre-run"
+          },
+          {
+            "cells": [
+              "SCARYMONSTERS",
+              "Freebies (rewards not itemised by the source)",
+              "listed as working elsewhere, removed by the stricter page",
+              "expired",
+              "2026-11-27"
+            ],
+            "status": "expired",
+            "recordKey": "code-scarymonsters",
+            "evidenceRefs": [
+              "ev_035",
+              "ev_034"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.pockettactics.com/a-bizarre-run"
+          },
+          {
+            "cells": [
+              "SHUTDOWNSORRY",
+              "Freebies (rewards not itemised by the source)",
+              "listed as working elsewhere, removed by the stricter page",
+              "expired",
+              "2026-11-27"
+            ],
+            "status": "expired",
+            "recordKey": "code-shutdownsorry",
+            "evidenceRefs": [
+              "ev_035",
+              "ev_034"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.pockettactics.com/a-bizarre-run"
+          },
+          {
+            "cells": [
+              "D4C",
+              "1 rokakaka fruit, cash and arrows",
+              "listed as working elsewhere, removed by the stricter page",
+              "expired",
+              "2026-11-27"
+            ],
+            "status": "expired",
+            "recordKey": "code-d4c",
+            "evidenceRefs": [
+              "ev_035",
+              "ev_034"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.pockettactics.com/a-bizarre-run"
+          },
+          {
+            "cells": [
+              "RELEASE",
+              "Cash",
+              "listed as working elsewhere, removed by the stricter page",
+              "expired",
+              "2026-11-27"
+            ],
+            "status": "expired",
+            "recordKey": "code-release",
+            "evidenceRefs": [
+              "ev_035",
+              "ev_034"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.pockettactics.com/a-bizarre-run"
+          },
+          {
+            "cells": [
+              "100KLIKES",
+              "Reward not listed by the source",
+              "one page only",
+              "unconfirmed",
+              "2026-11-27"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "code-100klikes",
+            "evidenceRefs": [
+              "ev_026"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.sportskeeda.com/roblox/a-bizarre-run-codes/"
+          }
+        ],
+        "lastCheckedAt": "2026-11-27"
+      },
+      "image": {
+        "src": "/images/a-bizarre-run-thumbnail-1.png",
+        "alt": "A Bizarre Run game thumbnail from the game's Roblox page",
+        "caption": "Official thumbnail from the A Bizarre Run page on Roblox. This site is not run by the game's developer.",
+        "credit": "A Bizarre Run game thumbnail, Roblox game page",
+        "sourceUrl": "https://www.roblox.com/games/108055619068945/A-Bizarre-Run"
+      }
+    },
+    {
+      "id": "redeem",
+      "title": "How to redeem a code",
+      "body": "The codes menu stays locked until you have played a little of the game. These are the steps both sources give, in the order the game expects.",
+      "steps": [
+        {
+          "title": "Launch A Bizarre Run in Roblox",
+          "body": "Open the game from its [Roblox page](https://www.roblox.com/games/108055619068945/A-Bizarre-Run). Codes are entered inside the game, never through a form on this site."
+        },
+        {
+          "title": "Finish the short tutorial",
+          "body": "The codes menu does not open before the tutorial ends. This is the step most players skip when every code looks broken."
+        },
+        {
+          "title": "Reach stage two in three races",
+          "body": "Do this once and the menu unlocks on that account."
+        },
+        {
+          "title": "Open the codes menu",
+          "body": "The button sits at the bottom of the screen, so scroll the interface down to find it."
+        },
+        {
+          "title": "Scroll to the bottom of the codes list",
+          "body": "Paste the code into the box there, spelled exactly as the table has it."
+        },
+        {
+          "title": "Press the green Redeem button",
+          "body": "The reward goes straight into your inventory."
+        }
+      ],
+      "image": {
+        "src": "/images/a-bizarre-run-thumbnail-2.png",
+        "alt": "Official A Bizarre Run game thumbnail from the game's Roblox page",
+        "caption": "Another official thumbnail from the A Bizarre Run game page on Roblox.",
+        "credit": "A Bizarre Run game thumbnail, Roblox game page",
+        "sourceUrl": "https://www.roblox.com/games/108055619068945/A-Bizarre-Run"
+      }
+    },
+    {
+      "id": "not-working",
+      "title": "A code says invalid or does nothing",
+      "body": "A failed code is usually an account or server problem, not a dead code. The page covers four causes: prerequisites, an expired code, an outdated server version, and spaces or capitalization.",
+      "items": [
+        {
+          "title": "Leave the game and rejoin",
+          "body": "Try Hard Guides says to exit and re-enter, which moves you to another server that may already run the update the code came with."
+        },
+        {
+          "title": "Check the status and date",
+          "body": "Codes tied to milestones stop working without notice. If your code is listed as expired here, it is gone; if it is working, the fault is elsewhere."
+        },
+        {
+          "title": "Retype it from the table",
+          "body": "Codes are capitals only with no spaces. A single wrong letter returns the same message as an expired code."
+        }
+      ]
+    },
+    {
+      "id": "conflicts",
+      "title": "Codes that sources disagree on",
+      "body": "Two code pages that were both current this week give opposite answers, so each disputed code keeps both claims and the page that made each one.",
+      "items": [
+        {
+          "title": "Eight codes two pages split on",
+          "body": "[Pocket Tactics](https://www.pockettactics.com/a-bizarre-run) took 300KLIKES, 250KLIKES, 200KLIKES, 150KLIKES, WIRED, SCARYMONSTERS, SHUTDOWNSORRY and D4C off its list on Nov 22, 2026. [Try Hard Guides](https://tryhardguides.com/a-bizarre-run-codes/) still had all eight as working on Nov 27, 2026 and says the game has no expired codes. The table shows them expired and marks the split in the list column."
+        },
+        {
+          "title": "One code only one page has",
+          "body": "[Sportskeeda](https://www.sportskeeda.com/roblox/a-bizarre-run-codes/) last changed its page on Nov 09, 2026 and names 100KLIKES as its only code, with no reward written. It stays in the table as unconfirmed, with the date and page beside it."
+        },
+        {
+          "title": "How a status is decided",
+          "body": "A code turns expired when a page that checked it later says so. A code two pages disagree about stays visible with both claims and is never dropped."
+        }
+      ]
+    },
+    {
+      "id": "game-facts",
+      "title": "The game these codes come from",
+      "body": "Roblox's public game data, read Nov 27, 2026, shows universe 9867225552 with 68,212,097 visits, 210,829 favourites and about 4,800 people playing at that moment.",
+      "items": [
+        {
+          "title": "Where new codes come from",
+          "body": "The developer writes milestones into the game description: the current one asks for 400K likes for a new code. The game is in beta and adds content weekly, and each update is a likely moment for a code."
+        },
+        {
+          "title": "Horses, stands and the battlegrounds",
+          "body": "You race a horse across desert tracks and can use a stand to fight in the battlegrounds mode, which is why codes pay arrows, rokakaka fruits and spins rather than skins."
+        },
+        {
+          "title": "What the developer gives you",
+          "body": "The description also lists the controls: shift to run on horseback, T to call the horse back, B for your stand and X to emote."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which reward should I claim first?",
+      "answer": "Take the rokakaka fruits last. One resets your stand completely, so open the arrows and spin tickets first and keep the stand you like. Arrows summon a new stand, and free cash from codes pays for cosmetics once you have one worth keeping."
+    },
+    {
+      "question": "Do codes work on every server?",
+      "answer": "No. Roblox servers in A Bizarre Run can run different versions. A code from the newest update fails on a server that has not restarted yet, and leaving then re-entering the game puts you on another one."
+    },
+    {
+      "question": "Where do new codes appear first?",
+      "answer": "In the game's Discord, which Pocket Tactics links at discord.com/invite/abizarrerun. New codes usually land in its codes channel before any code page has them, so check back here for a second opinion on anything posted there."
+    },
+    {
+      "question": "Can I use one code twice?",
+      "answer": "No. A code can fail because of a typing mistake, including extra spaces or wrong capitalization. Once a code has paid out on an account, the game will not pay it again on that account; a second attempt looks the same as an expired code."
+    },
+    {
+      "question": "Are these codes official?",
+      "answer": "They are not issued by this site. Every code listed here comes from the game's developer and is reported by the page named in its row; Codes Bizarre Run just checks those pages and dates the result. Read more in our [terms of use](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Codes Bizarre Run",
+        "url": "https://site.example/",
+        "description": "Unofficial A Bizarre Run code table with a status and a last-checked date on every row."
+      },
+      {
+        "@type": "Article",
+        "headline": "A Bizarre Run codes",
+        "mainEntityOfPage": "https://site.example/",
+        "datePublished": "2026-11-27",
+        "dateModified": "2026-11-27",
+        "author": {
+          "@type": "Organization",
+          "name": "Codes Bizarre Run"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Codes Bizarre Run"
+        },
+        "about": {
+          "@type": "VideoGame",
+          "name": "A Bizarre Run",
+          "genre": "Roblox experience"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which reward should I claim first?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Take the rokakaka fruits last. One resets your stand completely, so open the arrows and spin tickets first and keep the stand you like."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do codes work on every server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Roblox servers in A Bizarre Run can run different versions, so a code from the newest update fails on a server that has not restarted yet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do new codes appear first?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the game's Discord, which usually posts a new code before any code page has it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use one code twice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A code can fail because of a typing mistake, including extra spaces or wrong capitalization. Once a code has paid out on an account, the game will not pay it again on that account; a second attempt looks the same as an expired code."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are these codes official?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They are not issued by this site; every code comes from the game's developer and is reported by the page named in its row."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/a-bizarre-run-thumbnail-1.png",
+    "alt": "Official A Bizarre Run game thumbnail from the game's Roblox page",
+    "caption": "Official A Bizarre Run thumbnail from the game's Roblox page. This site is not run by the game's developer.",
+    "credit": "A Bizarre Run game thumbnail, Roblox game page",
+    "sourceUrl": "https://www.roblox.com/games/108055619068945/A-Bizarre-Run"
+  }
+}
