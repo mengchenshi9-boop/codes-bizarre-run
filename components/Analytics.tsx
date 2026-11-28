@@ -15,6 +15,10 @@ import { isPreviewDeployment, siteConfig } from "../lib/site-config";
  *   renders nothing: preview pages stay unmeasured and noindex.
  * - A provider's tag renders only when its key is present in the config.
  *
+ * The inline snippets are passed as JSX children: React emits string children
+ * of <script> verbatim (script is a raw-text element), so no raw-HTML
+ * injection is used anywhere in this file.
+ *
  * The CSP allowlist for these hosts lives in scripts/csp-script-hosts.mjs
  * (CSP_EXTRA_SCRIPT_HOSTS and SANCTIONED_SCRIPT_URL_PREFIXES): keep the two
  * in step when a provider joins.
@@ -46,7 +50,7 @@ function ga4Scripts(id: string) {
         async
         src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`}
       />
-      <script dangerouslySetInnerHTML={{ __html: inline }} />
+      <script>{inline}</script>
     </>
   );
 }
@@ -58,7 +62,7 @@ function clarityScript(id: string) {
     't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;' +
     "y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})" +
     `(window, document, "clarity", "script", ${JSON.stringify(id)});`;
-  return <script dangerouslySetInnerHTML={{ __html: inline }} />;
+  return <script>{inline}</script>;
 }
 
 function cloudflareScript(token: string) {
