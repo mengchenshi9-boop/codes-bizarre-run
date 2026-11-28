@@ -4,11 +4,12 @@ import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import RichText from "./RichText";
+import UpdatedStamp, { pageUpdatedDate } from "./UpdatedStamp";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 
 type Cta = { label: string; href: string; primary?: boolean };
-type Section = { id: string; title: string; body?: string };
+type Section = { id: string; title: string; body?: string; items?: { title: string; body?: string }[] };
 type LegalContent = { h1?: string; heroText?: string; ctas?: Cta[]; sections?: Section[] };
 
 function Paragraphs({ text }: { text?: string }) {
@@ -24,9 +25,10 @@ function Paragraphs({ text }: { text?: string }) {
   );
 }
 
-export default function PrivacyPage({ content, config }: Props) {
+export default function PrivacyPage({ content, config, route }: Props) {
   const c = content as unknown as LegalContent;
   const ui = uiStringsFor(typeof config === "object" ? (config as { language?: string }).language : "en");
+  const updated = pageUpdatedDate(content) ?? route.lastModified ?? null;
   const sections = c.sections ?? [];
 
   return (
@@ -42,6 +44,7 @@ export default function PrivacyPage({ content, config }: Props) {
           <p className="lead">
             <RichText text={c.heroText} />
           </p>
+          <UpdatedStamp dateIso={updated} label={ui.lastUpdated} />
         </div>
         <div className="container legal-layout">
           <nav className="toc" aria-label={ui.onThisPage}>
@@ -62,6 +65,18 @@ export default function PrivacyPage({ content, config }: Props) {
               <section key={section.id} id={section.id} className="legal-section">
                 <h2 className="h2">{section.title}</h2>
                 <Paragraphs text={section.body} />
+                {section.items?.length ? (
+                  <ul className="legal-items">
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <h3>{item.title}</h3>
+                        <p>
+                          <RichText text={item.body} />
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </section>
             ))}
           </div>

@@ -1,0 +1,176 @@
+/*
+ * Structural patch styles (2026-11-27): the table-first first screen per
+ * D07/AC-01, the source cell's two claims side by side, the retention
+ * disclosure, and the /redeem/ page. Loaded after globals.css (app/layout.tsx)
+ * so these rules win specificity ties; nothing here rewrites an existing rule.
+ */
+
+.masthead-first {
+  display: block;
+  position: relative;
+  padding: 34px 0 26px;
+}
+
+.masthead-intro {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.summary-lines {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.summary-lines li {
+  margin: 0;
+  color: var(--muted, #a8b8b1);
+}
+
+.redeem-jump {
+  margin: 14px 0 0;
+}
+
+.src-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px 16px;
+}
+
+.src-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.src-claim {
+  color: var(--muted, #a8b8b1);
+}
+
+.src-conclusion {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent, #f2b233);
+}
+
+.retention-note {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(242, 178, 51, 0.12);
+  font-size: 14px;
+}
+
+.legal-items,
+.prereq-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.legal-items li,
+.prereq-list li {
+  background: var(--surface, #16302a);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.legal-items h3,
+.prereq-list h3 {
+  margin: 0 0 6px;
+}
+
+.legal-items p,
+.prereq-list p {
+  margin: 0;
+  color: var(--muted, #a8b8b1);
+}
+
+.redeem-layout {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  .redeem-layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/*
+ * QA patch (orq_r17ajkfx12): additions only — the unified reading/heading
+ * measures, the home h1 step, the freshness marker, the claim rows, the
+ * contact form column, the WebP-first hero, and the real <code> inside the
+ * code chips. No existing rule is rewritten here.
+ */
+
+/* (6) The home h1 keeps its exact words and sets in 2 lines at 1440. */
+.masthead-intro .display {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+}
+
+/* (5) One reading measure (72ch) across the home sections. */
+.table-notes .lead,
+.summary-lines li,
+.figure figcaption,
+.steps li,
+.facts-list li,
+.split p,
+.split li {
+  max-width: 72ch;
+}
+
+/* (5) One heading measure for section headings. */
+main .h2 {
+  max-width: 36ch;
+}
+
+/* (8) The approved sentences scan as short labeled rows. */
+.claim-row + .claim-row {
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+
+/* (3) The form's heading sits on the shared container edge; the card keeps
+   its own padding beneath it. */
+.contact-main {
+  min-width: 0;
+}
+
+/* (7) The freshness marker beside each inner page head. */
+.updated-line {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.updated-line time {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* (10) The WebP-first hero picture stays in flow like the img it wraps. */
+.hero-figure picture {
+  display: block;
+}
+
+/* (11) IBM Plex Mono stays inside the code element; the chip look is kept. */
+.code-chip code {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}

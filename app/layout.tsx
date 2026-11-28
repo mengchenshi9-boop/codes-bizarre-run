@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./site-patch.css";
 
 export const metadata = {
   title: "Shipsite Generated Site",

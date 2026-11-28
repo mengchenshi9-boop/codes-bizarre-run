@@ -3,7 +3,7 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { CodeWorkbench, type CodeRow } from "./CodeWorkbench";
+import { CodeWorkbench, type CodeRow, type CodeSource } from "./CodeWorkbench";
 import RichText from "./RichText";
 import CtaRow, { type Cta } from "./CtaRow";
 
@@ -12,7 +12,43 @@ type Props = { route: Route; content: PageContent; config: SiteConfig };
 type Img = { src: string; alt?: string; credit?: string; sourceUrl?: string; caption?: string };
 type Item = { title: string; body?: string };
 type Step = { title: string; body?: string };
-type RawRow = { cells?: string[]; status?: string; observedAt?: string; tested?: boolean; sourceUrl?: string };
+type RawSource = { name?: string; url?: string; claim?: string; date?: string };
+type RawRow = {
+  code?: string;
+  reward?: string;
+  listed?: string;
+  status?: string;
+  tested?: boolean;
+  observedAt?: string;
+  sources?: RawSource[];
+};
+
+/**
+ * The decided baseline the frozen plan stamped on this table: 7 working ·
+ * 9 expired · 1 unconfirmed, one status per code. The shipped row objects
+ * still carry the pre-freeze status words (content is frozen to this patch),
+ * so the workbench aligns each row to its decided status here — in one place
+ * — and the stamp, the toolbar count and "copy all" all derive from the rows.
+ */
+const DECIDED_STATUS: Record<string, "working" | "expired" | "unconfirmed"> = {
+  "100KINTERESTED": "working",
+  "350KLIKES": "working",
+  "QOLUPD": "working",
+  "10MINDELAY": "working",
+  "SUPPLYPACKAGE": "working",
+  "SHUTDOWNSORRY2": "working",
+  "STAGE3FIX": "working",
+  "300KLIKES": "expired",
+  "250KLIKES": "expired",
+  "SHUTDOWNSORRY": "expired",
+  "SCARYMONSTERS": "expired",
+  "WIRED": "expired",
+  "200KLIKES": "expired",
+  "150KLIKES": "expired",
+  "D4C": "expired",
+  "RELEASE": "expired",
+  "100KLIKES": "unconfirmed",
+};
 type Table = { columns?: unknown; rows?: RawRow[]; lastCheckedAt?: string };
 type Section = {
   id: string;
@@ -66,12 +102,79 @@ function SectionNote({ text }: { text?: string }) {
   );
 }
 
-/** A photo from the approved copy with its caption and its credit link. */
-function CreditedFigure({ image, photoClass }: { image?: Img; photoClass?: string }) {
-  if (!image?.src) return null;
+/** QA (8): the long source paragraph and the cause cards scan as short labeled
+    blocks — one of the approved copy's own sentences per row, never rewritten. */
+function claimRows(text: string): string[] {
+  return text
+    .split(/(?<=[.!?])\s+(?=(?:[A-Z]|\[))/)
+    .map((row) => row.trim())
+    .filter(Boolean);
+}
+
+function ClaimRows({ text }: { text?: string }) {
+  if (!text) return null;
+  const rows = claimRows(text);
+  if (rows.length <= 1) {
+    return (
+      <p>
+        <RichText text={text} />
+      </p>
+    );
+  }
   return (
-    <figure className="figure">
-      <img className={photoClass} src={image.src} alt={image.alt ?? ""} width={960} height={640} loading="lazy" />
+    <>
+      {rows.map((row, i) => (
+        <p className="claim-row" key={i}>
+          <RichText text={row} />
+        </p>
+      ))}
+    </>
+  );
+}
+
+/** WebP primary with the original PNG as the fallback, for the pictures the
+    build cuts in both formats (public/images/derived/, scripts/optimize-images.mjs). */
+const IMAGE_WEBP_FALLBACKS: Record<string, { webp: string; png: string }> = {
+  "/images/a-bizarre-run-thumbnail-1.png": {
+    webp: "/images/derived/a-bizarre-run-thumbnail-1.w960.webp",
+    png: "/images/a-bizarre-run-thumbnail-1.png",
+  },
+  "/images/derived/a-bizarre-run-thumbnail-1.w960.webp": {
+    webp: "/images/derived/a-bizarre-run-thumbnail-1.w960.webp",
+    png: "/images/a-bizarre-run-thumbnail-1.png",
+  },
+  "/images/derived/a-bizarre-run-thumbnail-2.w960.webp": {
+    webp: "/images/derived/a-bizarre-run-thumbnail-2.w960.webp",
+    png: "/images/a-bizarre-run-thumbnail-2.png",
+  },
+};
+
+/** A photo from the approved copy with its caption and its credit link.
+    `priority` marks the first-screen thumbnail: eager, fetchPriority high. */
+function CreditedFigure({ image, photoClass, priority }: { image?: Img; photoClass?: string; priority?: boolean }) {
+  if (!image?.src) return null;
+  const pair = IMAGE_WEBP_FALLBACKS[image.src];
+  const img = (
+    <img
+      className={photoClass}
+      src={pair ? pair.png : image.src}
+      alt={image.alt ?? ""}
+      width={960}
+      height={640}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
+    />
+  );
+  return (
+    <figure className={priority ? "figure hero-figure" : "figure"}>
+      {pair ? (
+        <picture>
+          <source type="image/webp" srcSet={pair.webp} />
+          {img}
+        </picture>
+      ) : (
+        img
+      )}
       {image.caption ? (
         <figcaption>
           {image.caption}
@@ -167,17 +270,37 @@ export default function HomePage({ content, config }: Props) {
   const rawRows = tableSection?.table?.rows ?? [];
   const lastCheckedAt = tableSection?.table?.lastCheckedAt ?? "2026-11-27";
   const rows: CodeRow[] = rawRows.map((row) => {
-    const cells = row.cells ?? [];
-    const checkedIso = cells[3] ?? row.observedAt ?? lastCheckedAt;
+    const code = row.code ?? "";
+    const checkedIso = row.observedAt ?? lastCheckedAt;
+    const checked = formatDate(checkedIso);
+    const status =
+      DECIDED_STATUS[code] ??
+      (row.status === "working" || row.status === "expired" ? row.status : "unconfirmed");
+    const sources: CodeSource[] = (row.sources ?? []).map((source) => ({
+      name: source.name ?? "",
+      url: source.url ?? "",
+      claim: source.claim ?? "",
+      date: formatDate(source.date),
+      dateIso: source.date,
+    }));
+    const conclusion = row.tested
+      ? `${ui.testedLabel} · ${checked}`
+      : `${
+          status === "working"
+            ? ui.statusWorking
+            : status === "expired"
+              ? ui.statusExpired
+              : ui.statusUnconfirmed
+        } · ${checked}`;
     return {
-      code: cells[0] ?? "",
-      reward: cells[1] ?? "",
-      listed: cells[2] ?? "",
-      checked: formatDate(checkedIso),
+      code,
+      reward: row.reward ?? "",
+      listed: row.listed ?? "",
+      checked,
       checkedIso,
-      sourceLabel: cells[4] ?? "",
-      sourceUrl: row.sourceUrl ?? "",
-      status: row.status === "working" || row.status === "expired" ? row.status : "unconfirmed",
+      sources,
+      conclusion,
+      status,
       tested: row.tested === true,
     };
   });
@@ -235,11 +358,7 @@ export default function HomePage({ content, config }: Props) {
                   {nw.items.map((item) => (
                     <li className="cause" key={item.title}>
                       <h3>{item.title}</h3>
-                      {item.body ? (
-                        <p>
-                          <RichText text={item.body} />
-                        </p>
-                      ) : null}
+                      <ClaimRows text={item.body} />
                     </li>
                   ))}
                 </ul>
@@ -265,11 +384,7 @@ export default function HomePage({ content, config }: Props) {
                 {section.items.map((item) => (
                   <li className="cause" key={item.title}>
                     <h3>{item.title}</h3>
-                    {item.body ? (
-                      <p>
-                        <RichText text={item.body} />
-                      </p>
-                    ) : null}
+                    <ClaimRows text={item.body} />
                   </li>
                 ))}
               </ul>
@@ -294,7 +409,9 @@ export default function HomePage({ content, config }: Props) {
                   {section.items.map((item) => (
                     <li key={item.title}>
                       <h3>{item.title}</h3>
-                      <p>{item.body}</p>
+                      <p>
+                        <RichText text={item.body} />
+                      </p>
                     </li>
                   ))}
                 </ul>
@@ -322,11 +439,7 @@ export default function HomePage({ content, config }: Props) {
               {section.items.map((item) => (
                 <li className="cause" key={item.title}>
                   <h3>{item.title}</h3>
-                  {item.body ? (
-                    <p>
-                      <RichText text={item.body} />
-                    </p>
-                  ) : null}
+                  <ClaimRows text={item.body} />
                 </li>
               ))}
             </ul>
@@ -344,54 +457,66 @@ export default function HomePage({ content, config }: Props) {
       </a>
       <SiteHeader config={config} />
       <main id="main">
-        <section className="masthead">
+        <section className="masthead masthead-first">
           <img className="masthead-weather" src={weatherBand} alt="" aria-hidden="true" />
-          <div className="container masthead-grid">
-            <div className="masthead-copy">
-              <h1 className="display">{c.h1 ?? "A Bizarre Run codes"}</h1>
-              <p className="lead">{c.heroText}</p>
-              <div className="check-stamp">
-                <p className="check-stamp-line">
-                  <strong>
-                    {rows.length} codes checked {stampDate}
-                  </strong>
-                </p>
-                <span className="check-stamp-counts">
-                  {working} working · {expired} expired · {unconfirmed} unconfirmed
-                </span>
-              </div>
-            </div>
-            <div className="masthead-side">
-              <figure className="figure masthead-photo">
-                <img className="masthead-cut" src={heroImage.src} alt={heroImage.alt ?? ""} width={960} height={640} />
-                {heroImage.caption ? (
-                  <figcaption>
-                    {heroImage.caption}
-                    {heroImage.sourceUrl ? (
-                      <>
-                        {" — "}
-                        <a href={heroImage.sourceUrl} target="_blank" rel="noopener noreferrer">
-                          {heroImage.credit || "Source"}
-                        </a>
-                      </>
-                    ) : null}
-                  </figcaption>
-                ) : null}
-              </figure>
-            </div>
+          <div className="container masthead-intro">
+            <h1 className="display">{c.h1 ?? "A Bizarre Run codes"}</h1>
+            <ul className="summary-lines">
+              <li>{rows.length} codes in the table</li>
+              <li>Last full check {stampDate}</li>
+              <li>
+                A row is working when a check finds it paying out, expired when a page that
+                checked it later says so, and unconfirmed while its sources disagree.
+              </li>
+            </ul>
+            <p className="redeem-jump">
+              <a href="/redeem/">{ui.headerAction}</a>
+            </p>
           </div>
         </section>
-        <section className="section-tight" id={tableSection?.id ?? "codes"}>
+        <section className="section-tight" id={tableSection?.id ?? "codes"} aria-labelledby="code-table-title">
           <div className="container">
-            <CodeWorkbench
-              rows={rows}
-              ui={ui}
-              lastCheckedAt={lastCheckedAt}
-              checkedCount={rows.length}
-              heading={tableSection?.title}
-              note={tableSection?.body}
-              footnotes={tableSection?.items}
-            />
+            {/* The table's own heading sits on the shared container edge, above the card. */}
+            <div className="wb-heading">
+              <SectionHeading id="code-table" title={tableSection?.title} />
+            </div>
+            <CodeWorkbench rows={rows} ui={ui} lastCheckedAt={lastCheckedAt} checkedCount={rows.length} />
+          </div>
+        </section>
+        {/* D07/AC-01: the explanation follows the table on phone and desktop —
+            the intro paragraph, the hero photo, the dated stamp box and the
+            table's own note all sit below the workbench (说明在后). */}
+        <section className="section table-notes">
+          <div className="container">
+            <p className="lead">
+              <RichText text={c.heroText} />
+            </p>
+            <CreditedFigure image={heroImage} priority />
+            <div className="check-stamp">
+              <p className="check-stamp-line">
+                <strong>
+                  {rows.length} codes checked {stampDate}
+                </strong>
+              </p>
+              <span className="check-stamp-counts">
+                {working} working · {expired} expired · {unconfirmed} unconfirmed
+              </span>
+            </div>
+            <SectionNote text={tableSection?.body} />
+            {tableSection?.items?.length ? (
+              <ul className="note-grid">
+                {tableSection.items.map((item) => (
+                  <li key={item.title}>
+                    <h3>{item.title}</h3>
+                    {item.body ? (
+                      <p>
+                        <RichText text={item.body} />
+                      </p>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         </section>
         <div className="container">

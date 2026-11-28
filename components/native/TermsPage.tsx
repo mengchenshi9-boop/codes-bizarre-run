@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import RichText from "./RichText";
+import UpdatedStamp, { pageUpdatedDate } from "./UpdatedStamp";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 
@@ -24,9 +25,10 @@ function Paragraphs({ text }: { text?: string }) {
   );
 }
 
-export default function TermsPage({ content, config }: Props) {
+export default function TermsPage({ content, config, route }: Props) {
   const c = content as unknown as LegalContent;
   const ui = uiStringsFor(typeof config === "object" ? (config as { language?: string }).language : "en");
+  const updated = pageUpdatedDate(content) ?? route.lastModified ?? null;
   const sections = c.sections ?? [];
 
   return (
@@ -42,6 +44,7 @@ export default function TermsPage({ content, config }: Props) {
           <p className="lead">
             <RichText text={c.heroText} />
           </p>
+          <UpdatedStamp dateIso={updated} label={ui.lastUpdated} />
         </div>
         <div className="container terms-layout">
           <div className="terms-body">

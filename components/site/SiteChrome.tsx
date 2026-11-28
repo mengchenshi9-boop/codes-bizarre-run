@@ -131,7 +131,7 @@ export function SiteHeader({
               </li>
             ))}
           </ul>
-          <Link className="btn btn-secondary btn-small header-action" href="/#redeem" onClick={close}>
+          <Link className="btn btn-secondary btn-small header-action" href="/redeem/" onClick={close}>
             {ui.headerAction}
           </Link>
         </nav>

@@ -52,6 +52,7 @@ export type UiStrings = {
     actions: string;
   };
   faqTitle: string;
+  lastUpdated: string;
   onThisPage: string;
   tocLabel: string;
   issuesLabel: string;
@@ -119,6 +120,7 @@ const en: UiStrings = {
     actions: "This code",
   },
   faqTitle: "Common questions",
+  lastUpdated: "Last updated",
   onThisPage: "On this page",
   tocLabel: "Sections",
   issuesLabel: "Something wrong here?",
