@@ -1,0 +1,111 @@
+/*
+ * Structural patch styles (2026-11-27): the table-first first screen per
+ * D07/AC-01, the source cell's two claims side by side, the retention
+ * disclosure, and the /redeem/ page. Loaded after globals.css (app/layout.tsx)
+ * so these rules win specificity ties; nothing here rewrites an existing rule.
+ */
+
+.masthead-first {
+  display: block;
+  position: relative;
+  padding: 34px 0 26px;
+}
+
+.masthead-intro {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.summary-lines {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.summary-lines li {
+  margin: 0;
+  color: var(--muted, #a8b8b1);
+}
+
+.redeem-jump {
+  margin: 14px 0 0;
+}
+
+.src-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px 16px;
+}
+
+.src-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.src-claim {
+  color: var(--muted, #a8b8b1);
+}
+
+.src-conclusion {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent, #f2b233);
+}
+
+.retention-note {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(242, 178, 51, 0.12);
+  font-size: 14px;
+}
+
+.legal-items,
+.prereq-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.legal-items li,
+.prereq-list li {
+  background: var(--surface, #16302a);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.legal-items h3,
+.prereq-list h3 {
+  margin: 0 0 6px;
+}
+
+.legal-items p,
+.prereq-list p {
+  margin: 0;
+  color: var(--muted, #a8b8b1);
+}
+
+.redeem-layout {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  .redeem-layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
