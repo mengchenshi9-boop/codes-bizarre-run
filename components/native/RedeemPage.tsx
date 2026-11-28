@@ -49,64 +49,90 @@ const STEPS: { title: string; body: string }[] = [
 
 export default function RedeemPage({ config }: Props) {
   const ui = uiStringsFor(config.language);
+  const fontLinks = config.fontLinks ?? [];
   return (
-    <>
-      <a className="skip-link" href="#main">
-        {ui.skipToContent}
-      </a>
-      <SiteHeader config={config} />
-      <main id="main" className="redeem-page">
-        <div className="container page-head">
-          <h1 className="display">How to redeem a code</h1>
-          <p className="lead">
-            <RichText text={INTRO} />
-          </p>
-        </div>
-        <div className="container redeem-layout">
-          <section id="prerequisites" className="section" aria-labelledby="prerequisites-title">
-            <h2 className="h2" id="prerequisites-title">
-              {PREREQ_TITLE}
-            </h2>
-            <p className="section-note">
-              <RichText text={PREREQ_NOTE} />
+    <html lang={config.language}>
+      <head>
+        {/* /redeem/ is served by this dedicated segment, not through
+            PageRenderer, so it renders its own document — Next wrapped the
+            old output in a bare <html> with no lang (axe html-has-lang). The
+            charset, viewport, title, description, canonical and robots come
+            from Next metadata (generateMetadata, app/redeem/page.tsx):
+            emitting them here too doubled every one of them. The furniture
+            below is the same head set PageRenderer gives every other route. */}
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="theme-color" content={config.visual?.colors?.background ?? "#0f141a"} />
+        {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
+        {fontLinks.length ? (
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        ) : null}
+        {fontLinks.map((href) => (
+          <link key={`preload-${href}`} rel="preload" as="style" href={href} />
+        ))}
+        {fontLinks.map((href) => (
+          <link key={href} rel="stylesheet" href={href} />
+        ))}
+      </head>
+      <body>
+        <a className="skip-link" href="#main">
+          {ui.skipToContent}
+        </a>
+        <SiteHeader config={config} />
+        <main id="main" className="redeem-page">
+          <div className="container page-head">
+            <h1 className="display">How to redeem a code</h1>
+            <p className="lead">
+              <RichText text={INTRO} />
             </p>
-            <ul className="prereq-list">
-              {PREREQS.map((item) => (
-                <li key={item.title}>
-                  <h3>{item.title}</h3>
-                  <p>
-                    <RichText text={item.body} />
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </section>
-          <section id="redeem-steps" className="section" aria-labelledby="redeem-steps-title">
-            <h2 className="h2" id="redeem-steps-title">
-              {STEP_TITLE}
-            </h2>
-            <p className="section-note">
-              <RichText text={STEP_NOTE} />
+          </div>
+          <div className="container redeem-layout">
+            <section id="prerequisites" className="section" aria-labelledby="prerequisites-title">
+              <h2 className="h2" id="prerequisites-title">
+                {PREREQ_TITLE}
+              </h2>
+              <p className="section-note">
+                <RichText text={PREREQ_NOTE} />
+              </p>
+              <ul className="prereq-list">
+                {PREREQS.map((item) => (
+                  <li key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>
+                      <RichText text={item.body} />
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section id="redeem-steps" className="section" aria-labelledby="redeem-steps-title">
+              <h2 className="h2" id="redeem-steps-title">
+                {STEP_TITLE}
+              </h2>
+              <p className="section-note">
+                <RichText text={STEP_NOTE} />
+              </p>
+              <ol className="steps">
+                {STEPS.map((step) => (
+                  <li className="step" key={step.title}>
+                    <h3>{step.title}</h3>
+                    <p>
+                      <RichText text={step.body} />
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </div>
+          <div className="container">
+            <p className="legal-back">
+              <a href="/#code-table">{ui.backToCodes}</a>
             </p>
-            <ol className="steps">
-              {STEPS.map((step) => (
-                <li className="step" key={step.title}>
-                  <h3>{step.title}</h3>
-                  <p>
-                    <RichText text={step.body} />
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        </div>
-        <div className="container">
-          <p className="legal-back">
-            <a href="/#code-table">{ui.backToCodes}</a>
-          </p>
-        </div>
-      </main>
-      <SiteFooter config={config} />
-    </>
+          </div>
+        </main>
+        <SiteFooter config={config} />
+      </body>
+    </html>
   );
 }

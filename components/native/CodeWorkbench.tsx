@@ -210,7 +210,7 @@ export function CodeWorkbench({
                   <tr key={row.code} className={`status-${row.status}${isCopied ? " is-copied" : ""}`}>
                     <td data-label={ui.columns.code}>
                       <span className="code-chip" ref={(node) => { chipRefs.current[row.code] = node; }}>
-                        {row.code}
+                        <code>{row.code}</code>
                       </span>
                       <span className={`status-tag ${row.status}`}>{statusTags[row.status]}</span>
                       {row.tested ? <span className="tested-tag">{ui.testedLabel}</span> : null}

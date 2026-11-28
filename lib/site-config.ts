@@ -199,6 +199,16 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** The analytics platforms the owner connected, kept current by Shipsite as
+   *  data (ga4, clarity, cloudflare, plausible {src, domain}). Rendered
+   *  production-only by components/site/AnalyticsTags.tsx from this key —
+   *  never an id hard-coded in a component or the build environment. */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string };
+  } | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;

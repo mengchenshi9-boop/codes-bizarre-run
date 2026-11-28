@@ -6,6 +6,7 @@ import CtaRow from "./CtaRow";
 import ContactForm from "./ContactForm";
 import RichText from "./RichText";
 import UpdatedStamp, { pageUpdatedDate } from "./UpdatedStamp";
+import { imageDerivatives } from "@/lib/images";
 
 type Item = { title: string; body: string };
 type Figure = { src: string; alt: string; caption?: string; credit?: string; sourceUrl?: string };
@@ -32,6 +33,30 @@ function retentionDisclosure(config: unknown): string | null {
   return found;
 }
 
+/**
+ * QA (route-2 img-delivery): the thumbnail ships as a <picture> built from the
+ * build's AVIF/WebP derivatives (lib/images.ts); the original only ever loads
+ * inside it, at the manifest's real width and height.
+ */
+function ThumbnailPicture({ src, alt }: { src: string; alt: string }) {
+  const derived = imageDerivatives(src);
+  if (!derived) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={src} alt={alt} width={960} height={640} loading="lazy" decoding="async" />
+    );
+  }
+  return (
+    <picture>
+      {derived.sources.map((source) => (
+        <source key={source.type} type={source.type} srcSet={source.srcSet} />
+      ))}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} width={derived.width} height={derived.height} loading="lazy" decoding="async" />
+    </picture>
+  );
+}
+
 export default function ContactPage({
   config,
   content,
@@ -53,7 +78,7 @@ export default function ContactPage({
         {ui.skipToForm}
       </a>
       <SiteHeader config={config} />
-      <main id="main">
+      <main id="main" className="contact-page">
         <article>
           <div className="container page-head">
             <h1 className="display">{content.h1}</h1>
@@ -103,8 +128,7 @@ export default function ContactPage({
                   {form?.image ? (
                     <aside className="contact-aside">
                       <figure className="figure contact-figure">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={form.image.src} alt={form.image.alt} width={960} height={640} loading="lazy" />
+                        <ThumbnailPicture src={form.image.src} alt={form.image.alt} />
                         {form.image.caption ? (
                           <figcaption>
                             {form.image.caption}

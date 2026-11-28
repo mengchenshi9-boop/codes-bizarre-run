@@ -1,5 +1,7 @@
 import "./globals.css";
 import "./site-patch.css";
+import AnalyticsTags from "@/components/site/AnalyticsTags";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -11,5 +13,14 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      {children}
+      {/* Owner analytics flow (orq_r17ajkfx12): the one component that reads
+          lib/site-config.json analyticsTags and loads the vendor tags on the
+          production build only. It renders nothing, so its place in the tree
+          never shows in the markup. */}
+      <AnalyticsTags analyticsTags={siteConfig.analyticsTags} />
+    </>
+  );
 }

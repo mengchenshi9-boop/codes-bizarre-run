@@ -220,7 +220,7 @@ function StageMap() {
           strokeLinecap="round"
           strokeDasharray="11 9"
         />
-        <g fontFamily="var(--font-mono)" fontWeight="700">
+        <g fontFamily="var(--font-text)" fontWeight="700">
           <circle cx="58" cy="312" r="15" fill="var(--surface-2)" stroke="var(--accent)" strokeWidth="2.5" />
           <text x="58" y="317" textAnchor="middle" fontSize="14" fill="var(--accent)">
             S

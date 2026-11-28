@@ -140,7 +140,9 @@ main .h2 {
 
 /* (8) The approved sentences scan as short labeled rows. */
 .claim-row + .claim-row {
-  margin-top: 6px;
+  /* Item (4): one 0.6em beat (12px at 17px) between claim rows; the left
+     border stays so the rows still read as labeled claims. */
+  margin-top: 12px;
   padding-left: 10px;
   border-left: 2px solid var(--line);
 }
@@ -149,6 +151,8 @@ main .h2 {
    its own padding beneath it. */
 .contact-main {
   min-width: 0;
+  /* Items (2)/(6): the form column is the page's one reading measure. */
+  max-width: 72ch;
 }
 
 /* (7) The freshness marker beside each inner page head. */
@@ -170,7 +174,8 @@ main .h2 {
 
 /* (11) IBM Plex Mono stays inside the code element; the chip look is kept. */
 .code-chip code {
-  font: inherit;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   letter-spacing: inherit;
   color: inherit;
 }
