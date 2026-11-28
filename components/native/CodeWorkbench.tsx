@@ -136,13 +136,16 @@ export function CodeWorkbench({
 
   return (
     <div className="wb-wrap" data-tool="code-workbench">
+      {/* The visually-hidden label lives on the wrap's shared left edge (its
+          absolute static position follows the first in-flow slot). Inside the
+          padded toolbar it sat 20px in and read as this block's first text. */}
+      <label className="field-label" htmlFor="code-search">
+        {ui.searchLabel}
+      </label>
       <div className="workbench">
         <div className="wb-body">
           <div className="toolbar">
             <div className="search-wrap">
-              <label className="field-label" htmlFor="code-search">
-                {ui.searchLabel}
-              </label>
               <svg className="search-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="9" cy="9" r="6" />
                 <path d="M13.5 13.5 18 18" strokeLinecap="round" />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { absoluteSiteUrl, isPreviewDeployment, siteConfig } from "@/lib/site-config";
 import RedeemPage from "@/components/native/RedeemPage";
+import { Analytics } from "@/components/Analytics";
 
 export const dynamic = "force-static";
 
@@ -20,6 +21,28 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// The root layout returns children untouched (PageRenderer owns the document
+// for authored routes), so this segment renders the full document itself,
+// exactly as app/not-found.tsx does. Letting Next's implicit shell wrap the
+// interior emitted an <html> without lang (axe html-has-lang, serious) and no
+// head of the site's own. Title, description, canonical, robots and the icon
+// come from generateMetadata and the icon convention, hoisted into this head;
+// the layout's CSS (globals + site-patch) rides with the segment as on every
+// other route.
 export default function RedeemRoute() {
-  return <RedeemPage config={siteConfig} />;
+  return (
+    <html lang={siteConfig.language || "en"}>
+      <head>
+        {/* charset, viewport, title, description, canonical and robots come
+            from Next metadata (generateMetadata above; emitting them here too
+            doubled every one of them — see PageRenderer 2026-10-10). */}
+      </head>
+      <body>
+        <RedeemPage config={siteConfig} />
+        {/* Measurement, production build only (owner request 2026-11-27): the
+            same Analytics component PageRenderer mounts, in this body. */}
+        <Analytics />
+      </body>
+    </html>
+  );
 }

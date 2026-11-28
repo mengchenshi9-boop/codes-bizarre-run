@@ -84,7 +84,7 @@ export default function ContactPage({
             if (section.id === "message-form") {
               return (
                 <div className="container contact-layout" key={section.id}>
-                  <section id="message-form" aria-labelledby="message-form-title" className="contact-card">
+                  <div className="contact-col">
                     <h2 className="h2" id="message-form-title">{section.title}</h2>
                     {section.body ? <p className="section-note"><RichText text={section.body} /></p> : null}
                     {retention ? (
@@ -92,8 +92,10 @@ export default function ContactPage({
                         <RichText text={retention} />
                       </p>
                     ) : null}
-                    <ContactForm ui={ui} />
-                  </section>
+                    <section id="message-form" aria-labelledby="message-form-title" className="contact-card">
+                      <ContactForm ui={ui} />
+                    </section>
+                  </div>
                   {form?.image ? (
                     <aside className="contact-aside">
                       <figure className="figure contact-figure">
