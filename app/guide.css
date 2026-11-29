@@ -1,0 +1,466 @@
+/* =====================================================================
+   guide.css — the layer written with the pages.
+   Loaded after globals.css (these rules win ties against it); rules
+   that touch names the injected recipe sheet also styles are scoped
+   under main so they win ties there too. Sections separate by space,
+   a tone step or a change of scale — never by drawn divider lines.
+   The conflict ledger and the update log are real dated tables and
+   keep their hairline row separators.
+   ===================================================================== */
+
+/* ---------- rhythm ---------- */
+main > section + section { margin-top: var(--space-section); }
+main.page .container > * + * { margin-top: var(--space-section); }
+main h2 { margin-top: 0; }
+
+/* ---------- home: hero copy column ---------- */
+main .stage-copy {
+  display: grid;
+  gap: var(--space-group);
+  align-content: center;
+  min-width: 0;
+}
+
+/* ---------- home: paragraphs and quiet cta under the board ---------- */
+main .board-after {
+  max-width: 72ch;
+  color: var(--muted);
+  margin: var(--space-group) 0 0;
+}
+
+/* ---------- home: stills band ---------- */
+main .strip-frame {
+  margin: 0;
+  flex: none;
+  width: 220px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+main .strip-frame img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+main .strip-caption {
+  margin: 14px auto 0;
+  padding-inline: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- home: sections ---------- */
+main .page-section > h2 { max-width: 30ch; }
+main .section-lead {
+  max-width: 62ch;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+main .page-section .section-lead + .section-lead { margin-top: 10px; }
+main .page-section .section-lead:last-of-type { margin-bottom: var(--space-group); }
+main .how-decide .defs-list { margin-top: var(--space-group); }
+main .def-row { display: grid; gap: 4px; align-content: start; }
+main .def-row dt { font-weight: 600; color: var(--text); }
+main .def-row dd { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+
+/* ---------- home: conflict ledger (a dated table, keeps row rules) ---------- */
+main .conflict {
+  background: var(--surface);
+  padding-block: var(--space-section);
+}
+main .ledger-list { max-width: 900px; }
+main .ledger-row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 6px 24px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+main .ledger-row:first-child { border-top: 0; padding-top: 0; }
+main .ledger-who { font-weight: 600; font-size: 15px; }
+main .ledger-claim { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+
+/* ---------- home: next-code watch ---------- */
+main .watch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 430px);
+  gap: var(--space-section) var(--space-group);
+  align-items: center;
+}
+main .watch-copy { display: grid; gap: 10px; min-width: 0; }
+main .watch-copy p { margin: 0; color: var(--muted); max-width: 60ch; }
+main .watch-copy .jump-links { margin-top: 6px; }
+main .watch-media { margin: 0; display: grid; gap: 8px; }
+main .watch-media img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-card);
+}
+main .watch-media figcaption { color: var(--muted); font-size: 13px; }
+
+/* ---------- home: faq ---------- */
+main .faq-section .faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-group) var(--space-group);
+  max-width: 1000px;
+}
+main .faq-item { display: grid; gap: 6px; align-content: start; }
+main .faq-item h3 { margin: 0; font-size: 17px; line-height: 1.4; }
+main .faq-item p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+
+/* ---------- board table cells ---------- */
+main .c-actions-head { width: 1%; white-space: nowrap; }
+main td.c-code { white-space: nowrap; }
+main td.c-reward { min-width: 210px; }
+main td.c-status { white-space: nowrap; }
+main td.c-source { min-width: 190px; }
+main .source-date,
+main .source-note {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ---------- board: empty states ---------- */
+main .empty-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: var(--step-h3);
+}
+main .empty-body { margin: 0; color: var(--muted); }
+main .empty-note { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; }
+
+/* ---------- chrome: menu word beside the toggle ---------- */
+.menu-word { font-size: 13px; color: var(--muted); }
+
+/* ---------- contact form details ---------- */
+.form-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: var(--step-h3);
+}
+.form-intro { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.field--wide { grid-column: 1 / -1; }
+.field-note { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.field-optional { color: var(--muted); font-weight: 400; }
+.cf-status { margin: 12px 0 0; font-size: 14.5px; min-height: 1.4em; }
+.cf-status:empty { display: none; }
+
+/* ---------- legal pages ---------- */
+main .toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+}
+main .toc-list a { color: var(--muted); }
+main .toc-list a:hover { color: var(--text); }
+main .legal-grid {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: var(--space-section) var(--space-group);
+  align-items: start;
+}
+main .legal-toc { position: sticky; top: 96px; }
+main .legal-prose { max-width: 72ch; min-width: 0; }
+main .legal-prose h2 { margin-top: 2.25rem; }
+main .legal-prose h2:first-child { margin-top: 0; }
+
+/* ---------- redeem ---------- */
+main .prep-panel {
+  background: var(--surface-2);
+  border-radius: var(--radius-card);
+  padding: var(--space-group) 24px;
+}
+main .prep-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+main .prep-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+main .prep-tick {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 3px;
+  color: var(--working);
+}
+main .prep-term { font-weight: 600; }
+main .prep-def { color: var(--muted); }
+main .redeem-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-group);
+  align-items: start;
+  margin-top: var(--space-group);
+}
+main .redeem-section .steps li::before { content: none; }
+main .redeem-section .steps li { position: relative; }
+main .step-num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  border: 2px solid var(--edge);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+/* ---------- why codes fail ---------- */
+main .cause-list {
+  list-style: none;
+  margin: var(--space-group) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+main .cause-list li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+}
+main .cause-num {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--edge);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--accent);
+}
+main .chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: var(--space-group) 0 0;
+}
+main .chip-row .checkpoint { cursor: default; }
+
+/* ---------- callouts (why / discord / about) ---------- */
+main .callout {
+  background: var(--surface-2);
+  border-radius: var(--radius-card);
+  padding: 22px 24px;
+}
+main .callout .section-lead:last-of-type { margin-bottom: 0; }
+
+/* ---------- items ---------- */
+main .items-section .item-grid { margin-top: var(--space-group); }
+main .item-card--lead {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 18px;
+  align-items: start;
+  background: var(--surface-2);
+  padding: 24px;
+}
+main .item-card--lead .item-icon { width: 40px; height: 40px; }
+
+/* ---------- update log (a dated table, keeps row rules) ---------- */
+main .log-list {
+  list-style: none;
+  margin: var(--space-group) 0 0;
+  padding: 0;
+  max-width: 900px;
+}
+main .log-list li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 6px 24px;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+main .log-list li:first-child { border-top: 0; padding-top: 0; }
+main .log-date {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+/* ---------- discord ---------- */
+main .server-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: var(--space-group);
+}
+main .server-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 20px 22px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+main .server-cards .callout { grid-column: 1 / -1; }
+main .official-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: var(--space-group);
+}
+main .official-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+/* ---------- about: the checking method flow ---------- */
+main .flow-map {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--space-group);
+}
+main .flow-node {
+  display: inline-block;
+  background: var(--surface-2);
+  border: 2px solid var(--edge);
+  border-radius: var(--radius-control);
+  padding: 8px 14px;
+  font-size: 14px;
+}
+main .flow-arrow {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  flex: none;
+}
+
+/* ---------- sources blocks (shared by the guides) ---------- */
+main .sources-section .source-list { margin-top: var(--space-group); }
+
+/* ---------- phone ---------- */
+@media (max-width: 900px) {
+  main .watch-grid,
+  main .redeem-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-group);
+  }
+  main .faq-section .faq { grid-template-columns: 1fr; }
+  main .ledger-row,
+  main .log-list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  main .fields { grid-template-columns: 1fr; }
+  main .field--wide { grid-column: auto; }
+  main .legal-grid { grid-template-columns: 1fr; }
+  main .legal-toc { position: static; }
+  main .server-cards,
+  main .official-grid { grid-template-columns: 1fr; }
+  main .item-card--lead { grid-template-columns: minmax(0, 1fr); }
+  main .strip-frame { width: 170px; }
+  main .strip-frame img { height: 118px; }
+}
+
+/* ---- fixes from the first render review ---- */
+
+/* Search: the label sits above the field; the input gets its own 2px edge */
+main .search { display: grid; gap: 6px; border: 0; background: transparent; padding: 0; }
+main .search > label { font-size: 13px; color: var(--muted); padding: 0; }
+main .search input {
+  height: 46px; width: 100%;
+  background: var(--surface-2); border: 2px solid var(--edge);
+  border-radius: var(--radius-control); padding: 0 14px;
+  color: var(--text); font-size: 15px; font-family: var(--font-body);
+}
+main .search input::placeholder { color: var(--muted); }
+main .search input:focus-visible { border-color: var(--accent); outline: none; }
+
+/* Status strip: plain text — neutralize the segment-bar span styles */
+main .status-strip span {
+  position: static; width: auto; height: auto; opacity: 1;
+  display: inline; margin: 0; padding: 0; clip: auto;
+}
+
+/* Status legend: the checkpoint--* classes are the recipe's status-bar
+   segments (absolutely positioned) — normalize them into static pills */
+main .chip-row .checkpoint {
+  position: static; width: auto; height: auto; opacity: 1; clip: auto;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px; border-radius: 999px; font-size: 13.5px;
+  border: 2px solid var(--edge); background: var(--surface);
+}
+main .chip-row .checkpoint--working { border-color: var(--working); color: var(--working); }
+main .chip-row .checkpoint--expired { border-color: var(--expired); color: var(--expired); }
+main .chip-row .checkpoint--unconfirmed { border-color: var(--unconfirmed); color: var(--unconfirmed); }
+
+/* Definition pairs read as term line + text line, never glued inline */
+main dl.defs-list dt { display: block; margin: 0; }
+main dl.defs-list dd { display: block; margin: 3px 0 0; }
+main .source-list li { display: grid; gap: 4px; }
+
+/* Prep checklist: tick left, term beside it, text under the term */
+main .prep-list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 4px 12px; align-items: start; }
+main .prep-tick { grid-column: 1; grid-row: 1; }
+main .prep-term { grid-column: 2; grid-row: 1; }
+main .prep-def { grid-column: 2; grid-row: 2; }
+
+/* Phone: the table leads the first screen — hero chrome steps aside */
+@media (max-width: 720px) {
+  main .jump-links { display: none; }
+  main .stage { padding-top: 28px; }
+  main .stage .lede { font-size: 15px; }
+  main .codes td.c-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+}
+
+/* Item icons are stroked line drawings — give every shape the stroke */
+main .item-icon { color: var(--accent); }
+main .item-icon svg,
+main .flow-node svg {
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---- second render review (turn 4) ---- */
+/* The page's own title is its strongest line */
+main .page-hero h1 { font-size: clamp(26px, 3vw, 34px); }
+/* One left edge: hero and prose share the container's left line */
+main .page-hero { margin-inline: 0; }
+main .prose { margin-inline: 0; max-width: 72ch; }
+/* Terms' TOC is bare anchors: give each its own line */
+main .legal-toc { display: grid; gap: 10px; }
+main .legal-toc a { font-size: 15px; color: var(--text-muted); }
+main .legal-toc a:hover { color: var(--text); }
+/* Status strip: plain running text, no segment-chip leftovers */
+main .status-strip span { border: 0; background: none; }
+main .status-strip { flex: 1 1 auto; min-width: 220px; }
+@media (max-width: 720px) {
+  main .status-strip { flex-basis: 100%; max-width: none; }
+}

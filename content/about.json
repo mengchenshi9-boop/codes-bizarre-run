@@ -1,0 +1,42 @@
+{
+  "title": "About Codes Bizarre Run",
+  "description": "Who runs Codes Bizarre Run and how the code table is checked: sources, conflict rules, the three-day recheck target, and how to report a bad code.",
+  "h1": "About Codes Bizarre Run",
+  "heroText": "An independent, unofficial fan reference for A Bizarre Run codes: what the site does, how the table is checked, and what it deliberately does not do.",
+  "ctas": [
+    { "label": "See the working codes", "href": "/", "primary": true },
+    { "label": "Report a code", "href": "/contact/", "primary": false }
+  ],
+  "sections": [
+    {
+      "id": "what-this-site-is",
+      "title": "What this site is",
+      "body": "Codes Bizarre Run is an independent, unofficial fan reference for A Bizarre Run codes — not affiliated with the developer Current or with Roblox. It does one job: keep a table of every code the dated sources agree on, mark each row Working, Expired or Unconfirmed, and show where each claim came from.",
+      "items": []
+    },
+    {
+      "id": "how-the-table-is-checked",
+      "title": "How the table is checked",
+      "body": "Three dated sources are watched: Try Hard Guides' code list, Pocket Tactics' list and the A Bizarre Run Wiki with the timeline it keeps. The table aims for a full re-check about every three days — the last full check was November 27, 2026, landing at 7 working, 9 expired and 1 unconfirmed. When two sources disagree, both claims stay on the row and the newer dated claim decides. When only one source lists a code, it stays Unconfirmed until a second source corroborates it.",
+      "items": []
+    },
+    {
+      "id": "no-accounts-no-price",
+      "title": "No accounts, no price",
+      "body": "The site is free, keeps no accounts and sells nothing. The only data it holds is the contact form's messages, kept 90 days and then deleted — the [privacy policy](/privacy/) lists every practice.",
+      "items": []
+    },
+    {
+      "id": "report-a-code",
+      "title": "Report a code",
+      "body": "Found a dead code the table still calls working, or a new one it is missing? The [contact form](/contact/) takes reports without a login — a code, what the game said, and when is enough. Reports feed the next check, and the [update log](/updates/) records what changed.",
+      "items": []
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "About Codes Bizarre Run",
+    "dateModified": "2026-11-29"
+  }
+}

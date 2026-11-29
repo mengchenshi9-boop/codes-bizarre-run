@@ -1,0 +1,64 @@
+{
+  "title": "A Bizarre Run Discord: Where Codes Drop",
+  "description": "Where new A Bizarre Run codes drop first: the public Discord servers, the official Roblox places, and how this site confirms a code before marking it working.",
+  "h1": "Where new A Bizarre Run codes drop first",
+  "heroText": "Codes surface in Discord servers hours before media lists update — but neither public server is confirmed official, so this page shows both, the official places, and how the table stays honest.",
+  "ctas": [
+    { "label": "Back to the working codes", "href": "/", "primary": true },
+    { "label": "See what changed at the last check", "href": "/updates/", "primary": false }
+  ],
+  "sections": [
+    {
+      "id": "where-codes-surface-first",
+      "title": "Where codes surface first",
+      "body": "New A Bizarre Run codes appear in Discord servers hours before the media lists catch up. The game's Roblox page links its community out but names neither server as official, and the wiki that tracks the game says outright it cannot tell which public server the developer runs. Judge a server by its pinned rules and announcement channels before trusting its codes.",
+      "items": []
+    },
+    {
+      "id": "the-public-servers",
+      "title": "The public servers",
+      "body": "Two large public servers carry the game's name. Both invites were live at the wiki's November 21 check.",
+      "items": [
+        {
+          "title": "A Bizarre Run (invite: abizarrerun)",
+          "body": "About 278,000 members. Linked from Destructoid's coverage as the game's community hub. [discord.com/invite/abizarrerun](https://discord.com/invite/abizarrerun)"
+        },
+        {
+          "title": "A Bizarre Run Official (invite: bizarrerun)",
+          "body": "About 45,000 members. Surfaces in search alongside the game's name. [discord.com/invite/bizarrerun](https://discord.com/invite/bizarrerun)"
+        },
+        {
+          "title": "Neither is confirmed official",
+          "body": "The game's Roblox page and the wiki's links page name neither server as the developer's own. If a server's codes channel disagrees with the dated media lists, the [table](/) sides with the lists until a second source corroborates."
+        }
+      ]
+    },
+    {
+      "id": "the-official-places",
+      "title": "The official places",
+      "body": "Two places carry the developer's own word: the game page and its community.",
+      "items": [
+        {
+          "title": "A Bizarre Run on Roblox",
+          "body": "The game's page, its update notices and its social links. [roblox.com/games/108055619068945](https://www.roblox.com/games/108055619068945/A-Bizarre-Run)"
+        },
+        {
+          "title": "A Bizarre Run By Current",
+          "body": "The developer's Roblox community, around 520,000 members. [roblox.com/communities/103629467](https://www.roblox.com/communities/103629467/A-Bizarre-Run-By-Current)"
+        }
+      ]
+    },
+    {
+      "id": "how-this-site-uses-discord",
+      "title": "How this site uses Discord",
+      "body": "A code that appears only in a Discord post stays Unconfirmed on this table until a dated media list corroborates it — that is why STAGE3FIX is still marked so. The working side of [the codes table](/) only carries codes a dated source has published, and the [update log](/updates/) records each new arrival with its date and source.",
+      "items": []
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "A Bizarre Run Discord: Where Codes Drop",
+    "dateModified": "2026-11-29"
+  }
+}

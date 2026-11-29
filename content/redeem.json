@@ -1,0 +1,85 @@
+{
+  "title": "How to Redeem A Bizarre Run Codes (Step by Step)",
+  "description": "Redeem A Bizarre Run codes in under a minute: the three prerequisites to clear first, the exact in-game steps, and what to do when a code is refused.",
+  "h1": "How to redeem A Bizarre Run codes",
+  "heroText": "Three things to clear before the Codes button answers, then four steps inside the game. Written from the game's own interface labels, with each claim linked to its source.",
+  "ctas": [
+    { "label": "Back to the working codes", "href": "/", "primary": true },
+    { "label": "Code refused? Why codes stop working", "href": "/why-codes-not-working/", "primary": false }
+  ],
+  "sections": [
+    {
+      "id": "before-you-start",
+      "title": "Before you start: the three prerequisites",
+      "body": "All three come from the same place: the sources' walkthroughs assume you are past the tutorial, in the lobby, with the second stage unlocked.",
+      "items": [
+        {
+          "title": "Finish the tutorial first",
+          "body": "New accounts start in the tutorial. The redeem guides' steps all begin in the main lobby, so clear the tutorial races before you hunt for the button."
+        },
+        {
+          "title": "Race up to the second stage",
+          "body": "The game unlocks its second stage after your first three races. Codes that grant Stand Arrows only make sense once a stand can be summoned — the walkthroughs assume you are there."
+        },
+        {
+          "title": "Know where the button sits",
+          "body": "The Codes button sits at the bottom of the lobby screen. On a small phone it can sit below the fold — scroll down if you do not see it."
+        }
+      ]
+    },
+    {
+      "id": "redeem-steps",
+      "title": "Redeeming a code, step by step",
+      "body": "Four steps inside the game, using the interface labels the game itself shows.",
+      "steps": [
+        {
+          "title": "Launch A Bizarre Run in Roblox",
+          "body": "Open the game's page ([A Bizarre Run on Roblox](https://www.roblox.com/games/108055619068945/A-Bizarre-Run)) and press play. The game opens into the lobby."
+        },
+        {
+          "title": "Find the Codes button at the bottom of the screen",
+          "body": "Destructoid's walkthrough describes the Codes button on the bottom rail of the lobby; Fandom's guide routes through the shop. If one route does not show it, try the other before assuming the game changed."
+        },
+        {
+          "title": "Press Codes to open the entry box",
+          "body": "A text field labelled Enter Code opens above the rail."
+        },
+        {
+          "title": "Paste a code and press Redeem",
+          "body": "Type it exactly: capital letters, no spaces. Codes are case-sensitive and work once per account ([A Bizarre Run Wiki, checked Nov 21](https://a-bizarre-run.wiki/codes/)). Rewards land immediately."
+        }
+      ]
+    },
+    {
+      "id": "when-a-code-is-refused",
+      "title": "When the game refuses a code",
+      "body": "A refused code is one of three things, in this order: a casing slip in the entry box, a code this account already redeemed, or a code that expired since the table's last full check on November 27. [The troubleshooting page](/why-codes-not-working/) walks each cause and its fix, and the codes table itself is re-checked about every three days so a dead code does not sit there long.",
+      "items": []
+    },
+    {
+      "id": "where-these-steps-come-from",
+      "title": "Where these steps come from",
+      "body": "Every step above is attributable to a dated, public source. Where two sources route differently — the lobby button against the shop — both are named rather than averaged.",
+      "items": [
+        {
+          "title": "Try Hard Guides — Nov 27, 2026",
+          "body": "The freshest full code list and redeem walkthrough. [tryhardguides.com/a-bizarre-run-codes](https://tryhardguides.com/a-bizarre-run-codes/)"
+        },
+        {
+          "title": "Pocket Tactics — Nov 22, 2026",
+          "body": "Code list rewrite and its redeem route. [pockettactics.com/a-bizarre-run](https://www.pockettactics.com/a-bizarre-run)"
+        },
+        {
+          "title": "A Bizarre Run Wiki — checked Nov 21, 2026",
+          "body": "Game facts, the source timeline and both redeem routes on record. [a-bizarre-run.wiki/codes](https://a-bizarre-run.wiki/codes/)"
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "How to Redeem A Bizarre Run Codes (Step by Step)",
+    "dateModified": "2026-11-29"
+  }
+}

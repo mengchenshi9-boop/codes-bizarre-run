@@ -1,11 +1,11 @@
 {
   "name": "Codes Bizarre Run",
   "short_name": "Codes Bizarre Run",
-  "description": "Codes Bizarre Run lists every A Bizarre Run code with its reward, status and the date we last checked it, plus the exact in-game redeem steps. Free, no sign-up.",
+  "description": "Every A Bizarre Run code in one table: 7 working, 9 expired, each with its reward, status, source and last-checked date. Copy in one tap, free, no login.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0e1d19",
-  "theme_color": "#0e1d19",
+  "background_color": "#142823",
+  "theme_color": "#142823",
   "icons": [
     {
       "src": "/favicon.svg",

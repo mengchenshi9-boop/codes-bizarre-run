@@ -4,12 +4,12 @@ import { run as datasetQuery } from "./capability-ops/dataset-query";
 
 export const capabilityContracts: CapabilityContract[] = [
   {
-    "id": "code-lookup",
-    "title": "Find and copy a working A Bizarre Run code",
-    "summary": "Filters and searches the code table the page publishes by status and by code or reward text, and copies the chosen code (one row, or every row marked working) to the clipboard.",
+    "id": "codes-finder",
+    "title": "Find a working code and copy it",
+    "summary": "Search and filter the 17 published A Bizarre Run code rows by code text, reward or status, then copy a single code or all seven working codes to the clipboard.",
     "operation": "dataset-query",
     "params": {
-      "source": "code-table",
+      "source": "working-codes",
       "pageSize": 25,
       "searchColumns": [
         "0",
@@ -19,13 +19,13 @@ export const capabilityContracts: CapabilityContract[] = [
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "Filtering and copying happen in the visitor's browser on rows the page already shows; nothing is uploaded.",
+    "privacyNote": "The search runs in the visitor's browser over the rows already on the page; no query, code or copy leaves the device.",
     "inputs": [
       {
         "id": "query",
         "kind": "text",
-        "label": "Search a code or a reward",
-        "placeholder": "QOLUPD, arrows, cash"
+        "label": "Search a code or reward",
+        "placeholder": "QOLUPD, arrows, 2000 cash"
       },
       {
         "id": "status",
@@ -34,19 +34,19 @@ export const capabilityContracts: CapabilityContract[] = [
         "options": [
           {
             "value": "all",
-            "label": "All 17 codes"
+            "label": "All 17"
           },
           {
             "value": "working",
-            "label": "Working"
+            "label": "Working 7"
           },
           {
             "value": "expired",
-            "label": "Expired"
+            "label": "Expired 9"
           },
           {
             "value": "unconfirmed",
-            "label": "Unconfirmed"
+            "label": "Unconfirmed 1"
           }
         ]
       }
@@ -54,40 +54,41 @@ export const capabilityContracts: CapabilityContract[] = [
     "outputs": [
       {
         "kind": "table",
-        "label": "Matching code rows"
+        "label": "Code rows that match the search"
       },
       {
         "kind": "text",
-        "label": "The code on the clipboard, confirmed in its row"
+        "label": "The copied code, or all seven working codes, on the clipboard"
       }
     ],
     "states": {
-      "idle": "All 17 rows, working first, each with its status rail, dated stamp and source; t",
-      "working": "Not applicable: filtering runs in the browser as the visitor types, under 50ms;",
-      "success": "A copied row reads Copied ✓ for 1.5s on a gold tint, its chip text changes and a",
-      "error": "Clipboard refused (in-app browser): the row's code is selected on screen and the row says Press and hold to copy.",
-      "empty": "No row matches: the table area says No code matches \"query\", offers Clear search and lists the working chips to go back"
+      "idle": "All 17 rows in the copy's order, the search field ready, the board's head showin",
+      "working": "Filtering is instant on each keystroke; rows drop out and the tick strip dims th",
+      "success": "Matching rows render; the row's Copy becomes Copied ✓ for 1.2s; Copy all 7 worki",
+      "error": "Clipboard refused: the row's button reads Press Ctrl+C and the code chip stays selected so the visitor can copy by hand.",
+      "empty": "No rows: the board shows 'No codes match that search.' with one button, Show all 17 codes, which clears the query and th"
     },
     "validation": [
       {
-        "id": "trim",
-        "rule": "The query is trimmed and matched case-insensitively against code and reward.",
-        "message": "Search is case-insensitive; spaces are ignored."
+        "id": "query-charset",
+        "rule": "at most 40 characters; letters, digits and spaces are kept, other characters are ignored",
+        "message": "Codes are letters and digits only"
       }
     ],
     "limits": {
-      "notes": "Runs entirely on the 17 rows already in the page; no request, no account, nothing stored."
+      "maxInputBytes": 1024,
+      "notes": "Client-side filter and clipboard write over 17 rows already published on the page; nothing is sent anywhere."
     },
     "telemetry": [
       "task-start",
-      "code-lookup",
-      "task-complete"
+      "task-complete",
+      "export"
     ]
   }
 ];
 
 export const capabilityRunners: Record<string, CapabilityRunner> = {
-  "code-lookup": datasetQuery,
+  "codes-finder": datasetQuery,
 };
 
 export function capabilityById(id?: string): CapabilityContract | undefined {

@@ -1,0 +1,91 @@
+{
+  "title": "A Bizarre Run Code Not Working? Why and How to Fix It",
+  "description": "Why an A Bizarre Run code stops working: casing slips, one-time limits, locked prerequisites and fast expiry — each cause with its fix, checked against dated sources.",
+  "h1": "Why your A Bizarre Run code is not working",
+  "heroText": "Four causes, in the order to check them. The first three you can fix in a minute; the fourth is this site's job, and it is dated so you can see how fresh the verdict is.",
+  "ctas": [
+    { "label": "Back to the working codes", "href": "/", "primary": true },
+    { "label": "Report a dead code", "href": "/contact/", "primary": false }
+  ],
+  "sections": [
+    {
+      "id": "the-four-causes",
+      "title": "The four causes",
+      "body": "Work down this list in order — a refused code is almost always one of these.",
+      "items": [
+        {
+          "title": "Typo or casing",
+          "body": "The entry box is exact: codes are capital letters with no spaces ([A Bizarre Run Wiki](https://a-bizarre-run.wiki/codes/)). Re-copy from the table instead of retyping — a trailing space or a lowercase letter fails silently."
+        },
+        {
+          "title": "Already redeemed on this account",
+          "body": "Codes work once per account. A code that worked for you before will refuse a second time, and there is no way to redeem it again."
+        },
+        {
+          "title": "Prerequisites not cleared",
+          "body": "The walkthroughs' redeem steps assume you finished the tutorial and unlocked the second stage; the [redeem guide](/redeem/) lists exactly what to clear first."
+        },
+        {
+          "title": "The code expired",
+          "body": "Milestone and event codes rotate without warning — RELEASE, the SHUTDOWNSORRY pair and SUPPLYPACKAGE were all live in early November and retired by the 22nd. The [update log](/updates/) records every retirement with its date."
+        }
+      ]
+    },
+    {
+      "id": "what-the-statuses-mean",
+      "title": "What the table's statuses mean",
+      "body": "The table marks a row Working when a dated source names it working and no newer source contradicts it; Expired when a dated source retired it and no newer source revives it; Unconfirmed when only one source lists it and none has corroborated. STAGE3FIX is today's unconfirmed row — listed by Pocket Tactics on Nov 22, seen nowhere since.",
+      "items": []
+    },
+    {
+      "id": "what-to-do-next",
+      "title": "What to do next",
+      "body": "If none of the four causes matches, the fastest paths are these.",
+      "items": [
+        {
+          "title": "Re-copy from the table",
+          "body": "Open [the codes page](/), filter to Working, and use a row's copy button — it writes the exact string to your clipboard."
+        },
+        {
+          "title": "Check what changed since the last check",
+          "body": "The [update log](/updates/) lists every change since November 9 with dates and sources."
+        },
+        {
+          "title": "Report the code",
+          "body": "Still refused after all four causes? [Tell us through the contact form](/contact/) — a code, what the game said, and when. Reports shape the next check."
+        }
+      ]
+    },
+    {
+      "id": "when-two-sources-disagree",
+      "title": "When two sources disagree",
+      "body": "RELEASE shows how the table handles a live disagreement: Try Hard Guides' Nov 27 list still carries it as working; Pocket Tactics and two other sources retired it on Nov 16 and Nov 22. The row shows both claims side by side and marks the code Expired, because the newer dated claim wins until a newer one says otherwise.",
+      "items": []
+    },
+    {
+      "id": "sources",
+      "title": "Where these causes come from",
+      "body": "Each cause above is checked against dated, public sources rather than forum chatter.",
+      "items": [
+        {
+          "title": "Try Hard Guides — Nov 27, 2026",
+          "body": "The freshest full list, including its redeem notes. [tryhardguides.com/a-bizarre-run-codes](https://tryhardguides.com/a-bizarre-run-codes/)"
+        },
+        {
+          "title": "Pocket Tactics — Nov 22, 2026",
+          "body": "The list rewrite and its expiry calls. [pockettactics.com/a-bizarre-run](https://www.pockettactics.com/a-bizarre-run)"
+        },
+        {
+          "title": "A Bizarre Run Wiki — checked Nov 21, 2026",
+          "body": "Casing rules, one-use-per-account and the source timeline. [a-bizarre-run.wiki/codes](https://a-bizarre-run.wiki/codes/)"
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "A Bizarre Run Code Not Working? Why and How to Fix It",
+    "dateModified": "2026-11-29"
+  }
+}

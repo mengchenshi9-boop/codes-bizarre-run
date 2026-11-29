@@ -1,77 +1,45 @@
 {
-  "title": "Terms of Use — Codes Bizarre Run",
-  "description": "How the Codes Bizarre Run code table may be used, what it promises and what it does not: an unofficial A Bizarre Run fan reference, not run by the developer.",
-  "h1": "Terms of Use",
-  "heroText": "These terms cover this site only. They do not change Roblox's terms or the game's own rules.",
-  "ctas": [
-    {
-      "label": "Home",
-      "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/",
-      "primary": false
-    },
-    {
-      "label": "Privacy",
-      "href": "/privacy/",
-      "primary": false
-    }
-  ],
+  "title": "Terms of Service — Codes Bizarre Run",
+  "description": "Terms of Service for Codes Bizarre Run: data practices, commitments, and how to reach the operator.",
+  "h1": "Terms of Service",
+  "heroText": "This page states the terms of service for Codes Bizarre Run. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "unofficial",
-      "title": "An unofficial reference",
-      "body": "Codes Bizarre Run is a fan reference about the game A Bizarre Run. It is not run by the game's developer, Roblox, or anyone working with them. Game data and codes remain the property of the game's creators.",
-      "items": [
-        {
-          "title": "No endorsement claimed",
-          "body": "A reference to the game, its codes or its Discord is not a claim of official status."
-        }
-      ]
+      "id": "unofficial-fan-site-not-affiliated-with-or-endor",
+      "title": "Unofficial Fan Site; Not Affiliated With Or Endorsed By Roblox Or A Bizarre Run By Current.",
+      "body": "Codes Bizarre Run is an unofficial fan reference for the Roblox game A Bizarre Run. It is not affiliated with, endorsed by, sponsored by or connected to Roblox Corporation or to the developer of A Bizarre Run, and it claims no official status. The game's name is used only to describe the codes collected here, and all trademarks belong to their respective owners."
     },
     {
-      "id": "accuracy",
-      "title": "What the code table promises",
-      "body": "Codes are checked and dated, and each row names its source. A code marked working can still fail for reasons on your side.",
-      "items": [
-        {
-          "title": "Accuracy of rewards",
-          "body": "When a source does not itemise a reward, the table says so instead of guessing."
-        },
-        {
-          "title": "Expiry without warning",
-          "body": "The developer can end any code at any time. A code can stop working between your visit and the next full check."
-        }
-      ]
+      "id": "content-provided-as-is",
+      "title": "Content Provided As Is",
+      "body": "Code lists on this site are compiled from dated public sources and re-checked on the schedule described on the home page, but code availability changes without notice and mistakes are possible. The site is provided as is, without warranties of any kind. A code that fails in the game costs you nothing: entering it is free and reversible."
     },
     {
-      "id": "use",
-      "title": "Using this site",
-      "body": "Copy codes and reuse them in the game. Do not republish the table whole or scrape it."
+      "id": "acceptable-use",
+      "title": "Acceptable Use",
+      "body": "You may read, copy and share the codes and explanations here freely, including the code strings themselves. You may not use the site to break Roblox's rules or the game's own rules, and automated scraping that degrades the service for other readers may be rate-limited. The contact form exists for code reports and corrections; please do not use it for spam."
     },
     {
-      "id": "liability",
-      "title": "Limits",
-      "body": "Nothing is sold, so nothing is charged. The site is provided as it is, and in-game losses from a code that stopped working are not the developer's or ours."
+      "id": "your-content",
+      "title": "Messages You Send",
+      "body": "Messages sent through the contact form are kept for 90 days and read only to answer or fix what you reported. Do not include passwords or other credentials in a message: the site never needs them and deletes any that arrive. Sending a message grants no licence over your text beyond reading and answering it."
     },
     {
-      "id": "law",
-      "title": "Governing law",
-      "body": "The site is run by its owner, with no company behind it. Questions about these terms go through the contact form."
+      "id": "no-liability",
+      "title": "No Liability",
+      "body": "To the extent permitted by law, the site's operator is not liable for losses arising from using the site or from relying on a code that has expired. The game itself controls whether a code works; this site only reports what dated public sources say."
+    },
+    {
+      "id": "changes",
+      "title": "Changes To These Terms",
+      "body": "These terms may be updated as the site grows, and this page always states the current version. Changes take effect when this page is updated. The terms were last updated on November 29, 2026."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use",
-    "url": "https://site.example/terms/",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Codes Bizarre Run",
-      "url": "https://site.example/"
-    }
+    "name": "Terms of Service",
+    "dateModified": "2026-11-29"
   }
 }

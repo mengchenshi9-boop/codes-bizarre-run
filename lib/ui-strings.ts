@@ -1,163 +1,144 @@
-/**
- * Every word this site's own code writes for a visitor.
- *
- * Pages pass uiStringsFor(language) to the client tools as a plain object: it
- * holds strings only, because a value that crosses the server/client boundary
- * must be serialisable. The counting helpers below live beside it so the client
- * can format a number with the same words, and no component carries a literal.
- */
+// The site's chrome and tool words, by key, in the site's language.
+// Pages call uiStringsFor(config.language) and pass the result to client
+// components as props; a client component never imports site-config.
+// Every value is plain serializable data — strings only. Counts are
+// composed at the call site with fill(): a function value in this object
+// would fail the server→client prop serialization at prerender.
 
 export type UiStrings = {
-  language: string;
-  skipToContent: string;
-  skipToTable: string;
-  brandMarkAlt: string;
-  headerAction: string;
+  skipLabel: string;
+  navLabel: string;
   menuLabel: string;
   menuCloseLabel: string;
-  navLabel: string;
-  footerGroupsLabel: string;
+  brandTagline: string;
+  headerAction: string;
   searchLabel: string;
   searchPlaceholder: string;
-  filterLabel: string;
-  statusAll: string;
+  filtersLabel: string;
+  filterAll: string;
+  filterWorking: string;
+  filterExpired: string;
+  filterUnconfirmed: string;
+  tableHead: [string, string, string, string];
+  lastFullCheckLabel: string;
+  statusStripPrefix: string;
+  copyRow: string;
+  copyRowAria: string;
+  copied: string;
+  copyFailed: string;
+  copyFailedHint: string;
+  copyAllLabel: string;
+  copyAllAria: string;
+  copyAllCopied: string;
+  notWorking: string;
+  reportTitle: string;
   statusWorking: string;
   statusExpired: string;
   statusUnconfirmed: string;
-  copyAction: string;
-  copyCopied: string;
-  copyManual: string;
-  copyAllAction: string;
-  copyAllDone: string;
-  copyAllEmpty: string;
-  copyHint: string;
-  oneWorking: string;
-  codesWorking: string;
-  oneCodeShown: string;
-  codesShown: string;
-  notWorkingLink: string;
-  testedLabel: string;
+  rowShownAria: string;
   emptyTitle: string;
-  emptyClear: string;
-  showingEmpty: string;
-  checkedLabel: string;
-  rowsChecked: string;
-  sourceDated: string;
-  columns: {
-    code: string;
-    reward: string;
-    listed: string;
-    checked: string;
-    source: string;
-    actions: string;
-  };
-  faqTitle: string;
-  onThisPage: string;
-  tocLabel: string;
-  issuesLabel: string;
-  backToCodes: string;
-  contactNameLabel: string;
-  contactNamePlaceholder: string;
-  contactEmailLabel: string;
-  contactEmailPlaceholder: string;
-  contactEmailHint: string;
-  contactEmailMissing: string;
-  contactMessageLabel: string;
-  skipToForm: string;
-  contactMessagePlaceholder: string;
-  contactMessageHint: string;
-  contactMessageMissing: string;
-  contactSubmit: string;
-  contactSending: string;
-  contactOk: string;
-  contactError: string;
-  contactInvalid: string;
+  emptyBody: string;
+  emptyReset: string;
+  boardLabel: string;
+  boardIntro: string;
+  watchUpdatesLink: string;
+  watchDiscordLink: string;
+  watchCaption: string;
+  emptyWorkingIntro: string;
+  galleryCaption: string;
+  faqHeading: string;
+  formTitle: string;
+  formIntro: string;
+  retention: string;
+  fieldName: string;
+  fieldNameOptional: string;
+  fieldEmail: string;
+  fieldEmailNote: string;
+  fieldMessage: string;
+  messagePlaceholder: string;
+  formSubmit: string;
+  formSending: string;
+  formOk: string;
+  formError: string;
+  formInvalid: string;
 };
 
 const en: UiStrings = {
-  language: "en",
-  skipToContent: "Skip to the codes",
-  skipToTable: "Skip to the code table",
-  brandMarkAlt: "Codes Bizarre Run home",
-  headerAction: "How to redeem",
+  skipLabel: "Skip to the codes table",
+  navLabel: "Primary",
   menuLabel: "Menu",
-  menuCloseLabel: "Close",
-  navLabel: "Pages",
-  footerGroupsLabel: "Site",
-  searchLabel: "Search the codes",
-  searchPlaceholder: "Search a code or a reward",
-  filterLabel: "Show codes",
-  statusAll: "All",
+  menuCloseLabel: "Close menu",
+  brandTagline: "Working A Bizarre Run codes, checked against dated sources",
+  headerAction: "Report a code",
+  searchLabel: "Search codes",
+  searchPlaceholder: "Search a code or reward, e.g. QOLUPD",
+  filtersLabel: "Filter by status",
+  filterAll: "All {n}",
+  filterWorking: "Working {n}",
+  filterExpired: "Expired {n}",
+  filterUnconfirmed: "Unconfirmed {n}",
+  tableHead: ["Code", "Reward", "Status", "Source"],
+  lastFullCheckLabel: "Last full check",
+  statusStripPrefix: "Showing",
+  copyRow: "Copy",
+  copyRowAria: "Copy code {code}",
+  copied: "Copied ✓",
+  copyFailed: "Press Ctrl+C",
+  copyFailedHint:
+    "Your browser refused the clipboard write. The code is selected in its chip; press Ctrl+C (or ⌘C) to copy it.",
+  copyAllLabel: "Copy all {n} working codes",
+  copyAllAria: "Copy all {n} working codes to the clipboard",
+  copyAllCopied: "Copied all {n} working codes ✓",
+  notWorking: "Not working?",
+  reportTitle: "Report a code that failed",
   statusWorking: "Working",
   statusExpired: "Expired",
   statusUnconfirmed: "Unconfirmed",
-  copyAction: "Copy",
-  copyCopied: "Copied",
-  copyManual: "Select the code and copy it by hand",
-  copyAllAction: "Copy all working codes",
-  copyAllDone: "Copied every working code",
-  copyAllEmpty: "No working codes to copy",
-  copyHint: "Paste it into the game's Codes box",
-  oneWorking: "1 code working",
-  codesWorking: "codes working",
-  oneCodeShown: "1 code shown",
-  codesShown: "codes shown",
-  notWorkingLink: "Not working?",
-  testedLabel: "Tested in game",
-  emptyTitle: "No code matches that search",
-  emptyClear: "Clear the search",
-  showingEmpty: "0 of",
-  checkedLabel: "Checked",
-  rowsChecked: "rows checked",
-  sourceDated: "Source dated",
-  columns: {
-    code: "Code",
-    reward: "Reward",
-    listed: "Listed as",
-    checked: "Last checked",
-    source: "Source",
-    actions: "This code",
-  },
-  faqTitle: "Common questions",
-  onThisPage: "On this page",
-  tocLabel: "Sections",
-  issuesLabel: "Something wrong here?",
-  backToCodes: "Back to the code table",
-  contactNameLabel: "Your name",
-  contactNamePlaceholder: "Name or handle",
-  contactEmailLabel: "Your email",
-  contactEmailPlaceholder: "you@example.com",
-  contactEmailHint: "Only used to answer you.",
-  contactEmailMissing: "Add an email so we can reply",
-  contactMessageLabel: "What happened",
-  skipToForm: "Skip to the message form",
-  contactMessagePlaceholder: "The code, what the game said, and when you tried it",
-  contactMessageHint: "The code, the game's message and when you tried it help most.",
-  contactMessageMissing: "Write the message first",
-  contactSubmit: "Send the report",
-  contactSending: "Sending",
-  contactOk: "Stored. Your report is in our inbox and someone reads it.",
-  contactError: "The message did not get through. Try again in a minute.",
-  contactInvalid: "Add an email and a message first.",
+  rowShownAria: "Showing {shown} of {total} rows",
+  emptyTitle: "No codes match this filter",
+  emptyBody: "Clear the search box or pick another status to see the full table.",
+  emptyReset: "Show all codes",
+  boardLabel: "Code board",
+  boardIntro:
+    "Tap a code to copy it, paste it into the game's code box, and press Redeem.",
+  watchUpdatesLink: "See what changed since the last check",
+  watchDiscordLink: "Where new codes drop first",
+  watchCaption:
+    "New codes are announced in community channels first — the watch list below points you at where.",
+  emptyWorkingIntro: "Nothing is marked working right now —",
+  galleryCaption: "The sport behind the game: dirt tracks, starting gates and dusk runs. The world the codes drop into.",
+  faqHeading: "Questions players ask",
+  formTitle: "Send a message",
+  formIntro:
+    "Tell the owner what you found: a new code, a code that stopped working, or a correction to a claim.",
+  retention:
+    "Messages are kept for 90 days, then deleted. Only the site's owner reads them.",
+  fieldName: "Name",
+  fieldNameOptional: " (optional)",
+  fieldEmail: "Email",
+  fieldEmailNote: "Required — replies go here.",
+  fieldMessage: "Message",
+  messagePlaceholder: "Which code, what the game said, and when you tried it",
+  formSubmit: "Send message",
+  formSending: "Sending…",
+  formOk:
+    "Message stored. The owner reads every message and replies where an email is given.",
+  formError: "The message could not be stored. Please try again in a moment.",
+  formInvalid: "Add your email and a message before sending.",
 };
 
-export function uiStringsFor(language?: string): UiStrings {
-  void language;
-  return en;
+/** Compose a template string's {placeholders} at the call site. */
+export function fill(
+  template: string,
+  values: Record<string, string | number>
+): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    key in values ? String(values[key]) : match
+  );
 }
 
-/** "7 codes working", "1 code working". */
-export function formatWorkingCount(n: number, ui: UiStrings): string {
-  return n === 1 ? ui.oneWorking : `${n} ${ui.codesWorking}`;
-}
+const tables: Record<string, UiStrings> = { en };
 
-/** "12 of 17 codes". */
-export function formatRowsShown(shown: number, total: number, ui: UiStrings): string {
-  const noun = total === 1 ? "1 code" : `${total} codes`;
-  return `${shown} of ${noun}`;
-}
-
-/** The one line above the table: how many still work, when they were checked. */
-export function formatHeroHint(working: number, total: number, date: string, ui: UiStrings): string {
-  return `${formatWorkingCount(working, ui)} of ${total}, checked ${date}. ${ui.copyHint}.`;
+export function uiStringsFor(language: string): UiStrings {
+  return tables[language] ?? tables.en;
 }

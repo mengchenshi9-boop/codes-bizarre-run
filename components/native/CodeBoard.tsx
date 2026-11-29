@@ -1,0 +1,390 @@
+"use client";
+
+// The code board — the site's tool (capability codes-finder / dataset-query).
+// Search + four status filters over the 17 rows the page publishes, per-row
+// copy with Copied ✓ feedback, one amber Copy-all action, an empty state, and
+// task telemetry posted to the site's own events route. Everything runs
+// client-side over already-published rows; nothing is sent anywhere else.
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { capabilityById, capabilityRunners } from "@/lib/capabilities";
+import type { CapabilityResult } from "@/lib/capability-runtime";
+import { InlineText } from "./InlineText";
+import { fill, type UiStrings } from "@/lib/ui-strings";
+
+export type BoardRow = {
+  cells: string[];
+  status: "working" | "expired" | "unconfirmed";
+  recordKey: string;
+  observedAt: string;
+  sourceUrl: string;
+  evidenceRefs?: string[];
+};
+
+export type BoardTable = {
+  caption: string;
+  columns: string[];
+  rows: BoardRow[];
+  lastCheckedAt: string;
+};
+
+type Props = {
+  table: BoardTable;
+  ui: UiStrings;
+  contactHref: string;
+  whyHref: string;
+  updatesHref: string;
+  discordHref: string;
+};
+
+type StatusFilter = "all" | "working" | "expired" | "unconfirmed";
+
+function formatDate(iso: string): string {
+  const date = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function sendEvent(name: string, props: Record<string, number | string>) {
+  try {
+    const body = JSON.stringify({ name, path: window.location.pathname, props });
+    void fetch("/api/_site/events", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body,
+      keepalive: true,
+    }).catch(() => undefined);
+  } catch {
+    // Telemetry is best-effort; it never blocks the board.
+  }
+}
+
+export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Props) {
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [copiedRow, setCopiedRow] = useState<string | null>(null);
+  const [copiedAll, setCopiedAll] = useState(false);
+  const [manualCopy, setManualCopy] = useState<string | null>(null);
+  const startedRef = useRef(false);
+  const chipRefs = useRef<Record<string, HTMLSpanElement | null>>({});
+  const timersRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    const timers = timersRef.current;
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, []);
+
+  const counts = useMemo(() => {
+    const tally = { working: 0, expired: 0, unconfirmed: 0 };
+    for (const row of table.rows) tally[row.status] += 1;
+    return tally;
+  }, [table.rows]);
+
+  const contract = capabilityById("codes-finder");
+
+  const localResult: CapabilityResult = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const filtered = table.rows.filter((row) => {
+      const inStatus = statusFilter === "all" || row.status === statusFilter;
+      const inQuery =
+        q === "" || row.cells.slice(0, 2).join(" ").toLowerCase().includes(q);
+      return inStatus && inQuery;
+    });
+    return filtered.length
+      ? {
+          status: "success" as const,
+          table: {
+            columns: table.columns,
+            rows: filtered,
+            lastCheckedAt: table.lastCheckedAt,
+            total: filtered.length,
+          },
+        }
+      : { status: "empty" as const, message: ui.emptyTitle };
+  }, [query, statusFilter, table, ui.emptyTitle]);
+
+  const [capabilityResult, setCapabilityResult] = useState<CapabilityResult | null>(null);
+
+  useEffect(() => {
+    if (!contract) {
+      setCapabilityResult(null);
+      return;
+    }
+    let alive = true;
+    const run = capabilityRunners[contract.id];
+    Promise.resolve(
+      run(
+        { query, status: statusFilter },
+        {
+          params: contract.params,
+          dataset: {
+            columns: table.columns,
+            rows: table.rows,
+            lastCheckedAt: table.lastCheckedAt,
+          },
+        },
+      ),
+    )
+      .then((outcome) => {
+        if (alive) setCapabilityResult(outcome);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [contract, query, statusFilter, table]);
+
+  const result: CapabilityResult = capabilityResult ?? localResult;
+
+  const rawRows =
+    result.status === "success" && result.table ? result.table.rows : [];
+  const rows: BoardRow[] = rawRows.map((row) => ({
+    cells: row.cells,
+    status:
+      row.status === "working" || row.status === "expired"
+        ? row.status
+        : "unconfirmed",
+    recordKey: row.recordKey ?? row.cells[0],
+    observedAt: row.observedAt ?? table.lastCheckedAt,
+    sourceUrl: row.sourceUrl ?? "",
+    evidenceRefs: row.evidenceRefs,
+  }));
+
+  const markStarted = useCallback(() => {
+    if (!startedRef.current) {
+      startedRef.current = true;
+      sendEvent("task_start", {});
+    }
+  }, []);
+
+  useEffect(() => {
+    if (startedRef.current) {
+      sendEvent("task_complete", { shown: rows.length });
+    }
+  }, [rows.length]);
+
+  const copyText = useCallback(async (text: string): Promise<boolean> => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  const workingCodes = useMemo(
+    () => table.rows.filter((row) => row.status === "working").map((row) => row.cells[0]),
+    [table.rows],
+  );
+
+  const onCopyRow = useCallback(
+    async (row: BoardRow) => {
+      markStarted();
+      const code = row.cells[0];
+      if (await copyText(code)) {
+        setCopiedRow(code);
+        setManualCopy(null);
+        sendEvent("export", { codes: 1 });
+        timersRef.current.push(window.setTimeout(() => setCopiedRow(null), 1200));
+        return;
+      }
+      const node = chipRefs.current[code];
+      if (node) {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+      }
+      setCopiedRow(null);
+      setManualCopy(code);
+    },
+    [copyText, markStarted],
+  );
+
+  const onCopyAll = useCallback(async () => {
+    markStarted();
+    if (await copyText(workingCodes.join("\n"))) {
+      setCopiedAll(true);
+      setManualCopy(null);
+      sendEvent("export", { codes: workingCodes.length });
+      timersRef.current.push(window.setTimeout(() => setCopiedAll(false), 1600));
+      return;
+    }
+    setManualCopy(workingCodes[0] ?? null);
+  }, [copyText, markStarted, workingCodes]);
+
+  const resetFilters = useCallback(() => {
+    setQuery("");
+    setStatusFilter("all");
+  }, []);
+
+  const statusLabel = (status: BoardRow["status"]) =>
+    status === "working"
+      ? ui.statusWorking
+      : status === "expired"
+        ? ui.statusExpired
+        : ui.statusUnconfirmed;
+
+  const lastChecked = formatDate(table.lastCheckedAt);
+  const isEmpty = result.status !== "success" || rows.length === 0;
+
+  const filters: [StatusFilter, string][] = [
+    ["all", fill(ui.filterAll, { n: table.rows.length })],
+    ["working", fill(ui.filterWorking, { n: counts.working })],
+    ["expired", fill(ui.filterExpired, { n: counts.expired })],
+    ["unconfirmed", fill(ui.filterUnconfirmed, { n: counts.unconfirmed })],
+  ];
+
+  return (
+    <section className="board-zone" aria-label={ui.boardLabel}>
+      <div className="board" data-capability="codes-finder" data-operation="dataset-query">
+        <div className="board-head">
+          <div className="search">
+            <label htmlFor="code-search">{ui.searchLabel}</label>
+            <input
+              id="code-search"
+              type="search"
+              autoComplete="off"
+              placeholder={ui.searchPlaceholder}
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                markStarted();
+              }}
+            />
+          </div>
+          <button
+            type="button"
+            className="btn-primary"
+            data-copied={copiedAll || undefined}
+            aria-label={fill(ui.copyAllAria, { n: workingCodes.length })}
+            onClick={() => void onCopyAll()}
+          >
+            {copiedAll
+              ? fill(ui.copyAllCopied, { n: workingCodes.length })
+              : fill(ui.copyAllLabel, { n: workingCodes.length })}
+          </button>
+        </div>
+        <div className="filters-row">
+          <div className="filters" role="group" aria-label={ui.filtersLabel}>
+            {filters.map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={statusFilter === value}
+                onClick={() => {
+                  setStatusFilter(value);
+                  markStarted();
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <p className="status-strip" role="status">
+            <span>
+              {ui.statusStripPrefix} {rows.length} of {table.rows.length}
+            </span>
+            <span aria-hidden="true"> · </span>
+            <span>
+              {ui.lastFullCheckLabel}{" "}
+              <time dateTime={table.lastCheckedAt}>{lastChecked}</time>
+            </span>
+          </p>
+        </div>
+        {isEmpty ? (
+          <div className="empty-state">
+            <p className="empty-title">
+              {result.status === "empty" && result.message ? result.message : ui.emptyTitle}
+            </p>
+            <p className="empty-body">{ui.emptyBody}</p>
+            <button type="button" className="btn-quiet" onClick={resetFilters}>
+              {ui.emptyReset}
+            </button>
+            {counts.working === 0 ? (
+              <p className="empty-note">
+                {ui.emptyWorkingIntro}{" "}
+                <Link href={updatesHref}>{ui.watchUpdatesLink}</Link>{" "}
+                <Link href={discordHref}>{ui.watchDiscordLink}</Link>.
+              </p>
+            ) : null}
+          </div>
+        ) : (
+          <table className="codes">
+            <caption>{table.caption}</caption>
+            <thead>
+              <tr>
+                {ui.tableHead.map((head) => (
+                  <th key={head} scope="col">
+                    {head}
+                  </th>
+                ))}
+                <th key="actions" scope="col" className="c-actions-head">
+                  <span className="visually-hidden">{ui.copyRow}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => {
+                const code = row.cells[0];
+                return (
+                  <tr key={row.recordKey} className={`is-${row.status}`} data-record={row.recordKey}>
+                    <td className="c-code" data-label={ui.tableHead[0]}>
+                      <span
+                        className="code-chip"
+                        ref={(node) => {
+                          chipRefs.current[code] = node;
+                        }}
+                      >
+                        {code}
+                      </span>
+                    </td>
+                    <td className="c-reward" data-label={ui.tableHead[1]}>
+                      {row.cells[1]}
+                    </td>
+                    <td className="c-status" data-label={ui.tableHead[2]}>
+                      <span className={`checkpoint checkpoint--${row.status}`} aria-hidden="true" />
+                      <span className={`status-word status-word--${row.status}`}>
+                        {statusLabel(row.status)}
+                      </span>
+                    </td>
+                    <td className="c-source" data-label={ui.tableHead[3]}>
+                      <span className="source-note">
+                        <InlineText text={row.cells[3]} />
+                      </span>
+                      <time className="source-date" dateTime={row.observedAt}>
+                        {formatDate(row.observedAt)}
+                      </time>
+                    </td>
+                    <td className="c-actions">
+                      <button
+                        type="button"
+                        className="btn-copy"
+                        data-copied={copiedRow === code || undefined}
+                        aria-label={fill(ui.copyRowAria, { code })}
+                        onClick={() => void onCopyRow(row)}
+                      >
+                        {copiedRow === code ? ui.copied : ui.copyRow}
+                      </button>
+                      <Link className="not-working" href={whyHref}>
+                        {ui.notWorking}
+                      </Link>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        )}
+        {manualCopy ? (
+          <p className="copy-fallback" role="alert">
+            {ui.copyFailedHint}
+          </p>
+        ) : null}
+        <p className="board-foot">{ui.boardIntro}</p>
+      </div>
+    </section>
+  );
+}

@@ -1,49 +1,37 @@
-/**
- * Approved copy carries markdown links: [label](https://…) and [label](/path/).
- * This renders them as real anchors and everything else as text, so the copy
- * files stay the single source of the words.
- */
+import type { ReactNode } from "react";
 
-function isExternal(href: string): boolean {
-  return /^https?:\/\//i.test(href);
-}
+// Renders the inline markdown links the approved copy carries
+// ([label](url)) as real anchors. Anything else passes through untouched.
+
+const LINK_RE = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
 export function InlineText({ text }: { text: string }) {
-  const parts: Array<{ kind: "text" | "link"; value: string; href?: string }> = [];
-  const pattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  const nodes: ReactNode[] = [];
+  const re = new RegExp(LINK_RE);
   let last = 0;
   let match: RegExpExecArray | null;
-  while ((match = pattern.exec(text)) !== null) {
-    if (match.index > last) parts.push({ kind: "text", value: text.slice(last, match.index) });
-    parts.push({ kind: "link", value: match[1], href: match[2] });
+  while ((match = re.exec(text)) !== null) {
+    if (match.index > last) {
+      nodes.push(text.slice(last, match.index));
+    }
+    const label = match[1];
+    const href = match[2];
+    const external = /^https?:\/\//i.test(href);
+    nodes.push(
+      external ? (
+        <a key={match.index} href={href} target="_blank" rel="noreferrer">
+          {label}
+        </a>
+      ) : (
+        <a key={match.index} href={href}>
+          {label}
+        </a>
+      ),
+    );
     last = match.index + match[0].length;
   }
-  if (last < text.length) parts.push({ kind: "text", value: text.slice(last) });
-
-  return (
-    <>
-      {parts.map((part, index) =>
-        part.kind === "link" && part.href ? (
-          isExternal(part.href) ? (
-            <a
-              key={index}
-              href={part.href}
-              rel="noopener noreferrer nofollow"
-              target="_blank"
-            >
-              {part.value}
-            </a>
-          ) : (
-            <a key={index} href={part.href}>
-              {part.value}
-            </a>
-          )
-        ) : (
-          <span key={index}>{part.value}</span>
-        ),
-      )}
-    </>
-  );
+  if (last < text.length) {
+    nodes.push(text.slice(last));
+  }
+  return <>{nodes}</>;
 }
-
-export default InlineText;

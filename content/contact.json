@@ -1,16 +1,11 @@
 {
   "title": "Contact Codes Bizarre Run",
-  "description": "Write to the people who keep the A Bizarre Run code table: a wrong result, a missing code, a privacy request. Use the form on this page.",
+  "description": "Report a dead code, a wrong reward or a privacy request to Codes Bizarre Run. Messages go through the form on this page and are kept 90 days.",
   "h1": "Contact Codes Bizarre Run",
-  "heroText": "If a code in the table did not work, a reward was wrong, or you want your data deleted, write through the form below and tell us which row it was.",
+  "heroText": "Wrong code, missing reward, dead link: the form below reaches the site's owner directly. Last updated: November 27, 2026.",
   "ctas": [
     {
-      "label": "Write a message",
-      "href": "/contact/#message-form",
-      "primary": true
-    },
-    {
-      "label": "Home",
+      "label": "Back to the code table",
       "href": "/",
       "primary": false
     },
@@ -18,59 +13,55 @@
       "label": "Privacy",
       "href": "/privacy/",
       "primary": false
-    },
-    {
-      "label": "Terms",
-      "href": "/terms/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to write in about",
-      "body": "Every message reaches the person who runs this site, and the form keeps it for them.",
+      "title": "What to include",
+      "body": "Messages sent through the form are kept for 90 days and read by the site's owner.",
       "items": [
         {
           "title": "A code that did not work",
-          "body": "Give the code, the date you tried it and whether Redeem said invalid or nothing happened. Say which page the code came from."
+          "body": "The code itself, what the game said when you entered it, and the date you tried. That is enough to re-test the row the same day."
         },
         {
-          "title": "A code we are missing",
-          "body": "Send the code, its rewards, the date it was posted and the link where the developer posted it, so we can check it ourselves."
+          "title": "A missing or wrong reward",
+          "body": "The code and what you actually received, so the reward column can be corrected."
         },
         {
-          "title": "A deleted or broken page",
-          "body": "Name the page and what broke. A copy of the text you see helps."
+          "title": "A privacy request",
+          "body": "Say it is a privacy request and include the details you want removed; see the privacy policy for what the site keeps."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Tell us what data and say if you wrote before, so we can match the message."
+          "title": "Anything else",
+          "body": "A bug, a feature idea, or a question about how the table is checked — write it plainly; there is no template to follow."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/a-bizarre-run-contact.png",
+        "alt": "Mobile phone beside a keyboard",
+        "credit": "Maria Stewart via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/mobile-phone-beside-a-keyboard-3946049/"
+      }
     },
     {
-      "id": "message-form",
-      "title": "Send a message",
-      "body": "Write through the form below: paste the code, its rewards and the date, and add the link where you saw it. Your message is kept for the site's owner and nobody else reads it.",
-      "image": {
-        "src": "/images/a-bizarre-run-thumbnail-2.png",
-        "alt": "An official A Bizarre Run game thumbnail from the game's Roblox page",
-        "caption": "Official thumbnail from the A Bizarre Run page on Roblox.",
-        "credit": "A Bizarre Run game thumbnail, Roblox game page",
-        "sourceUrl": "https://www.roblox.com/games/108055619068945/A-Bizarre-Run"
-      }
+      "id": "limits",
+      "title": "What this site cannot help with",
+      "body": "Account recovery for Roblox, lost in-game items and bans are Roblox and developer matters — this site holds no accounts and no game data about you, so there is nothing on our side to restore."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Codes Bizarre Run",
-    "url": "https://site.example/contact/",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Codes Bizarre Run",
-      "url": "https://site.example/"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Contact Codes Bizarre Run",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Codes Bizarre Run"
+        }
+      }
+    ]
   }
 }

@@ -1,72 +1,50 @@
 {
   "title": "Privacy Policy — Codes Bizarre Run",
-  "description": "What Codes Bizarre Run keeps: a message you send through the contact form, and nothing else. No account, no cookie used to track you, no code redemption data.",
+  "description": "Privacy Policy for Codes Bizarre Run: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "This page says what Codes Bizarre Run stores and for how long. It is short because the site stores almost nothing.",
-  "ctas": [
-    {
-      "label": "Home",
-      "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/",
-      "primary": false
-    },
-    {
-      "label": "Terms",
-      "href": "/terms/",
-      "primary": false
-    }
-  ],
+  "heroText": "This page states the privacy policy for Codes Bizarre Run. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What this site stores",
-      "body": "There is no account and no sign-in, so the site never holds a username or password.",
-      "items": [
-        {
-          "title": "A contact message",
-          "body": "The form on the contact page keeps your message and no more. Only the site's owner reads it, and it is kept 90 days unless you ask for deletion first."
-        },
-        {
-          "title": "Nothing from the game",
-          "body": "Codes are redeemed in A Bizarre Run, never here, so this site never sees your in-game items or counters."
-        }
-      ]
+      "id": "no-player-login-no-roblox-credentials-and-no-pay",
+      "title": "No Player Login, No Roblox Credentials And No Payment Data Collected",
+      "body": "This site has no player login and no accounts of any kind. You are never asked for a Roblox username, a password or any other game credential, and the site sells nothing, so no payment or billing data is ever collected. Finding and copying a code takes a few clicks and works entirely without an account."
     },
     {
-      "id": "cookies",
-      "title": "Cookies and advertising",
-      "body": "The site uses no tracking cookie. Advertising partners may set their own cookies once ads run, under their own policies.",
-      "items": [
-        {
-          "title": "Your choices",
-          "body": "Block third-party cookies in your browser to stop an ad partner's cookie without losing the code table."
-        }
-      ]
+      "id": "what-we-keep",
+      "title": "What We Keep And For How Long",
+      "body": "The only personal data this site stores is what you type into the contact form: your message, and your email address if you provide one for a reply. Messages are kept for 90 days, then deleted automatically. Nothing else is attached to your visit: no account, no profile, no comment history."
     },
     {
-      "id": "rights",
-      "title": "Your choices and rights",
-      "body": "Ask for a copy of a message you sent or its deletion through the contact form and it is answered, usually within a few days."
+      "id": "counts-without-identifiers",
+      "title": "Page Counts Without Identifiers",
+      "body": "The site counts how many times pages are opened so the owner knows which pages to keep current. Counts are anonymous page totals, not per-visitor profiles: they are never linked to anything that identifies you, and the site sets no advertising or profiling cookies."
+    },
+    {
+      "id": "who-processes",
+      "title": "Who Processes What",
+      "body": "The site is served by Cloudflare, which delivers the pages, keeps the anonymous page counts and stores contact-form messages in the site's own database. Contact messages are read only by the site's owner, and only to answer the question you sent."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your Rights And How To Use Them",
+      "body": "You can ask what data is held about you, ask for a copy of it, or ask for it to be deleted, under GDPR, UK GDPR and CCPA/CPRA as they apply. Use the contact form on the contact page; the owner answers every request. Because the site keeps nothing beyond contact messages, a deletion request concerns only a message you sent, and that message is deleted as soon as the request is answered, well inside the 90 days it would otherwise be kept."
+    },
+    {
+      "id": "children",
+      "title": "Children",
+      "body": "A Bizarre Run is played by people of all ages, so this page is written to be read by them too. The site collects no data from children beyond the contact messages described above, and a parent or guardian can ask for any message to be deleted through the same contact form."
     },
     {
       "id": "changes",
-      "title": "Changes to this policy",
-      "body": "The date at the top of this page changes whenever the policy does. The code table is not affected by a change here."
+      "title": "Changes To This Policy",
+      "body": "If the data practices ever change, this page is updated first and the change is described here in plain language. The policy was last updated on November 29, 2026."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "url": "https://site.example/privacy/",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Codes Bizarre Run",
-      "url": "https://site.example/"
-    }
+    "dateModified": "2026-11-29"
   }
 }

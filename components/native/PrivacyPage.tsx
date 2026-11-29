@@ -1,74 +1,78 @@
+import Link from "next/link";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
-import Link from "next/link";
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
-import RichText from "./RichText";
+import { InlineText } from "./InlineText";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { AnalyticsTags } from "../site/AnalyticsTags";
 
-type Props = { route: Route; content: PageContent; config: SiteConfig };
+type PrivacyPageProps = { route: Route; content: PageContent; config: SiteConfig };
 
-type Cta = { label: string; href: string; primary?: boolean };
-type Section = { id: string; title: string; body?: string };
-type LegalContent = { h1?: string; heroText?: string; ctas?: Cta[]; sections?: Section[] };
-
-function Paragraphs({ text }: { text?: string }) {
-  if (!text) return null;
-  return (
-    <>
-      {text.split(/\n{2,}/).map((block, i) => (
-        <p key={i}>
-          <RichText text={block} />
-        </p>
-      ))}
-    </>
-  );
+function paragraphs(body: string | undefined): string[] {
+  if (!body) return [];
+  return body
+    .split(/\n\n+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
 }
 
-export default function PrivacyPage({ content, config }: Props) {
-  const c = content as unknown as LegalContent;
-  const ui = uiStringsFor(typeof config === "object" ? (config as { language?: string }).language : "en");
-  const sections = c.sections ?? [];
+// The privacy page: a legal document read top to bottom on one measure. A
+// wrapped chip-row table of contents sits under the hero; the sections follow
+// in the copy's order, each on the same 72ch reading column.
+export default function PrivacyPage({ content, config }: PrivacyPageProps) {
+  const analyticsTags = (
+    config as unknown as { analyticsTags?: { ga4?: string } | null }
+  ).analyticsTags;
+  const quietCtas = content.ctas.filter((cta) => !cta.primary);
 
   return (
     <>
-      <a className="skip-link" href="#main">
-        {ui.skipToContent}
-      </a>
       <SiteHeader config={config} />
-      <main id="main">
-        <article>
-        <div className="container page-head">
-          <h1 className="display">{c.h1}</h1>
-          <p className="lead">
-            <RichText text={c.heroText} />
-          </p>
-        </div>
-        <div className="container legal-layout">
-          <nav className="toc" aria-label={ui.onThisPage}>
-            <h2 className="toc-title">{ui.onThisPage}</h2>
-            <ol>
-              {sections.map((section) => (
-                <li key={section.id}>
-                  <a href={`#${section.id}`}>{section.title}</a>
-                </li>
-              ))}
-            </ol>
-            <Link className="toc-back" href="/">
-              {ui.backToCodes}
-            </Link>
+      <main id="main" className="page">
+        <div className="container">
+          <header className="page-hero">
+            <h1>{content.h1}</h1>
+            <p className="lede">
+              <InlineText text={content.heroText} />
+            </p>
+            <p className="page-updated">
+              Last updated <time dateTime="2026-11-29">November 29, 2026</time>
+            </p>
+          </header>
+
+          <nav className="toc-list" aria-label="On this page">
+            {content.sections.map((section) => (
+              <a key={section.id} href={`#${section.id}`}>
+                {section.title}
+              </a>
+            ))}
           </nav>
-          <div className="legal-body">
-            {sections.map((section) => (
-              <section key={section.id} id={section.id} className="legal-section">
-                <h2 className="h2">{section.title}</h2>
-                <Paragraphs text={section.body} />
+
+          <div className="prose">
+            {content.sections.map((section) => (
+              <section key={section.id} aria-labelledby={section.id}>
+                <h2 id={section.id}>{section.title}</h2>
+                {paragraphs(section.body).map((text, index) => (
+                  <p key={index}>
+                    <InlineText text={text} />
+                  </p>
+                ))}
               </section>
             ))}
           </div>
+
+          {quietCtas.length ? (
+            <div className="cta-row cta-row--quiet">
+              {quietCtas.map((cta) => (
+                <Link key={cta.href} href={cta.href}>
+                  {cta.label}
+                </Link>
+              ))}
+            </div>
+          ) : null}
         </div>
-        </article>
       </main>
       <SiteFooter config={config} />
+      <AnalyticsTags tags={analyticsTags} />
     </>
   );
 }

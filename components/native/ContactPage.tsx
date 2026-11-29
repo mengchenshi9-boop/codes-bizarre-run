@@ -1,96 +1,107 @@
+import Link from "next/link";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import CtaRow from "./CtaRow";
-import ContactForm from "./ContactForm";
+import { InlineText } from "./InlineText";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { ContactForm } from "../site/ContactForm";
+import { AnalyticsTags } from "../site/AnalyticsTags";
 
-type Item = { title: string; body: string };
-type Figure = { src: string; alt: string; caption?: string; credit?: string; sourceUrl?: string };
-type Section = { id?: string; title?: string; body?: string; items?: Item[]; image?: Figure };
+type ContactPageProps = { route: Route; content: PageContent; config: SiteConfig };
 
-export default function ContactPage({
-  config,
-  content,
-}: {
-  config: SiteConfig;
-  route: Route;
-  content: PageContent;
-}) {
+function paragraphs(body: string | undefined): string[] {
+  if (!body) return [];
+  return body
+    .split(/\n\n+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+// The contact page's job: a report reaches the owner. The form is the page's
+// key element and sits beside the guidance for writing a useful report, so the
+// eye lands on both at once. What to write is the copy's first section; the
+// remaining sections follow in the array's order below the grid.
+export default function ContactPage({ route, content, config }: ContactPageProps) {
   const ui = uiStringsFor(config.language);
-  const sections = (content.sections ?? []) as Section[];
-  const form = sections.find((section) => section.id === "message-form");
+  const analyticsTags = (
+    config as unknown as { analyticsTags?: { ga4?: string } | null }
+  ).analyticsTags;
+  const quietCtas = content.ctas.filter((cta) => !cta.primary);
+  const [whatToWrite, ...rest] = content.sections;
+  const figure = whatToWrite?.image;
 
   return (
     <>
-      <a className="skip-link" href="#message-form">
-        {ui.skipToForm}
-      </a>
       <SiteHeader config={config} />
-      <main id="main">
-        <article>
-          <div className="container page-head">
-            <h1 className="display">{content.h1}</h1>
-            <p className="lead">{content.heroText}</p>
-            <CtaRow ctas={content.ctas as never} />
+      <main id="main" className="page">
+        <div className="container">
+          <header className="page-hero">
+            <h1>{content.h1}</h1>
+            <p className="lede">
+              <InlineText text={content.heroText} />
+            </p>
+          </header>
+
+          <div className="contact-grid">
+            <div className="contact-side">
+              {whatToWrite ? (
+                <section aria-labelledby={`s-${whatToWrite.id}`}>
+                  <h2 id={`s-${whatToWrite.id}`}>{whatToWrite.title}</h2>
+                  {paragraphs(whatToWrite.body).map((text, index) => (
+                    <p key={index}>
+                      <InlineText text={text} />
+                    </p>
+                  ))}
+                  {whatToWrite.items?.length ? (
+                    <dl className="defs-list">
+                      {whatToWrite.items.map((item) => (
+                        <div key={item.title}>
+                          <dt className="term">{item.title}</dt>
+                          <dd className="def-text">
+                            <InlineText text={item.body} />
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : null}
+                  {figure ? (
+                    <figure>
+                      <img src={figure.src} alt={figure.alt} loading="lazy" />
+                      {figure.caption ? <figcaption>{figure.caption}</figcaption> : null}
+                    </figure>
+                  ) : null}
+                </section>
+              ) : null}
+            </div>
+            <ContactForm ui={ui} path={route.path} />
           </div>
 
-          {(sections ?? []).map((section) => {
-            if (section.id === "what-to-write") {
-              return (
-                <div className="container" key={section.id}>
-                  <section id="what-to-write" aria-labelledby="what-to-write-title" className="guide-band">
-                    <h2 className="h2" id="what-to-write-title">{section.title}</h2>
-                    {section.body ? <p className="section-note">{section.body}</p> : null}
-                    <ul className="guide-grid">
-                      {(section.items ?? []).map((item) => (
-                        <li key={item.title}>
-                          <h3>{item.title}</h3>
-                          <p>{item.body}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                </div>
-              );
-            }
-            if (section.id === "message-form") {
-              return (
-                <div className="container contact-layout" key={section.id}>
-                  <section id="message-form" aria-labelledby="message-form-title" className="contact-card">
-                    <h2 className="h2" id="message-form-title">{section.title}</h2>
-                    {section.body ? <p className="section-note">{section.body}</p> : null}
-                    <ContactForm ui={ui} />
-                  </section>
-                  {form?.image ? (
-                    <aside className="contact-aside">
-                      <figure className="figure contact-figure">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={form.image.src} alt={form.image.alt} width={960} height={640} loading="lazy" />
-                        {form.image.caption ? (
-                          <figcaption>
-                            {form.image.caption}
-                            {form.image.sourceUrl ? (
-                              <>
-                                {" — "}
-                                <a href={form.image.sourceUrl} target="_blank" rel="noopener noreferrer">
-                                  {form.image.credit || "Photo via Pexels"}
-                                </a>
-                              </>
-                            ) : null}
-                          </figcaption>
-                        ) : null}
-                      </figure>
-                    </aside>
-                  ) : null}
-                </div>
-              );
-            }
-            return null;
-          })}
-        </article>
+          {rest.map((section) => (
+            <div className="prose" key={section.id}>
+              <section aria-labelledby={`s-${section.id}`}>
+                <h2 id={`s-${section.id}`}>{section.title}</h2>
+                {paragraphs(section.body).map((text, index) => (
+                  <p key={index}>
+                    <InlineText text={text} />
+                  </p>
+                ))}
+              </section>
+            </div>
+          ))}
+
+          {quietCtas.length ? (
+            <div className="cta-row cta-row--quiet">
+              {quietCtas.map((cta) => (
+                <Link key={cta.href} href={cta.href}>
+                  {cta.label}
+                </Link>
+              ))}
+            </div>
+          ) : null}
+        </div>
       </main>
       <SiteFooter config={config} />
+      <AnalyticsTags tags={analyticsTags} />
     </>
   );
 }
