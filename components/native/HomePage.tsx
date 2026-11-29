@@ -79,7 +79,9 @@ export default function HomePage({ route, content, config }: HomePageProps) {
           <div className="container stage-grid">
             <div className="stage-copy">
               <h1>{content.h1}</h1>
-              <p className="lede">{content.heroText}</p>
+              <p className="lede">
+                <InlineText text={content.heroText} />
+              </p>
             </div>
             <figure className="stage-photo">
               <img
