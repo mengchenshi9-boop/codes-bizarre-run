@@ -53,7 +53,7 @@
     {
       "id": "when-a-code-is-refused",
       "title": "When the game refuses a code",
-      "body": "A refused code is one of three things, in this order: a casing slip in the entry box, a code this account already redeemed, or a code that expired since the table's last full check on November 27. [The troubleshooting page](/why-codes-not-working/) walks each cause and its fix, and the codes table itself is re-checked about every three days so a dead code does not sit there long.",
+      "body": "A refused code is one of three things, in this order: a casing slip in the entry box, a code this account already redeemed, or a code that expired since the table's last full check. [The troubleshooting page](/why-codes-not-working/) walks each cause and its fix, and the codes table itself is re-checked about every three days so a dead code does not sit there long.",
       "items": []
     },
     {

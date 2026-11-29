@@ -23,7 +23,7 @@ main .stage-copy {
 
 /* ---------- home: paragraphs and quiet cta under the board ---------- */
 main .board-after {
-  max-width: 72ch;
+  max-width: min(var(--measure), 100%);
   color: var(--muted);
   margin: var(--space-group) 0 0;
 }
@@ -53,7 +53,7 @@ main .strip-caption {
 /* ---------- home: sections ---------- */
 main .page-section > h2 { max-width: 30ch; }
 main .section-lead {
-  max-width: 62ch;
+  max-width: min(var(--measure), 100%);
   color: var(--muted);
   margin: 10px 0 0;
 }
@@ -84,12 +84,12 @@ main .ledger-claim { color: var(--muted); font-size: 14.5px; line-height: 1.55; 
 /* ---------- home: next-code watch ---------- */
 main .watch-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 430px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 392px);
   gap: var(--space-section) var(--space-group);
   align-items: center;
 }
 main .watch-copy { display: grid; gap: 10px; min-width: 0; }
-main .watch-copy p { margin: 0; color: var(--muted); max-width: 60ch; }
+main .watch-copy p { margin: 0; color: var(--muted); max-width: min(var(--measure), 100%); }
 main .watch-copy .jump-links { margin-top: 6px; }
 main .watch-media { margin: 0; display: grid; gap: 8px; }
 main .watch-media img {
@@ -172,7 +172,7 @@ main .legal-grid {
   align-items: start;
 }
 main .legal-toc { position: sticky; top: 96px; }
-main .legal-prose { max-width: 72ch; min-width: 0; }
+main .legal-prose { max-width: min(var(--measure), 100%); min-width: 0; }
 main .legal-prose h2 { margin-top: 2.25rem; }
 main .legal-prose h2:first-child { margin-top: 0; }
 
@@ -451,7 +451,7 @@ main .flow-node svg {
 main .page-hero h1 { font-size: clamp(26px, 3vw, 34px); }
 /* One left edge: hero and prose share the container's left line */
 main .page-hero { margin-inline: 0; }
-main .prose { margin-inline: 0; max-width: 72ch; }
+main .prose { margin-inline: 0; max-width: min(var(--measure), 100%); }
 /* Terms' TOC is bare anchors: give each its own line */
 main .legal-toc { display: grid; gap: 10px; }
 main .legal-toc a { font-size: 15px; color: var(--text-muted); }
@@ -533,7 +533,7 @@ main .faq-list summary:hover { color: var(--accent); }
 main .faq-list summary::-webkit-details-marker { display: none; }
 main .faq-list summary::after { content: "+"; color: var(--accent); font-weight: 700; font-size: 18px; }
 main .faq-list details[open] summary::after { content: "\2212"; }
-main .faq-list details p { margin: 0; padding: 0 4px 14px; color: var(--muted); max-width: 72ch; }
+main .faq-list details p { margin: 0; padding: 0 4px 14px; color: var(--muted); max-width: min(var(--measure), 100%); }
 .footer-group { min-width: 0; }
 .footer-group ul { min-width: 0; }
 .footer-group a { overflow-wrap: anywhere; }
@@ -548,7 +548,7 @@ main .faq-list details p { margin: 0; padding: 0 4px 14px; color: var(--muted); 
 
 /* ===== Pass 4 — the whole loop on one desktop screen ===== */
 @media (min-width: 901px) {
-  main .stage.stage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; column-gap: 24px; }
+  main .stage .stage-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; column-gap: 24px; }
   main .stage figure.stage-photo { margin: 0; height: 96px; width: 300px; overflow: hidden; }
   main .stage figure.stage-photo img { width: 100%; height: 96px; max-height: 96px; object-fit: cover; object-position: center 35%; display: block; }
 }
@@ -624,7 +624,7 @@ main .status-strip { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items:
 /* ===== Pass 9 — one spacing token per seam, one reading measure, table ledger ===== */
 main section.page-section.conflict { margin-top: var(--space-section); }
 main .board-zone { margin-top: var(--space-section); }
-main p { max-width: 72ch; }
+main p { max-width: min(var(--measure), 100%); }
 main .filters button { min-height: 32px; }
 main .ledger-table {
   width: 100%; max-width: 880px; margin-top: var(--space-group);
@@ -647,12 +647,95 @@ main .ledger-table tbody tr + tr { border-top: 1px solid var(--edge); }
 main .btn-copy { height: 40px; padding: 0 14px; }
 main .filters button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); border-color: var(--accent); }
 main .cta-row { margin-left: 0; padding-left: 0; justify-content: flex-start; text-align: left; }
-main .section-lead { max-width: 72ch; }
-main .watch-copy p { max-width: 72ch; }
+main .section-lead { max-width: min(var(--measure), 100%); }
+main .watch-copy p { max-width: min(var(--measure), 100%); }
 main .official-card { min-width: 0; max-width: 100%; }
 main .official-card a, main .official-card p { overflow-wrap: anywhere; }
 main figure img { width: 100%; height: auto; display: block; }
-main .strip-caption { max-width: 72ch; margin-inline: auto; }
+main .strip-caption { max-width: min(var(--measure), 100%); margin-inline: auto; }
 @media (max-width: 700px) {
   main .btn-copy { height: 44px; }
+}
+
+/* ===== Pass 11 — one measure for reading text, one for headings; uniform seams; =====
+   ===== board on the shared content edge; ledger as stacked source bands.       ===== */
+main { --measure: 720px; --measure-head: 600px; }
+main p,
+main dd,
+main .lede,
+main .section-lead,
+main .board-after,
+main .watch-copy p,
+main .prose,
+main .legal-prose,
+main .faq-list details p,
+main .strip-caption {
+  max-width: min(var(--measure), 100%);
+}
+main h1,
+main h2,
+main .page-section > h2 { max-width: var(--measure-head); }
+/* Uniform section rhythm: every seam is one --space-section. The conflict band
+   keeps its own 60px padding, so the ledger sits a token inside the band and
+   the band itself sits a token away from the sections around it. */
+/* The board box sits on the same content edge as every other section */
+main .board-zone .board { margin-inline: 0; padding-inline: 0; }
+/* Row copy buttons are the page's primary control — real tap targets */
+main .c-actions .btn-copy { height: 40px; padding: 0 14px; }
+main .c-actions .not-working { min-height: 40px; }
+@media (max-width: 700px) {
+  main .c-actions .btn-copy { height: 44px; }
+  main .c-actions .not-working { min-height: 44px; }
+}
+/* When-sources-disagree: stacked dated claims, distinct from the board's
+   interactive table and the FAQ's accordion */
+main .ledger-stack { max-width: min(var(--measure), 100%); margin-top: var(--space-group); }
+main .ledger-row {
+  display: grid; grid-template-columns: 200px minmax(0, 1fr);
+  gap: 2px 28px; padding-block: 16px; align-items: start;
+}
+main .ledger-row + .ledger-row { border-top: 1px solid var(--edge); }
+main .ledger-who { font-weight: 600; font-size: 14.5px; color: var(--text); }
+main .ledger-claim { margin: 0; color: var(--muted); }
+@media (max-width: 700px) {
+  main .ledger-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===== Pass 11b — ledger rows stack under their bold lead; ch caps become the token ===== */
+main .ledger-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+
+/* ===== Pass 12 — how-decide status chips + conflict figure anchor ===== */
+main .def-row dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+main .def-row dt .checkpoint {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--edge);
+  flex: 0 0 auto;
+}
+main .def-row dt .checkpoint--working {
+  border-color: var(--working);
+  background: color-mix(in srgb, var(--working) 40%, transparent);
+}
+main .def-row dt .checkpoint--expired {
+  border-color: var(--expired);
+  background: color-mix(in srgb, var(--expired) 40%, transparent);
+}
+main .def-row dt .checkpoint--unconfirmed {
+  border-color: var(--unconfirmed);
+  background: color-mix(in srgb, var(--unconfirmed) 40%, transparent);
+}
+main .conflict-figure {
+  margin: var(--space-group) 0 0;
+  max-width: none;
+}
+main .conflict-figure figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  max-width: min(var(--measure), 100%);
 }

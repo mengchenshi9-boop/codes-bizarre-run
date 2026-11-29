@@ -47,16 +47,30 @@ function paragraphs(body: string | undefined): string[] {
 function definitionRows(section: PageSection) {
   const items = section.items ?? [];
   if (items.length === 0) return null;
+  const toneFor = (title: string) => {
+    const key = title.trim().toLowerCase();
+    return key === "working" || key === "expired" || key === "unconfirmed"
+      ? key
+      : null;
+  };
   return (
     <dl className="defs-list">
-      {items.map((item) => (
-        <div className="def-row" key={item.title}>
-          <dt>{item.title}</dt>
-          <dd>
-            <InlineText text={item.body} />
-          </dd>
-        </div>
-      ))}
+      {items.map((item) => {
+        const tone = toneFor(item.title);
+        return (
+          <div className="def-row" key={item.title}>
+            <dt>
+              {tone ? (
+                <span className={`checkpoint checkpoint--${tone}`} aria-hidden="true" />
+              ) : null}
+              {item.title}
+            </dt>
+            <dd>
+              <InlineText text={item.body} />
+            </dd>
+          </div>
+        );
+      })}
     </dl>
   );
 }
@@ -76,7 +90,8 @@ export default function HomePage({ route, content, config }: HomePageProps) {
       <SiteHeader config={config} />
       <main id="main">
         <section className="stage">
-          <div className="container stage-grid">
+          <div className="container">
+            <div className="stage-grid">
             <div className="stage-copy">
               <h1>{content.h1}</h1>
               <p className="lede">
@@ -91,6 +106,7 @@ export default function HomePage({ route, content, config }: HomePageProps) {
                 height={570}
               />
             </figure>
+            </div>
           </div>
         </section>
 
@@ -169,24 +185,19 @@ export default function HomePage({ route, content, config }: HomePageProps) {
                     </p>
                   ))}
                   {items.length ? (
-                    <table className="ledger-table">
-                      <thead>
-                        <tr>
-                          <th scope="col">{ui.ledgerHeadSource}</th>
-                          <th scope="col">{ui.ledgerHeadClaim}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
+                    <figure className="conflict-figure">
+                      <div className="ledger-stack">
                         {items.map((item) => (
-                          <tr key={item.title}>
-                            <th scope="row">{item.title}</th>
-                            <td>
+                          <div className="ledger-row" key={item.title}>
+                            <div className="ledger-who">{item.title}</div>
+                            <p className="ledger-claim">
                               <InlineText text={item.body} />
-                            </td>
-                          </tr>
+                            </p>
+                          </div>
                         ))}
-                      </tbody>
-                    </table>
+                      </div>
+                      <figcaption>{ui.conflictCaption}</figcaption>
+                    </figure>
                   ) : null}
                 </div>
               </section>

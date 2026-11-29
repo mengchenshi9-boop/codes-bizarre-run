@@ -52,15 +52,15 @@
       "items": [
         {
           "title": "Re-copy from the table",
-          "body": "Open [the codes page](/), filter to Working, and use a row's copy button; it writes the exact string to your clipboard."
+          "body": "Filter [the codes page](/) to Working and press a row's copy button."
         },
         {
-          "title": "Check what changed since the last check",
-          "body": "The [update log](/updates/) lists every change since November 9 with dates and sources."
+          "title": "Check the update log",
+          "body": "The [update log](/updates/) records every change since November 9 with dates."
         },
         {
           "title": "Report the code",
-          "body": "Still refused after all four causes? [Tell us through the contact form](/contact/) with a code, what the game said, and when. Reports shape the next check."
+          "body": "Still refused? [Tell us](/contact/) the code and what the game answered."
         }
       ]
     },

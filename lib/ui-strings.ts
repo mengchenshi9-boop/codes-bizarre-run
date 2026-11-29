@@ -50,6 +50,7 @@ export type UiStrings = {
   emptyWorkingIntro: string;
   ledgerHeadSource: string;
   ledgerHeadClaim: string;
+  conflictCaption: string;
   galleryCaption: string;
   faqHeading: string;
   formTitle: string;
@@ -110,6 +111,7 @@ const en: UiStrings = {
   jumpWhy: "Why codes fail",
   jumpUpdates: "Update log",
   watchUpdatesLink: "See what changed since the last check",
+  conflictCaption: "Each band is one list's own dated position — newest first.",
   watchDiscordLink: "Where new codes drop first",
   watchCaption:
     "New codes are announced in community channels first — the watch list below points you at where.",

@@ -298,9 +298,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
         </div>
         {isEmpty ? (
           <div className="empty-state">
-            <p className="empty-title">
-              {result.status === "empty" && result.message ? result.message : ui.emptyTitle}
-            </p>
+            <p className="empty-title">{ui.emptyTitle}</p>
             <p className="empty-body">{ui.emptyBody}</p>
             <button type="button" className="btn-quiet" onClick={resetFilters}>
               {ui.emptyReset}

@@ -1,6 +1,6 @@
 :root{
   --background:#142823; --surface:#1C3A33; --surface-2:#24463D;
-  --text:#F2EFE6; --muted:#B9C6BF; --accent:#F0B429; --accent-ink:#142823;
+  --text:#F2EFE6; --muted:#B9C6BF; --accent:#F0B429; --on-accent:#142823; --accent-ink:var(--on-accent);
   --edge:#5C8B7C; --line:#2A4F45;
   --working:#5FD3A3; --expired:#EE9384; --unconfirmed:#9FB4D6;
   --font-display:"Bai Jamjuree","Public Sans",ui-sans-serif,system-ui,sans-serif;
