@@ -739,3 +739,38 @@ main .conflict-figure figcaption {
   color: var(--muted);
   max-width: min(var(--measure), 100%);
 }
+
+/* ===== Pass 13 — copy states: label follows result, error apart from success;
+   the main action gets a visible hover and keyboard focus change ===== */
+main .copy-error {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border: 1.5px solid var(--warn-line);
+  border-radius: var(--radius-control);
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-size: 14px;
+}
+
+@media (hover: hover) {
+  main .board .btn-primary:hover {
+    filter: brightness(1.12);
+  }
+}
+
+main .board .btn-primary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  main .board .btn-primary {
+    min-height: 44px;
+  }
+}
+
+/* The whole tool is one visible card at every width: edge on the fill. */
+main .board {
+  border: 2px solid var(--edge);
+  border-radius: var(--radius-board);
+}

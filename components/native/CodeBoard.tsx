@@ -64,7 +64,9 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [copiedRow, setCopiedRow] = useState<string | null>(null);
-  const [copiedAll, setCopiedAll] = useState(false);
+  const [copyState, setCopyState] = useState<
+    { kind: "all"; n: number } | { kind: "shown"; n: number } | { kind: "nothing" } | null
+  >(null);
   const [manualCopy, setManualCopy] = useState<string | null>(null);
   const startedRef = useRef(false);
   const chipRefs = useRef<Record<string, HTMLSpanElement | null>>({});
@@ -178,6 +180,13 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
     [table.rows],
   );
 
+  // The main action follows the current result: the codes shown when a search
+  // or status filter is active, all working codes when the full board is up.
+  const shownCodes = useMemo(() => rawRows.map((row) => row.cells[0]), [rawRows]);
+  const fullBoard = query.trim() === "" && statusFilter === "all";
+  const copyCodes = fullBoard ? workingCodes : shownCodes;
+  const copyN = copyCodes.length;
+
   const onCopyRow = useCallback(
     async (row: BoardRow) => {
       markStarted();
@@ -205,20 +214,35 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
 
   const onCopyAll = useCallback(async () => {
     markStarted();
-    if (await copyText(workingCodes.join("\n"))) {
-      setCopiedAll(true);
-      setManualCopy(null);
-      sendEvent("export", { codes: workingCodes.length });
-      timersRef.current.push(window.setTimeout(() => setCopiedAll(false), 1600));
+    if (copyCodes.length === 0) {
+      setCopyState({ kind: "nothing" });
+      timersRef.current.push(window.setTimeout(() => setCopyState(null), 5000));
       return;
     }
-    setManualCopy(workingCodes[0] ?? null);
-  }, [copyText, markStarted, workingCodes]);
+    if (await copyText(copyCodes.join("\n"))) {
+      setCopyState(
+        fullBoard
+          ? { kind: "all", n: workingCodes.length }
+          : { kind: "shown", n: copyCodes.length },
+      );
+      setManualCopy(null);
+      sendEvent("export", { codes: copyCodes.length });
+      timersRef.current.push(window.setTimeout(() => setCopyState(null), 1600));
+      return;
+    }
+    setManualCopy(copyCodes[0] ?? null);
+  }, [copyCodes, copyText, fullBoard, markStarted, workingCodes]);
 
   const resetFilters = useCallback(() => {
     setQuery("");
     setStatusFilter("all");
   }, []);
+
+  // A stale "nothing to copy" error must not outlive the filter change that
+  // made rows exist again.
+  useEffect(() => {
+    setCopyState((state) => (state?.kind === "nothing" ? null : state));
+  }, [query, statusFilter]);
 
   const statusLabel = (status: BoardRow["status"]) =>
     status === "working"
@@ -259,16 +283,38 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
             type="button"
             className="btn-primary"
             data-jtbd-action="run"
-            data-jtbd-done={copiedAll ? "true" : undefined}
-            data-copied={copiedAll || undefined}
-            aria-label={fill(ui.copyAllAria, { n: workingCodes.length })}
+            data-jtbd-done={
+              copyState && copyState.kind !== "nothing" ? "true" : undefined
+            }
+            data-copied={
+              copyState && copyState.kind !== "nothing" ? "true" : undefined
+            }
+            data-copy-error={copyState?.kind === "nothing" || undefined}
+            aria-label={
+              fullBoard
+                ? fill(ui.copyAllAria, { n: workingCodes.length })
+                : fill(ui.copyShownAria, { n: copyN })
+            }
             onClick={() => void onCopyAll()}
           >
-            {copiedAll
-              ? fill(ui.copyAllCopied, { n: workingCodes.length })
-              : fill(ui.copyAllLabel, { n: workingCodes.length })}
+            {copyState?.kind === "all"
+              ? fill(ui.copyAllCopied, { n: copyState.n })
+              : copyState?.kind === "shown"
+                ? copyState.n === 1
+                  ? ui.copyShownCopiedOne
+                  : fill(ui.copyShownCopied, { n: copyState.n })
+                : fullBoard
+                  ? fill(ui.copyAllLabel, { n: workingCodes.length })
+                  : copyN === 1
+                    ? ui.copyShownLabelOne
+                    : fill(ui.copyShownLabel, { n: copyN })}
           </button>
         </div>
+        {copyState?.kind === "nothing" ? (
+          <p className="copy-error" role="alert">
+            {ui.copyNothing}
+          </p>
+        ) : null}
         <div className="filters-row">
           <div className="filters" role="group" aria-label={ui.filtersLabel}>
             {filters.map(([value, label]) => (

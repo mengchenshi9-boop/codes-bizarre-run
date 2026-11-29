@@ -30,6 +30,12 @@ export type UiStrings = {
   copyAllLabel: string;
   copyAllAria: string;
   copyAllCopied: string;
+  copyShownLabel: string;
+  copyShownLabelOne: string;
+  copyShownAria: string;
+  copyShownCopied: string;
+  copyShownCopiedOne: string;
+  copyNothing: string;
   notWorking: string;
   reportTitle: string;
   statusWorking: string;
@@ -95,6 +101,12 @@ const en: UiStrings = {
   copyAllLabel: "Copy all {n} working codes",
   copyAllAria: "Copy all {n} working codes to the clipboard",
   copyAllCopied: "Copied all {n} working codes ✓",
+  copyShownLabel: "Copy {n} shown codes",
+  copyShownLabelOne: "Copy 1 shown code",
+  copyShownAria: "Copy the {n} codes shown in the table to the clipboard",
+  copyShownCopied: "Copied {n} shown codes ✓",
+  copyShownCopiedOne: "Copied 1 shown code ✓",
+  copyNothing: "Nothing to copy — no codes match this filter.",
   notWorking: "Not working?",
   reportTitle: "Report a code that failed",
   statusWorking: "Working",
