@@ -311,7 +311,9 @@
   color: var(--text-muted);
   font-size: 14px;
   text-decoration: none;
-  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
 }
@@ -804,4 +806,11 @@
   .skip-link {
     transition: none;
   }
+}
+
+/* Pass 11 - tiny phones: collapse the wordmark so the header bar stays inside 320px */
+@media (max-width: 360px) {
+  .brand-name { display: none; }
+  .header-row { gap: 12px; }
+  .menu-toggle { padding: 8px 10px; }
 }

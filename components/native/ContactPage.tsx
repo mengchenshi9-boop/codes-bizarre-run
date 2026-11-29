@@ -45,8 +45,8 @@ export default function ContactPage({ route, content, config }: ContactPageProps
           <div className="contact-grid">
             <div className="contact-side">
               {whatToWrite ? (
-                <section aria-labelledby={`s-${whatToWrite.id}`}>
-                  <h2 id={`s-${whatToWrite.id}`}>{whatToWrite.title}</h2>
+                <section aria-labelledby={whatToWrite.id}>
+                  <h2 id={whatToWrite.id}>{whatToWrite.title}</h2>
                   {paragraphs(whatToWrite.body).map((text, index) => (
                     <p key={index}>
                       <InlineText text={text} />
@@ -66,7 +66,7 @@ export default function ContactPage({ route, content, config }: ContactPageProps
                   ) : null}
                   {figure ? (
                     <figure>
-                      <img src={figure.src} alt={figure.alt} loading="lazy" />
+                      <img src={figure.src} alt={figure.alt} loading="lazy" width={1200} height={800} />
                       {figure.caption ? <figcaption>{figure.caption}</figcaption> : null}
                     </figure>
                   ) : null}
@@ -78,8 +78,8 @@ export default function ContactPage({ route, content, config }: ContactPageProps
 
           {rest.map((section) => (
             <div className="prose" key={section.id}>
-              <section aria-labelledby={`s-${section.id}`}>
-                <h2 id={`s-${section.id}`}>{section.title}</h2>
+              <section aria-labelledby={section.id}>
+                <h2 id={section.id}>{section.title}</h2>
                 {paragraphs(section.body).map((text, index) => (
                   <p key={index}>
                     <InlineText text={text} />

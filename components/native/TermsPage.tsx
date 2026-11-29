@@ -30,6 +30,7 @@ export default function TermsPage({ content, config }: TermsPageProps) {
       <SiteHeader config={config} />
       <main id="main" className="page">
         <div className="container">
+          <article className="page-article">
           <header className="page-hero">
             <h1>{content.h1}</h1>
             <p className="lede">
@@ -71,6 +72,7 @@ export default function TermsPage({ content, config }: TermsPageProps) {
               ))}
             </div>
           ) : null}
+          </article>
         </div>
       </main>
       <SiteFooter config={config} />

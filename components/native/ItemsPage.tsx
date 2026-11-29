@@ -78,8 +78,8 @@ function ItemIcon({ title }: { title: string }) {
 
 function ItemsSection({ section }: { section: PageSection }) {
   return (
-    <section className="items-section" aria-labelledby={`s-${section.id}`}>
-      <h2 id={`s-${section.id}`}>{section.title}</h2>
+    <section className="items-section" aria-labelledby={section.id}>
+      <h2 id={section.id}>{section.title}</h2>
       {paragraphs(section.body).map((text, index) => (
         <p key={index}>
           <InlineText text={text} />
@@ -134,9 +134,8 @@ export default function ItemsPage({ content, config }: ItemsPageProps) {
               <section
                 key={section.id}
                 className="sources-section"
-                aria-labelledby={`s-${section.id}`}
-              >
-                <h2 id={`s-${section.id}`}>{section.title}</h2>
+                aria-labelledby={section.id}>
+                <h2 id={section.id}>{section.title}</h2>
                 <ol className="source-list">
                   {section.items.map((item) => (
                     <li key={item.title}>
@@ -150,8 +149,8 @@ export default function ItemsPage({ content, config }: ItemsPageProps) {
               </section>
             ) : (
               <div className="prose" key={section.id}>
-                <section aria-labelledby={`s-${section.id}`}>
-                  <h2 id={`s-${section.id}`}>{section.title}</h2>
+                <section aria-labelledby={section.id}>
+                  <h2 id={section.id}>{section.title}</h2>
                   {paragraphs(section.body).map((text, index) => (
                     <p key={index}>
                       <InlineText text={text} />

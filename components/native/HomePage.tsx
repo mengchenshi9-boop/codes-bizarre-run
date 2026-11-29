@@ -80,11 +80,6 @@ export default function HomePage({ route, content, config }: HomePageProps) {
             <div className="stage-copy">
               <h1>{content.h1}</h1>
               <p className="lede">{content.heroText}</p>
-              <div className="jump-links">
-                <Link href="/redeem/">How to redeem</Link>
-                <Link href="/why-codes-not-working/">Why codes fail</Link>
-                <Link href="/updates/">Update log</Link>
-              </div>
             </div>
             <figure className="stage-photo">
               <img
@@ -98,7 +93,7 @@ export default function HomePage({ route, content, config }: HomePageProps) {
         </section>
 
         {boardSection?.table ? (
-          <section className="board-zone container" id="codes">
+          <section className="board-zone container" id={boardSection?.id ?? "codes"}>
             <CodeBoard
               table={boardSection.table as unknown as BoardTable}
               ui={ui}
@@ -112,17 +107,18 @@ export default function HomePage({ route, content, config }: HomePageProps) {
                 <InlineText text={text} />
               </p>
             ))}
-            {content.ctas?.length ? (
-              <div className="cta-row cta-row--quiet">
-                {content.ctas
-                  .filter((cta) => !cta.primary)
-                  .map((cta) => (
-                    <Link key={cta.href} href={cta.href}>
-                      {cta.label}
-                    </Link>
-                  ))}
-              </div>
-            ) : null}
+            <div className="cta-row cta-row--quiet">
+              <Link href="/redeem/">{ui.jumpRedeem}</Link>
+              <Link href="/why-codes-not-working/">{ui.jumpWhy}</Link>
+              <Link href="/updates/">{ui.jumpUpdates}</Link>
+              {(content.ctas ?? [])
+                .filter((cta) => !cta.primary)
+                .map((cta) => (
+                  <Link key={cta.href} href={cta.href}>
+                    {cta.label}
+                  </Link>
+                ))}
+            </div>
           </section>
         ) : null}
 
@@ -130,7 +126,7 @@ export default function HomePage({ route, content, config }: HomePageProps) {
           <div className="strip-track">
             {STRIP_IMAGES.map((image) => (
               <figure className="strip-frame" key={image.src}>
-                <img src={image.src} alt={image.alt} loading="lazy" />
+                <img src={image.src} alt={image.alt} loading="lazy" width={1200} height={800} />
               </figure>
             ))}
           </div>
@@ -171,16 +167,24 @@ export default function HomePage({ route, content, config }: HomePageProps) {
                     </p>
                   ))}
                   {items.length ? (
-                    <ul className="ledger-list">
-                      {items.map((item) => (
-                        <li className="ledger-row" key={item.title}>
-                          <span className="ledger-who">{item.title}</span>
-                          <span className="ledger-claim">
-                            <InlineText text={item.body} />
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                    <table className="ledger-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">{ui.ledgerHeadSource}</th>
+                          <th scope="col">{ui.ledgerHeadClaim}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {items.map((item) => (
+                          <tr key={item.title}>
+                            <th scope="row">{item.title}</th>
+                            <td>
+                              <InlineText text={item.body} />
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   ) : null}
                 </div>
               </section>
@@ -221,26 +225,22 @@ export default function HomePage({ route, content, config }: HomePageProps) {
             );
           }
           if (section.id === "faq-section") {
-            return (
-              <section
-                className="container page-section faq-section"
-                id={section.id}
-                key={section.id}
-              >
-                <h2>{section.title}</h2>
-                <div className="faq">
-                  {(content.faq ?? []).map((entry) => (
-                    <div className="faq-item" key={entry.question}>
-                      <h3>{entry.question}</h3>
-                      <p>
-                        <InlineText text={entry.answer} />
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            );
-          }
+          return (
+            <section className="container page-section faq-section" id={section.id} key={section.id}>
+              <h2>{section.title}</h2>
+              <div className="faq-list">
+                {(content.faq ?? []).map((entry) => (
+                  <details key={entry.question}>
+                    <summary>{entry.question}</summary>
+                    <p>
+                      <InlineText text={entry.answer} />
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          );
+        }
           return (
             <section
               className="container page-section"

@@ -258,6 +258,8 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
           <button
             type="button"
             className="btn-primary"
+            data-jtbd-action="run"
+            data-jtbd-done={copiedAll ? "true" : undefined}
             data-copied={copiedAll || undefined}
             aria-label={fill(ui.copyAllAria, { n: workingCodes.length })}
             onClick={() => void onCopyAll()}

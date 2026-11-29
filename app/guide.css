@@ -296,13 +296,11 @@ main .log-list li {
   display: grid;
   grid-template-columns: 150px minmax(0, 1fr);
   gap: 6px 24px;
-  padding-block: 16px;
-  border-top: 1px solid var(--line);
+  padding-block: 18px;
 }
-main .log-list li:first-child { border-top: 0; padding-top: 0; }
+main .log-list li:first-child { padding-top: 0; }
 main .log-date {
-  font-family: var(--font-mono);
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--muted);
   white-space: nowrap;
   padding-top: 2px;
@@ -463,4 +461,198 @@ main .status-strip span { border: 0; background: none; }
 main .status-strip { flex: 1 1 auto; min-width: 220px; }
 @media (max-width: 720px) {
   main .status-strip { flex-basis: 100%; max-width: none; }
+}
+
+/* =====================================================================
+   Pass 3 — the first screen IS the tool: compact stage, dense board,
+   one card edge aligned with every section, phone rows that scan.
+   ===================================================================== */
+main .board {
+  margin-inline: calc(-1 * clamp(16px, 4vw, 32px));
+  padding: 12px clamp(16px, 4vw, 32px) 10px;
+}
+@media (min-width: 901px) {
+  main .stage { padding-block: 8px 0; }
+  main .stage h1 { font-size: clamp(28px, 2.2vw, 32px); margin: 0 0 6px; }
+  main .stage .lede { font-size: 15px; margin: 0; }
+  main .stage-photo img { max-height: 100px; width: auto; object-fit: cover; }
+}
+@media (max-width: 900px) { main .stage-photo { display: none; } }
+main .board .search input { height: 42px; padding: 8px 12px; font-size: 15px; }
+main .board .btn-primary { min-height: 44px; padding: 8px 16px; font-size: 14.5px; }
+main .filters-row { margin-top: 8px; }
+main .filters button { padding: 8px 12px; font-size: 13.5px; min-height: 44px; }
+main .filters button[aria-pressed="true"] {
+  background: var(--surface-2); color: var(--accent); border-color: var(--accent);
+}
+main .status-strip { margin-top: 8px; font-size: 13px; }
+main .codes { font-size: 13.5px; }
+main .codes th { padding: 4px 8px; font-size: 13px; }
+main .codes td { padding: 4px 8px; vertical-align: top; min-width: 0; }
+main .code-chip { padding: 2px 9px; font-size: 13.5px; overflow-wrap: anywhere; }
+main .c-source .source-note { display: inline; }
+main .c-source .source-date { display: inline; margin-left: 8px; font-size: 13px; }
+main .source-note a {
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-underline-offset: 2px;
+}
+main .board-foot { margin-top: 6px; font-size: 13px; }
+@media (max-width: 700px) {
+  main .codes, main .codes tbody { display: block; }
+  main .codes thead { display: none; }
+  main .codes tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--edge);
+  }
+  main .codes td { display: block; padding: 0; max-width: none; }
+  main td.c-code { grid-column: 1; }
+  main td.c-status { grid-column: 2; justify-self: end; text-align: right; }
+  main td.c-reward, main td.c-source { grid-column: 1 / -1; }
+  main td.c-reward::before, main td.c-source::before {
+    content: attr(data-label); display: block; font-size: 13px;
+    color: var(--muted); margin-bottom: 1px;
+  }
+  main td.c-actions {
+    grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center;
+    gap: 4px 18px; margin-top: 4px;
+  }
+  main td.c-code::before, main td.c-status::before, main td.c-actions::before { content: none !important; }
+  main .code-chip { text-align: left; padding: 5px 10px; font-size: 14px; }
+  main .btn-copy { min-height: 40px; }
+  main .not-working { min-height: 40px; display: inline-flex; align-items: center; }
+}
+main section.page-section.conflict { margin-top: 0; }
+main .faq-list { max-width: 880px; }
+main .faq-list summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center;
+  justify-content: space-between; gap: 12px; min-height: 44px;
+  padding: 10px 4px; font-size: 15px; font-weight: 600; color: var(--text);
+}
+main .faq-list summary:hover { color: var(--accent); }
+main .faq-list summary::-webkit-details-marker { display: none; }
+main .faq-list summary::after { content: "+"; color: var(--accent); font-weight: 700; font-size: 18px; }
+main .faq-list details[open] summary::after { content: "\2212"; }
+main .faq-list details p { margin: 0; padding: 0 4px 14px; color: var(--muted); max-width: 72ch; }
+.footer-group { min-width: 0; }
+.footer-group ul { min-width: 0; }
+.footer-group a { overflow-wrap: anywhere; }
+.footer-head { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-brand { grid-column: 1 / -1; min-width: 0; }
+}
+@media (max-width: 480px) {
+  .footer-cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===== Pass 4 — the whole loop on one desktop screen ===== */
+@media (min-width: 901px) {
+  main .stage.stage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; column-gap: 24px; }
+  main .stage figure.stage-photo { margin: 0; height: 96px; width: 300px; overflow: hidden; }
+  main .stage figure.stage-photo img { width: 100%; height: 96px; max-height: 96px; object-fit: cover; object-position: center 35%; display: block; }
+}
+main .stage .stage-copy { min-width: 0; }
+main .stage h1 { margin-bottom: 4px; }
+main .stage .lede { margin: 0; }
+.site-header .container { padding-block: 10px; }
+main .board-zone { margin-top: 10px; }
+main .board-zone .board { margin-top: 0; padding: 10px clamp(16px, 4vw, 32px) 10px; }
+main .search input { height: 40px; }
+main .board .btn-primary { min-height: 40px; padding: 6px 14px; }
+main .filters-row { margin-top: 6px; }
+main .filters button { min-height: 34px; padding: 5px 10px; font-size: 13px; }
+main .codes thead th { padding: 3px 8px; }
+main .codes tbody td { padding: 3px 8px; line-height: 1.3; }
+main .code-chip { padding: 2px 8px; }
+main .c-actions .btn-copy { min-height: 26px; height: 26px; padding: 0 9px; font-size: 13px; }
+main .c-actions .not-working { min-height: 26px; display: inline-flex; align-items: center; font-size: 13px; }
+main .board-foot { margin-top: 4px; font-size: 13px; }
+
+/* ===== Pass 5 — beat the recipe's stage/header metrics ===== */
+main .stage .container { padding-block: 6px 0; }
+main .stage h1 { margin-bottom: 4px; }
+main .stage .lede { margin: 0; }
+.site-header.site-header { padding-block: 8px; }
+.site-header .container.container { padding-block: 8px; }
+
+/* ===== Pass 6 - final compaction ===== */
+@media (min-width: 901px) {
+  main .stage .stage-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: center; }
+  main .stage .stage-photo { margin: 0; align-self: center; height: 96px; }
+  main .stage .stage-photo img { width: 100%; height: 96px; min-height: 0; max-height: 96px; object-fit: cover; object-position: center 35%; }
+}
+@media (max-width: 900px) { main .stage .stage-photo { display: none !important; } }
+main .stage h1 { margin-bottom: 2px; }
+main .stage .lede { margin: 0; }
+.site-header.site-header { padding-block: 4px; }
+.site-header .container.container { padding-block: 4px; }
+main .board-zone .board { padding: 8px clamp(16px, 4vw, 32px) 8px; margin-top: 0; }
+main .board .search { margin: 0; }
+main .search label { margin-bottom: 2px; }
+main .search input { height: 38px; padding: 6px 12px; }
+main .filters-row { margin-top: 4px; }
+main .filters { gap: 6px; }
+main .filters button { min-height: 32px; padding: 4px 9px; }
+main .status-strip { margin-top: 4px; }
+main .codes thead th { padding: 2px 8px; }
+main .codes tbody td { padding: 2px 8px; }
+main .code-chip { padding: 1px 8px; }
+main .board-foot { margin-top: 2px; }
+@media (max-width: 700px) { main .codes tr { padding: 8px 0; } }
+
+/* ===== Pass 7 — phone stage single column, desktop final trim ===== */
+@media (max-width: 900px) { main .stage .stage-grid { grid-template-columns: minmax(0, 1fr); } }
+main .stage h1 { font-size: 27px; margin-bottom: 2px; }
+main .stage .lede { font-size: 14px; line-height: 1.4; }
+main .codes thead th { padding: 1px 8px; }
+main .codes tbody td { padding: 1px 8px; }
+main .code-chip { padding: 1px 8px; }
+main .filters button { min-height: 30px; padding: 3px 9px; }
+main .search input { height: 36px; }
+main .board-zone .board { padding: 6px clamp(16px, 4vw, 32px) 8px; }
+.site-header.site-header { padding-block: 3px; }
+
+/* ===== Pass 8 — phone caption, strip wrap, status dot gap ===== */
+main td.c-status .checkpoint { margin-right: 6px; }
+main .status-strip { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; }
+@media (max-width: 700px) {
+  main .codes caption { display: none; }
+  main .status-strip [aria-hidden="true"] { display: none; }
+}
+
+/* ===== Pass 9 — one spacing token per seam, one reading measure, table ledger ===== */
+main section.page-section.conflict { margin-top: var(--space-section); }
+main .board-zone { margin-top: var(--space-section); }
+main p { max-width: 72ch; }
+main .filters button { min-height: 32px; }
+main .ledger-table {
+  width: 100%; max-width: 880px; margin-top: var(--space-group);
+  border-collapse: collapse; font-size: 14px;
+}
+main .ledger-table th,
+main .ledger-table td { text-align: left; padding: 10px 12px; vertical-align: top; }
+main .ledger-table thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
+main .ledger-table tbody th { font-weight: 600; }
+main .ledger-table tbody tr + tr { border-top: 1px solid var(--edge); }
+@media (max-width: 700px) {
+  main .board-zone { margin-top: 10px; }
+  main .ledger-table thead { display: none; }
+  main .ledger-table tbody tr { display: block; padding: 12px 0; }
+  main .ledger-table tbody th,
+  main .ledger-table tbody td { display: block; padding: 0; }
+}
+
+/* ===== Pass 10 — QA round 1: tap targets, states, edges, measure ===== */
+main .btn-copy { height: 40px; padding: 0 14px; }
+main .filters button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); border-color: var(--accent); }
+main .cta-row { margin-left: 0; padding-left: 0; justify-content: flex-start; text-align: left; }
+main .section-lead { max-width: 72ch; }
+main .watch-copy p { max-width: 72ch; }
+main .official-card { min-width: 0; max-width: 100%; }
+main .official-card a, main .official-card p { overflow-wrap: anywhere; }
+main figure img { width: 100%; height: auto; display: block; }
+main .strip-caption { max-width: 72ch; margin-inline: auto; }
+@media (max-width: 700px) {
+  main .btn-copy { height: 44px; }
 }

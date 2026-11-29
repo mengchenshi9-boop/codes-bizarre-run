@@ -21,8 +21,8 @@ function paragraphs(body: string | undefined): string[] {
 // board's own chips; the sources-disagreement note is a single callout.
 function CausesSection({ section }: { section: PageSection }) {
   return (
-    <section className="cause-panel" aria-labelledby={`s-${section.id}`}>
-      <h2 id={`s-${section.id}`}>{section.title}</h2>
+    <section className="cause-panel" aria-labelledby={section.id}>
+      <h2 id={section.id}>{section.title}</h2>
       {paragraphs(section.body).map((text, index) => (
         <p key={index}>
           <InlineText text={text} />
@@ -61,6 +61,7 @@ export default function WhyCodesPage({ content, config }: WhyCodesPageProps) {
       <SiteHeader config={config} />
       <main id="main" className="page">
         <div className="container">
+          <article className="page-article">
           <header className="page-hero">
             <h1>{content.h1}</h1>
             <p className="lede">
@@ -74,8 +75,8 @@ export default function WhyCodesPage({ content, config }: WhyCodesPageProps) {
             if (section.id === "what-the-statuses-mean") {
               return (
                 <div className="prose" key={section.id}>
-                  <section aria-labelledby={`s-${section.id}`}>
-                    <h2 id={`s-${section.id}`}>{section.title}</h2>
+                  <section aria-labelledby={section.id}>
+                    <h2 id={section.id}>{section.title}</h2>
                     {paragraphs(section.body).map((text, index) => (
                       <p key={index}>
                         <InlineText text={text} />
@@ -101,9 +102,8 @@ export default function WhyCodesPage({ content, config }: WhyCodesPageProps) {
                 <section
                   key={section.id}
                   className="callout"
-                  aria-labelledby={`s-${section.id}`}
-                >
-                  <h2 id={`s-${section.id}`}>{section.title}</h2>
+                  aria-labelledby={section.id}>
+                  <h2 id={section.id}>{section.title}</h2>
                   {paragraphs(section.body).map((text, index) => (
                     <p key={index}>
                       <InlineText text={text} />
@@ -117,9 +117,8 @@ export default function WhyCodesPage({ content, config }: WhyCodesPageProps) {
                 <section
                   key={section.id}
                   className="sources-section"
-                  aria-labelledby={`s-${section.id}`}
-                >
-                  <h2 id={`s-${section.id}`}>{section.title}</h2>
+                  aria-labelledby={section.id}>
+                  <h2 id={section.id}>{section.title}</h2>
                   <ol className="source-list">
                     {section.items.map((item) => (
                       <li key={item.title}>
@@ -135,8 +134,8 @@ export default function WhyCodesPage({ content, config }: WhyCodesPageProps) {
             }
             return (
               <div className="prose" key={section.id}>
-                <section aria-labelledby={`s-${section.id}`}>
-                  <h2 id={`s-${section.id}`}>{section.title}</h2>
+                <section aria-labelledby={section.id}>
+                  <h2 id={section.id}>{section.title}</h2>
                   {paragraphs(section.body).map((text, index) => (
                     <p key={index}>
                       <InlineText text={text} />
@@ -165,6 +164,7 @@ export default function WhyCodesPage({ content, config }: WhyCodesPageProps) {
               ) : null}
             </div>
           ) : null}
+          </article>
         </div>
       </main>
       <SiteFooter config={config} />

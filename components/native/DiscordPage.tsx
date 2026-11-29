@@ -22,8 +22,8 @@ function ServersSection({ section }: { section: PageSection }) {
   const servers = items.slice(0, 2);
   const notes = items.slice(2);
   return (
-    <section className="servers-section" aria-labelledby={`s-${section.id}`}>
-      <h2 id={`s-${section.id}`}>{section.title}</h2>
+    <section className="servers-section" aria-labelledby={section.id}>
+      <h2 id={section.id}>{section.title}</h2>
       {paragraphs(section.body).map((text, index) => (
         <p key={index}>
           <InlineText text={text} />
@@ -73,8 +73,8 @@ export default function DiscordPage({ content, config }: DiscordPageProps) {
 
           {lead ? (
             <div className="prose">
-              <section aria-labelledby={`s-${lead.id}`}>
-                <h2 id={`s-${lead.id}`}>{lead.title}</h2>
+              <section aria-labelledby={lead.id}>
+                <h2 id={lead.id}>{lead.title}</h2>
                 {paragraphs(lead.body).map((text, index) => (
                   <p key={index}>
                     <InlineText text={text} />
@@ -87,8 +87,8 @@ export default function DiscordPage({ content, config }: DiscordPageProps) {
           {servers ? <ServersSection section={servers} /> : null}
 
           {officials ? (
-            <section className="officials-section" aria-labelledby={`s-${officials.id}`}>
-              <h2 id={`s-${officials.id}`}>{officials.title}</h2>
+            <section className="officials-section" aria-labelledby={officials.id}>
+              <h2 id={officials.id}>{officials.title}</h2>
               {paragraphs(officials.body).map((text, index) => (
                 <p key={index}>
                   <InlineText text={text} />
@@ -109,8 +109,8 @@ export default function DiscordPage({ content, config }: DiscordPageProps) {
 
           {usage ? (
             <div className="prose">
-              <section aria-labelledby={`s-${usage.id}`}>
-                <h2 id={`s-${usage.id}`}>{usage.title}</h2>
+              <section aria-labelledby={usage.id}>
+                <h2 id={usage.id}>{usage.title}</h2>
                 {paragraphs(usage.body).map((text, index) => (
                   <p key={index}>
                     <InlineText text={text} />

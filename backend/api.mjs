@@ -46,6 +46,24 @@ function clientKey(request) {
   return request.headers.get("cf-connecting-ip") ?? "anon";
 }
 
+// The Worker can be pointed at a fresh D1 database (a new environment, a local
+// dev run, a restore). The two tables are tiny and fixed, so the API makes sure
+// they exist before the first write; CREATE TABLE IF NOT EXISTS is a no-op once
+// the SQL migrations have created them.
+const schemaReady = new WeakSet();
+async function ensureSchema(env) {
+  if (!env.DB || schemaReady.has(env.DB)) return;
+  await env.DB.batch([
+    env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT NOT NULL, payload TEXT NOT NULL, created_at TEXT NOT NULL)",
+    ),
+    env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT NOT NULL, occurred_at TEXT NOT NULL)",
+    ),
+  ]);
+  schemaReady.add(env.DB);
+}
+
 async function readJson(request) {
   try {
     const body = await request.json();
@@ -80,6 +98,7 @@ async function handleContact(request, env) {
 
   if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
   try {
+    await ensureSchema(env);
     await env.DB
       .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
       .bind(id, path, payload, createdAt)
@@ -114,6 +133,7 @@ async function handleEvent(request, env) {
 
   if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
   try {
+    await ensureSchema(env);
     await env.DB
       .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
       .bind(randomId("evt_"), name, path, JSON.stringify(props), new Date().toISOString())

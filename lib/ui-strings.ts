@@ -41,10 +41,15 @@ export type UiStrings = {
   emptyReset: string;
   boardLabel: string;
   boardIntro: string;
+  jumpRedeem: string;
+  jumpWhy: string;
+  jumpUpdates: string;
   watchUpdatesLink: string;
   watchDiscordLink: string;
   watchCaption: string;
   emptyWorkingIntro: string;
+  ledgerHeadSource: string;
+  ledgerHeadClaim: string;
   galleryCaption: string;
   faqHeading: string;
   formTitle: string;
@@ -100,12 +105,17 @@ const en: UiStrings = {
   emptyReset: "Show all codes",
   boardLabel: "Code board",
   boardIntro:
-    "Tap a code to copy it, paste it into the game's code box, and press Redeem.",
+    "Tap a code to copy, then paste it into the game's code box.",
+  jumpRedeem: "How to redeem",
+  jumpWhy: "Why codes fail",
+  jumpUpdates: "Update log",
   watchUpdatesLink: "See what changed since the last check",
   watchDiscordLink: "Where new codes drop first",
   watchCaption:
     "New codes are announced in community channels first — the watch list below points you at where.",
   emptyWorkingIntro: "Nothing is marked working right now —",
+  ledgerHeadSource: "Source, with date",
+  ledgerHeadClaim: "What its list shows",
   galleryCaption: "The sport behind the game: dirt tracks, starting gates and dusk runs. The world the codes drop into.",
   faqHeading: "Questions players ask",
   formTitle: "Send a message",

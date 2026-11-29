@@ -42,8 +42,8 @@ function isoDate(label: string): string | undefined {
 // face beside the entry. Entries come in content order — newest first.
 function LogSection({ section }: { section: PageSection }) {
   return (
-    <section className="log-section" aria-labelledby={`s-${section.id}`}>
-      <h2 id={`s-${section.id}`}>{section.title}</h2>
+    <section className="log-section" aria-labelledby={section.id}>
+      <h2 id={section.id}>{section.title}</h2>
       {paragraphs(section.body).map((text, index) => (
         <p key={index}>
           <InlineText text={text} />
@@ -86,6 +86,7 @@ export default function UpdatesPage({ content, config }: UpdatesPageProps) {
       <SiteHeader config={config} />
       <main id="main" className="page">
         <div className="container">
+          <article className="page-article">
           <header className="page-hero">
             <h1>{content.h1}</h1>
             <p className="lede">
@@ -100,9 +101,8 @@ export default function UpdatesPage({ content, config }: UpdatesPageProps) {
               <section
                 key={section.id}
                 className="sources-section"
-                aria-labelledby={`s-${section.id}`}
-              >
-                <h2 id={`s-${section.id}`}>{section.title}</h2>
+                aria-labelledby={section.id}>
+                <h2 id={section.id}>{section.title}</h2>
                 <ol className="source-list">
                   {section.items.map((item) => (
                     <li key={item.title}>
@@ -116,8 +116,8 @@ export default function UpdatesPage({ content, config }: UpdatesPageProps) {
               </section>
             ) : (
               <div className="prose" key={section.id}>
-                <section aria-labelledby={`s-${section.id}`}>
-                  <h2 id={`s-${section.id}`}>{section.title}</h2>
+                <section aria-labelledby={section.id}>
+                  <h2 id={section.id}>{section.title}</h2>
                   {paragraphs(section.body).map((text, index) => (
                     <p key={index}>
                       <InlineText text={text} />
@@ -146,6 +146,7 @@ export default function UpdatesPage({ content, config }: UpdatesPageProps) {
               ) : null}
             </div>
           ) : null}
+          </article>
         </div>
       </main>
       <SiteFooter config={config} />

@@ -4,8 +4,16 @@
   "h1": "What A Bizarre Run codes give you",
   "heroText": "Five items, each with what it does and which dated codes granted it — no invented numbers, and where a source goes quiet, the page says so.",
   "ctas": [
-    { "label": "See the working codes", "href": "/", "primary": true },
-    { "label": "How to redeem them", "href": "/redeem/", "primary": false }
+    {
+      "label": "See the working codes",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How to redeem them",
+      "href": "/redeem/",
+      "primary": false
+    }
   ],
   "sections": [
     {
@@ -15,11 +23,11 @@
       "items": [
         {
           "title": "Cash",
-          "body": "The in-game currency; it buys horses in the shop (the wiki's horses guide prices the starter ones at 2,000). Codes: 10MINDELAY granted 2,000 Cash and still works as of Nov 27; RELEASE granted Cash in an amount no source itemised, and expired on Nov 16."
+          "body": "The in-game currency; it buys horses in the shop (the wiki's horses guide prices the starter ones at 2,000). Codes: 10MINDELAY granted 2,000 Cash and still works as of Nov 27; QOLUPD granted 2,000 Cash alongside its stand arrow (working, Nov 22); RELEASE granted Cash in an amount no source itemised, and expired on Nov 16."
         },
         {
           "title": "Stand Arrows",
-          "body": "Summons a stand for the Battlegrounds mode. Codes: 100KINTERESTED (working, Nov 27), 350KLIKES (working, Nov 22) and 250KLIKES (working) each granted 2, alongside 2 Rokakaka Fruits; WIRED granted 2 before retiring on Nov 22. The wiki also credits SCARYMONSTERS with 2 — Try Hard Guides' list does not itemise that row, so the table carries the fallback wording."
+          "body": "Summons a stand for the Battlegrounds mode. Codes: QOLUPD granted 1 with 2,000 Cash (working, Nov 22); 100KINTERESTED granted 2, alongside 2 Rokakaka Fruits (working, Nov 27); 350KLIKES granted 2 the same way (working, Nov 22); 250KLIKES granted 2 (working, Nov 27); WIRED granted 2 before retiring on Nov 22. The wiki also credits SCARYMONSTERS with 2 — Try Hard Guides' list does not itemise that row, so the table carries the fallback wording."
         },
         {
           "title": "Shiny Stand Arrow",

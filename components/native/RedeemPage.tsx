@@ -21,8 +21,8 @@ function paragraphs(body: string | undefined): string[] {
 // the caption says plainly that it is not a screenshot.
 function PrepSection({ section }: { section: PageSection }) {
   return (
-    <section className="prep-panel" aria-labelledby={`s-${section.id}`}>
-      <h2 id={`s-${section.id}`}>{section.title}</h2>
+    <section className="prep-panel" aria-labelledby={section.id}>
+      <h2 id={section.id}>{section.title}</h2>
       {paragraphs(section.body).map((text, index) => (
         <p key={index}>
           <InlineText text={text} />
@@ -56,56 +56,56 @@ function LobbyDiagram() {
       >
         <rect
           x="46" y="14" width="288" height="80" rx="10"
-          fill="var(--surface-2)" stroke="var(--edge)" strokeWidth="2"
+          fill="#24463D" stroke="#5C8B7C" strokeWidth="2"
         />
-        <text x="66" y="38" fontSize="13" fill="var(--text)" fillOpacity="0.85">
+        <text x="66" y="38" fontSize="13" fill="#F2EFE6" fillOpacity="0.85">
           Enter Code
         </text>
         <rect
           x="66" y="50" width="176" height="30" rx="6"
-          fill="var(--background)" stroke="var(--edge)" strokeWidth="1.5"
+          fill="var(--background)" stroke="#5C8B7C" strokeWidth="1.5"
         />
-        <text x="78" y="70" fontSize="12" fill="var(--text)" fillOpacity="0.55">
+        <text x="78" y="70" fontSize="13" fill="#F2EFE6" fillOpacity="0.75">
           paste a code here
         </text>
         <rect
           x="254" y="50" width="62" height="30" rx="6"
-          fill="var(--surface-2)" stroke="var(--edge)" strokeWidth="1.5"
+          fill="#24463D" stroke="#5C8B7C" strokeWidth="1.5"
         />
-        <text x="285" y="70" fontSize="12" textAnchor="middle" fill="var(--text)">
+        <text x="285" y="70" fontSize="13" textAnchor="middle" fill="#F2EFE6">
           Redeem
         </text>
         <path
           d="M193 148 L193 102"
-          stroke="var(--edge)" strokeWidth="2" strokeDasharray="4 4" fill="none"
+          stroke="#5C8B7C" strokeWidth="2" strokeDasharray="4 4" fill="none"
         />
         <path
           d="M187 110 L193 100 L199 110"
-          stroke="var(--edge)" strokeWidth="2" fill="none"
+          stroke="#5C8B7C" strokeWidth="2" fill="none"
         />
         <rect
           x="20" y="150" width="340" height="54" rx="12"
-          fill="var(--surface)" stroke="var(--edge)" strokeWidth="2"
+          fill="#1C3A33" stroke="#5C8B7C" strokeWidth="2"
         />
         <rect
           x="70" y="161" width="70" height="32" rx="8"
-          fill="var(--surface-2)" stroke="var(--edge)" strokeWidth="1.5"
+          fill="#24463D" stroke="#5C8B7C" strokeWidth="1.5"
         />
-        <text x="105" y="182" fontSize="13" textAnchor="middle" fill="var(--text)">
+        <text x="105" y="182" fontSize="13" textAnchor="middle" fill="#F2EFE6">
           Shop
         </text>
-        <rect x="155" y="161" width="76" height="32" rx="8" fill="var(--accent)" />
+        <rect x="155" y="161" width="76" height="32" rx="8" fill="#F0B429" />
         <text
           x="193" y="182" fontSize="13" fontWeight="700"
-          textAnchor="middle" fill="var(--accent-ink)"
+          textAnchor="middle" style={{ fill: "#142823", color: "#142823" }} fill="#142823"
         >
           Codes
         </text>
         <rect
           x="246" y="161" width="80" height="32" rx="8"
-          fill="var(--surface-2)" stroke="var(--edge)" strokeWidth="1.5"
+          fill="#24463D" stroke="#5C8B7C" strokeWidth="1.5"
         />
-        <text x="286" y="182" fontSize="13" textAnchor="middle" fill="var(--text)">
+        <text x="286" y="182" fontSize="13" textAnchor="middle" fill="#F2EFE6">
           Settings
         </text>
       </svg>
@@ -119,8 +119,8 @@ function LobbyDiagram() {
 
 function StepsSection({ section }: { section: PageSection }) {
   return (
-    <section className="redeem-section" aria-labelledby={`s-${section.id}`}>
-      <h2 id={`s-${section.id}`}>{section.title}</h2>
+    <section className="redeem-section" aria-labelledby={section.id}>
+      <h2 id={section.id}>{section.title}</h2>
       <div className="redeem-grid">
         <ol className="steps">
           {(section.steps ?? []).map((step, index) => (
@@ -156,6 +156,7 @@ export default function RedeemPage({ content, config }: RedeemPageProps) {
       <SiteHeader config={config} />
       <main id="main" className="page">
         <div className="container">
+          <article className="page-article">
           <header className="page-hero">
             <h1>{content.h1}</h1>
             <p className="lede">
@@ -171,9 +172,8 @@ export default function RedeemPage({ content, config }: RedeemPageProps) {
               <section
                 key={section.id}
                 className="sources-section"
-                aria-labelledby={`s-${section.id}`}
-              >
-                <h2 id={`s-${section.id}`}>{section.title}</h2>
+                aria-labelledby={section.id}>
+                <h2 id={section.id}>{section.title}</h2>
                 <ol className="source-list">
                   {section.items.map((item) => (
                     <li key={item.title}>
@@ -187,8 +187,8 @@ export default function RedeemPage({ content, config }: RedeemPageProps) {
               </section>
             ) : (
               <div className="prose" key={section.id}>
-                <section aria-labelledby={`s-${section.id}`}>
-                  <h2 id={`s-${section.id}`}>{section.title}</h2>
+                <section aria-labelledby={section.id}>
+                  <h2 id={section.id}>{section.title}</h2>
                   {paragraphs(section.body).map((text, index) => (
                     <p key={index}>
                       <InlineText text={text} />
@@ -217,6 +217,7 @@ export default function RedeemPage({ content, config }: RedeemPageProps) {
               ) : null}
             </div>
           ) : null}
+          </article>
         </div>
       </main>
       <SiteFooter config={config} />

@@ -27,8 +27,8 @@ const CHECK_FLOW = [
 
 function MethodSection({ section }: { section: PageSection }) {
   return (
-    <section className="method-section" aria-labelledby={`s-${section.id}`}>
-      <h2 id={`s-${section.id}`}>{section.title}</h2>
+    <section className="method-section" aria-labelledby={section.id}>
+      <h2 id={section.id}>{section.title}</h2>
       {paragraphs(section.body).map((text, index) => (
         <p key={index}>
           <InlineText text={text} />
@@ -72,8 +72,8 @@ export default function AboutPage({ content, config }: AboutPageProps) {
 
           {what ? (
             <div className="prose">
-              <section aria-labelledby={`s-${what.id}`}>
-                <h2 id={`s-${what.id}`}>{what.title}</h2>
+              <section aria-labelledby={what.id}>
+                <h2 id={what.id}>{what.title}</h2>
                 {paragraphs(what.body).map((text, index) => (
                   <p key={index}>
                     <InlineText text={text} />
@@ -86,8 +86,8 @@ export default function AboutPage({ content, config }: AboutPageProps) {
           {method ? <MethodSection section={method} /> : null}
 
           {policy ? (
-            <aside className="callout policy-callout" aria-labelledby={`s-${policy.id}`}>
-              <h2 id={`s-${policy.id}`}>{policy.title}</h2>
+            <aside className="callout policy-callout" aria-labelledby={policy.id}>
+              <h2 id={policy.id}>{policy.title}</h2>
               {paragraphs(policy.body).map((text, index) => (
                 <p key={index}>
                   <InlineText text={text} />
@@ -98,8 +98,8 @@ export default function AboutPage({ content, config }: AboutPageProps) {
 
           {report ? (
             <div className="prose">
-              <section aria-labelledby={`s-${report.id}`}>
-                <h2 id={`s-${report.id}`}>{report.title}</h2>
+              <section aria-labelledby={report.id}>
+                <h2 id={report.id}>{report.title}</h2>
                 {paragraphs(report.body).map((text, index) => (
                   <p key={index}>
                     <InlineText text={text} />

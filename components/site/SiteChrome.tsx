@@ -33,9 +33,18 @@ function BrandMark({ className }: { className?: string }) {
   );
 }
 
-export function SiteHeader({ config }: { config: SiteConfig }) {
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+}) {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname() ?? "/";
+  const routerPathname = usePathname() ?? "/";
+  // A caller that knows the path (static/frozen rendering) passes it; the
+  // router's pathname is the fallback.
+  const pathname = currentPath ?? routerPathname;
   const ui = uiStringsFor(config.language);
 
   return (
@@ -44,7 +53,8 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
       <header className="site-header">
         <div className="container header-row">
           <Link className="brand" href="/" aria-label={config.brandName} onClick={() => setOpen(false)}>
-            <BrandMark className="brand-mark" />
+            <img className="brand-logo" src={config.brandLogo ?? undefined} alt="" width={28} height={28} />
+          <BrandMark className="brand-mark" />
             <span className="brand-name">{config.brandName}</span>
           </Link>
           <nav

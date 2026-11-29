@@ -4,8 +4,16 @@
   "h1": "What changed in A Bizarre Run codes",
   "heroText": "Every check of the table and every code change, dated and linked to its source — so \"last checked\" is something you can verify, not a stamp.",
   "ctas": [
-    { "label": "Back to the working codes", "href": "/", "primary": true },
-    { "label": "Where new codes drop", "href": "/discord/", "primary": false }
+    {
+      "label": "Back to the working codes",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Where new codes drop",
+      "href": "/discord/",
+      "primary": false
+    }
   ],
   "sections": [
     {
@@ -15,7 +23,7 @@
       "items": [
         {
           "title": "November 27, 2026 — full check",
-          "body": "Try Hard Guides' Nov 27 list is the freshest full list. It adds 100KINTERESTED (2 Stand Arrows + 2 Rokakaka Fruits), keeps 200KLIKES and SCARYMONSTERS on the working side, and still carries RELEASE, SHUTDOWNSORRY2, SHUTDOWNSORRY and SUPPLYPACKAGE — the four rows Pocket Tactics retired on Nov 22, shown with both claims. Statuses this check: 7 working, 9 expired, 1 unconfirmed. [tryhardguides.com](https://tryhardguides.com/a-bizarre-run-codes/)"
+          "body": "Try Hard Guides' Nov 27 list is the freshest full list. It adds 100KINTERESTED (2 Stand Arrows + 2 Rokakaka Fruits), keeps 200KLIKES and SCARYMONSTERS on the working side, and still carries RELEASE, SHUTDOWNSORRY2, SHUTDOWNSORRY and SUPPLYPACKAGE — four rows Pocket Tactics no longer lists after its Nov 22 rewrite, shown with both claims. Statuses this check: 7 working, 9 expired, 1 unconfirmed. [tryhardguides.com](https://tryhardguides.com/a-bizarre-run-codes/)"
         },
         {
           "title": "November 23, 2026 — game update",
@@ -48,7 +56,7 @@
     {
       "id": "sources",
       "title": "Sources",
-      "body": "Every entry above links the source it came from; nothing in the log is dated without one.",
+      "body": "Every entry above names the source it came from, and links it where the source page is public.",
       "items": [
         {
           "title": "Try Hard Guides",
