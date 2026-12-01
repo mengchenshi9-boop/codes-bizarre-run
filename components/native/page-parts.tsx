@@ -35,7 +35,7 @@ export function PageShell({
       <a className="skip-link" href="#main">
         {ui.skipLabel}
       </a>
-      <SiteHeader config={config} route={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main" className="page">
         <article>{children}</article>
       </main>

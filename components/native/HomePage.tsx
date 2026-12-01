@@ -180,7 +180,7 @@ export function HomePage({ route, content, config }: PageProps) {
   return (
     <>
       <a className="skip-link" href="#main">{ui.skipLabel}</a>
-      <SiteHeader config={config} route={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <section className="stage" id="working-codes">
           <div className="container">
