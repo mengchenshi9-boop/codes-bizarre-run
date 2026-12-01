@@ -33,6 +33,7 @@ export type UiStrings = {
   copyAllCopied: string;
   copyShownLabel: string;
   copyShownLabelOne: string;
+  copyNoneLabel: string;
   copyShownAria: string;
   copyShownCopied: string;
   copyShownCopiedOne: string;
@@ -112,6 +113,7 @@ const en: UiStrings = {
   copyAllCopied: "Copied all {n} working codes ✓",
   copyShownLabel: "Copy {n} shown codes",
   copyShownLabelOne: "Copy 1 shown code",
+  copyNoneLabel: "Nothing to copy here",
   copyShownAria: "Copy the {n} codes shown in the table to the clipboard",
   copyShownCopied: "Copied {n} shown codes ✓",
   copyShownCopiedOne: "Copied 1 shown code ✓",

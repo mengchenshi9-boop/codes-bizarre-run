@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { imgDims } from "@/lib/image-dims";
 import { Fragment, type ReactNode } from "react";
 import type {
   PageContent,
@@ -164,7 +165,7 @@ export function Figure({ image }: { image?: PageImage }) {
   return (
     <figure className="page-figure">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={image.src} alt={image.alt ?? ""} loading="lazy" />
+      <img src={image.src} alt={image.alt ?? ""} loading="lazy" width={imgDims[image.src]?.[0]} height={imgDims[image.src]?.[1]} />
       {image.credit ? (
         image.sourceUrl ? (
           <figcaption>
@@ -198,7 +199,7 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
               s.variant === "list" ? (
                 <EntryList items={s.items} />
               ) : (
-                <Cards items={s.items} two={s.items.length >= 4} />
+                <Cards items={s.items} two={s.items.length % 3 !== 0} />
               )
             ) : null}
             {s.image ? <Figure image={s.image} /> : null}

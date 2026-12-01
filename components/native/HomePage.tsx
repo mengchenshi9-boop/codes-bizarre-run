@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { imgDims } from "@/lib/image-dims";
 import { Fragment } from "react";
 import { CodeBoard } from "@/components/native/CodeBoard";
 import { InlineText } from "@/components/native/InlineText";
@@ -57,8 +58,7 @@ function HowBlock({ section }: { section: PageSection }) {
             <img
               src="/images/a-bizarre-run-game-icon.png"
               alt="The A Bizarre Run game icon as published on Roblox"
-              loading="lazy"
-            />
+              loading="lazy" width={imgDims["/images/a-bizarre-run-game-icon.png"]?.[0]} height={imgDims["/images/a-bizarre-run-game-icon.png"]?.[1]} />
             <figcaption>
               The A Bizarre Run game icon as published on Roblox, retrieved
               November 29, 2026.
@@ -156,12 +156,12 @@ function FaqBlock({
         <h2>{section.title}</h2>
         <dl className="faq">
           {faq.map((qa) => (
-            <Fragment key={qa.question}>
+            <div className="faq-item" key={qa.question}>
               <dt>{qa.question}</dt>
               <dd>
                 <LinkedText text={qa.answer} />
               </dd>
-            </Fragment>
+            </div>
           ))}
         </dl>
       </div>

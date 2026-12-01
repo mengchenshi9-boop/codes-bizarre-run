@@ -369,7 +369,7 @@
   "faq": [
     {
       "question": "How many A Bizarre Run codes work right now?",
-      "answer": "Fifteen right now: 100KINTERESTED, 350KLIKES, QOLUPD, 10MINDELAY, 200KLIKES, 250KLIKES, SCARYMONSTERS, 300KLIKES, WIRED, D4C, 150KLIKES, RELEASE, SHUTDOWNSORRY2, SHUTDOWNSORRY and SUPPLYPACKAGE. Each is dated and linked to the source that lists it, and the table above is re-checked on a 3-day target."
+      "answer": "Fifteen right now: 100KINTERESTED, 350KLIKES, QOLUPD, 10MINDELAY, 200KLIKES, 250KLIKES, SCARYMONSTERS, 300KLIKES, WIRED, D4C, 150KLIKES, RELEASE, SHUTDOWNSORRY2, SHUTDOWNSORRY and SUPPLYPACKAGE. Every row links the source that lists it and shows when we last saw it there; the table above is re-checked on a 3-day target."
     },
     {
       "question": "Why does this site say a code is expired when another site says it works?",

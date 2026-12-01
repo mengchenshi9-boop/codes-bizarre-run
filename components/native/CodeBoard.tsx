@@ -216,7 +216,6 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
     markStarted();
     if (copyCodes.length === 0) {
       setCopyState({ kind: "nothing" });
-      timersRef.current.push(window.setTimeout(() => setCopyState(null), 5000));
       return;
     }
     if (await copyText(copyCodes.join("\n"))) {
@@ -227,7 +226,6 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
       );
       setManualCopy(null);
       sendEvent("export", { codes: copyCodes.length });
-      timersRef.current.push(window.setTimeout(() => setCopyState(null), 1600));
       return;
     }
     setManualCopy(copyCodes[0] ?? null);
@@ -238,10 +236,10 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
     setStatusFilter("all");
   }, []);
 
-  // A stale "nothing to copy" error must not outlive the filter change that
-  // made rows exist again.
+  // A fresh query or filter is a new interaction: the terminal copy state
+  // (success or error) goes back to idle so a new press answers again.
   useEffect(() => {
-    setCopyState((state) => (state?.kind === "nothing" ? null : state));
+    setCopyState(null);
   }, [query, statusFilter]);
 
   const statusLabel = (status: BoardRow["status"]) =>
@@ -263,7 +261,14 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
 
   return (
     <section id="tool" className="board-zone" aria-label={ui.boardLabel}>
-      <div className="board" data-capability="codes-finder" data-operation="dataset-query">
+      <div
+        className="board"
+        data-capability="codes-finder"
+        data-operation="dataset-query"
+        data-state={
+          copyState ? (copyState.kind === "nothing" ? "error" : "success") : "idle"
+        }
+      >
         <div className="board-head">
           <div className="search">
             <label htmlFor="code-search" className="visually-hidden">{ui.searchLabel}</label>
@@ -282,6 +287,14 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
           <button
             type="button"
             className="btn-primary"
+            aria-disabled={copyN === 0 || undefined}
+            data-state={
+              copyState
+                ? copyState.kind === "nothing"
+                  ? "error"
+                  : "success"
+                : "idle"
+            }
             data-jtbd-action="run"
             data-jtbd-done={
               copyState && copyState.kind !== "nothing" ? "true" : undefined
@@ -297,22 +310,33 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
             }
             onClick={() => void onCopyAll()}
           >
-            {copyState?.kind === "all"
-              ? fill(ui.copyAllCopied, { n: copyState.n })
-              : copyState?.kind === "shown"
-                ? copyState.n === 1
-                  ? ui.copyShownCopiedOne
-                  : fill(ui.copyShownCopied, { n: copyState.n })
-                : fullBoard
-                  ? fill(ui.copyAllLabel, { n: workingCodes.length })
-                  : copyN === 1
-                    ? ui.copyShownLabelOne
-                    : fill(ui.copyShownLabel, { n: copyN })}
+            {copyN === 0
+              ? ui.copyNoneLabel
+              : fullBoard
+                ? fill(ui.copyAllLabel, { n: workingCodes.length })
+                : copyN === 1
+                  ? ui.copyShownLabelOne
+                  : fill(ui.copyShownLabel, { n: copyN })}
           </button>
         </div>
-        {copyState?.kind === "nothing" ? (
-          <p className="copy-error" role="alert">
-            {ui.copyNothing}
+        {copyState ? (
+          <p
+            className={
+              copyState.kind === "nothing"
+                ? "tool-output tool-output--error"
+                : "tool-output"
+            }
+            role="status"
+            aria-live="polite"
+            data-tool-output="true"
+          >
+            {copyState.kind === "nothing"
+              ? ui.copyNothing
+              : copyState.kind === "all"
+                ? fill(ui.copyAllCopied, { n: copyState.n })
+                : copyState.n === 1
+                  ? ui.copyShownCopiedOne
+                  : fill(ui.copyShownCopied, { n: copyState.n })}
           </p>
         ) : null}
         <div className="filters-row">

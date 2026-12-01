@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "Cash",
-          "body": "The in-game currency; it buys horses in the shop (the wiki's horses guide prices the starter ones at 2,000). Codes: 10MINDELAY granted 2,000 Cash and still works as of Nov 27; D4C grants Cash alongside its fruit and arrows (working, Nov 27); RELEASE grants Cash in an amount no source itemises; the wiki's Nov 21 checks priced the older cash codes: RELEASE 15,000, D4C 8,000, 300KLIKES 7,000."
+          "body": "The in-game currency; it buys horses in the shop (the wiki's horses guide prices the starter ones at 2,000). Codes: 10MINDELAY granted 2,000 Cash and still works as of Nov 27; D4C grants Cash alongside its fruit and arrows (working, Nov 27); RELEASE grants Cash — 15,000 on the wiki's Nov 21 check, the only amount any source prices it at; 300KLIKES carried 7,000 on the same check."
         },
         {
           "title": "Stand Arrows",
@@ -31,7 +31,7 @@
         },
         {
           "title": "Shiny Stand Arrow",
-          "body": "The rarer arrow variant. QOLUPD granted 1 (working, Nov 22); 300KLIKES granted 1; retired by Pocket Tactics on Nov 22, back on Try Hard Guides' Nov 27 working list."
+          "body": "The rarer arrow variant. QOLUPD granted 1 (working, Nov 22); 300KLIKES granted 1; WIRED granted one per the wiki's Nov 21 check. Where WIRED stands today is kept current on its home-board row, so take the code from there."
         },
         {
           "title": "Rokakaka Fruits",

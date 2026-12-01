@@ -1,7 +1,7 @@
 {
   "/images/a-bizarre-run-contact.png": {
-    "width": 1880,
-    "height": 1253,
+    "width": 900,
+    "height": 600,
     "variants": [
       {
         "src": "/images/derived/a-bizarre-run-contact.w480.avif",
@@ -9,28 +9,8 @@
         "format": "avif"
       },
       {
-        "src": "/images/derived/a-bizarre-run-contact.w960.avif",
-        "width": 960,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-contact.w1440.avif",
-        "width": 1440,
-        "format": "avif"
-      },
-      {
         "src": "/images/derived/a-bizarre-run-contact.w480.webp",
         "width": 480,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-contact.w960.webp",
-        "width": 960,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-contact.w1440.webp",
-        "width": 1440,
         "format": "webp"
       }
     ]
@@ -72,8 +52,8 @@
     ]
   },
   "/images/a-bizarre-run-gallery-1.png": {
-    "width": 1880,
-    "height": 1255,
+    "width": 800,
+    "height": 534,
     "variants": [
       {
         "src": "/images/derived/a-bizarre-run-gallery-1.w480.avif",
@@ -81,28 +61,8 @@
         "format": "avif"
       },
       {
-        "src": "/images/derived/a-bizarre-run-gallery-1.w960.avif",
-        "width": 960,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-gallery-1.w1440.avif",
-        "width": 1440,
-        "format": "avif"
-      },
-      {
         "src": "/images/derived/a-bizarre-run-gallery-1.w480.webp",
         "width": 480,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-gallery-1.w960.webp",
-        "width": 960,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-gallery-1.w1440.webp",
-        "width": 1440,
         "format": "webp"
       }
     ]
@@ -176,8 +136,8 @@
     ]
   },
   "/images/a-bizarre-run-gallery-5.png": {
-    "width": 1880,
-    "height": 1253,
+    "width": 800,
+    "height": 533,
     "variants": [
       {
         "src": "/images/derived/a-bizarre-run-gallery-5.w480.avif",
@@ -185,28 +145,8 @@
         "format": "avif"
       },
       {
-        "src": "/images/derived/a-bizarre-run-gallery-5.w960.avif",
-        "width": 960,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-gallery-5.w1440.avif",
-        "width": 1440,
-        "format": "avif"
-      },
-      {
         "src": "/images/derived/a-bizarre-run-gallery-5.w480.webp",
         "width": 480,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-gallery-5.w960.webp",
-        "width": 960,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-gallery-5.w1440.webp",
-        "width": 1440,
         "format": "webp"
       }
     ]
@@ -280,8 +220,8 @@
     ]
   },
   "/images/a-bizarre-run-icon-arrow.png": {
-    "width": 1880,
-    "height": 1254,
+    "width": 800,
+    "height": 534,
     "variants": [
       {
         "src": "/images/derived/a-bizarre-run-icon-arrow.w480.avif",
@@ -289,35 +229,15 @@
         "format": "avif"
       },
       {
-        "src": "/images/derived/a-bizarre-run-icon-arrow.w960.avif",
-        "width": 960,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-icon-arrow.w1440.avif",
-        "width": 1440,
-        "format": "avif"
-      },
-      {
         "src": "/images/derived/a-bizarre-run-icon-arrow.w480.webp",
         "width": 480,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-icon-arrow.w960.webp",
-        "width": 960,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-icon-arrow.w1440.webp",
-        "width": 1440,
         "format": "webp"
       }
     ]
   },
   "/images/a-bizarre-run-masthead.png": {
-    "width": 1880,
-    "height": 1253,
+    "width": 800,
+    "height": 533,
     "variants": [
       {
         "src": "/images/derived/a-bizarre-run-masthead.w480.avif",
@@ -325,35 +245,15 @@
         "format": "avif"
       },
       {
-        "src": "/images/derived/a-bizarre-run-masthead.w960.avif",
-        "width": 960,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-masthead.w1440.avif",
-        "width": 1440,
-        "format": "avif"
-      },
-      {
         "src": "/images/derived/a-bizarre-run-masthead.w480.webp",
         "width": 480,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-masthead.w960.webp",
-        "width": 960,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-masthead.w1440.webp",
-        "width": 1440,
         "format": "webp"
       }
     ]
   },
   "/images/a-bizarre-run-thumbnail-1.png": {
-    "width": 1880,
-    "height": 1160,
+    "width": 800,
+    "height": 494,
     "variants": [
       {
         "src": "/images/derived/a-bizarre-run-thumbnail-1.w480.avif",
@@ -361,28 +261,8 @@
         "format": "avif"
       },
       {
-        "src": "/images/derived/a-bizarre-run-thumbnail-1.w960.avif",
-        "width": 960,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-thumbnail-1.w1440.avif",
-        "width": 1440,
-        "format": "avif"
-      },
-      {
         "src": "/images/derived/a-bizarre-run-thumbnail-1.w480.webp",
         "width": 480,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-thumbnail-1.w960.webp",
-        "width": 960,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-thumbnail-1.w1440.webp",
-        "width": 1440,
         "format": "webp"
       }
     ]
@@ -424,8 +304,8 @@
     ]
   },
   "/images/a-bizarre-run-track.png": {
-    "width": 1880,
-    "height": 1253,
+    "width": 800,
+    "height": 533,
     "variants": [
       {
         "src": "/images/derived/a-bizarre-run-track.w480.avif",
@@ -433,28 +313,8 @@
         "format": "avif"
       },
       {
-        "src": "/images/derived/a-bizarre-run-track.w960.avif",
-        "width": 960,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-track.w1440.avif",
-        "width": 1440,
-        "format": "avif"
-      },
-      {
         "src": "/images/derived/a-bizarre-run-track.w480.webp",
         "width": 480,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-track.w960.webp",
-        "width": 960,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/a-bizarre-run-track.w1440.webp",
-        "width": 1440,
         "format": "webp"
       }
     ]
