@@ -12,6 +12,7 @@ export type UiStrings = {
   menuCloseLabel: string;
   brandTagline: string;
   headerAction: string;
+  tocLabel: string;
   searchLabel: string;
   searchPlaceholder: string;
   filtersLabel: string;
@@ -42,6 +43,8 @@ export type UiStrings = {
   statusExpired: string;
   statusUnconfirmed: string;
   rowShownAria: string;
+  closingLine: string;
+  closingCta: string;
   emptyTitle: string;
   emptyBody: string;
   emptyReset: string;
@@ -62,6 +65,11 @@ export type UiStrings = {
   formTitle: string;
   formIntro: string;
   retention: string;
+  formReasonLabel: string;
+  formReasonCodes: string;
+  formReasonReward: string;
+  formReasonPrivacy: string;
+  formReasonOther: string;
   fieldName: string;
   fieldNameOptional: string;
   fieldEmail: string;
@@ -76,12 +84,13 @@ export type UiStrings = {
 };
 
 const en: UiStrings = {
-  skipLabel: "Skip to the codes table",
+  skipLabel: "Skip to content",
   navLabel: "Primary",
   menuLabel: "Menu",
   menuCloseLabel: "Close menu",
   brandTagline: "Working A Bizarre Run codes, checked against dated sources",
   headerAction: "Report a code",
+  tocLabel: "On this page",
   searchLabel: "Search codes",
   searchPlaceholder: "Search a code or reward, e.g. QOLUPD",
   filtersLabel: "Filter by status",
@@ -113,6 +122,9 @@ const en: UiStrings = {
   statusExpired: "Expired",
   statusUnconfirmed: "Unconfirmed",
   rowShownAria: "Showing {shown} of {total} rows",
+  closingLine:
+    "Codes can die overnight — the board is re-checked about every three days.",
+  closingCta: "Copy a code from the board",
   emptyTitle: "No codes match this filter",
   emptyBody: "Clear the search box or pick another status to see the full table.",
   emptyReset: "Show all codes",
@@ -137,6 +149,11 @@ const en: UiStrings = {
     "Tell the owner what you found: a new code, a code that stopped working, or a correction to a claim.",
   retention:
     "Messages are kept for 90 days, then deleted. Only the site's owner reads them.",
+  formReasonLabel: "What is this about?",
+  formReasonCodes: "A code that did not work",
+  formReasonReward: "A missing or wrong reward",
+  formReasonPrivacy: "A privacy request",
+  formReasonOther: "Anything else",
   fieldName: "Name",
   fieldNameOptional: " (optional)",
   fieldEmail: "Email",

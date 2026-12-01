@@ -1,8 +1,8 @@
 {
   "title": "A Bizarre Run Items and What They Do",
-  "description": "What A Bizarre Run codes give you: Cash, Stand Arrows, Shiny Stand Arrows, Rokakaka Fruits and Spin Tickets — what each does and which dated codes granted them.",
+  "description": "What A Bizarre Run codes give you: Cash, Stand Arrows, Shiny Stand Arrows, Rokakaka Fruits and Spin Tickets; what each does and which dated codes granted them.",
   "h1": "What A Bizarre Run codes give you",
-  "heroText": "Five items, each with what it does and which dated codes granted it — no invented numbers, and where a source goes quiet, the page says so.",
+  "heroText": "Five items, each with what it does and which dated codes granted it; no invented numbers, and where a source goes quiet, the page says so.",
   "ctas": [
     {
       "label": "See the working codes",
@@ -23,30 +23,30 @@
       "items": [
         {
           "title": "Cash",
-          "body": "The in-game currency; it buys horses in the shop (the wiki's horses guide prices the starter ones at 2,000). Codes: 10MINDELAY granted 2,000 Cash and still works as of Nov 27; D4C grants Cash alongside its fruit and arrows (working, Nov 27); RELEASE grants Cash in an amount no source itemises — the wiki's Nov 21 checks priced the older cash codes: RELEASE 15,000, D4C 8,000, 300KLIKES 7,000."
+          "body": "The in-game currency; it buys horses in the shop (the wiki's horses guide prices the starter ones at 2,000). Codes: 10MINDELAY granted 2,000 Cash and still works as of Nov 27; D4C grants Cash alongside its fruit and arrows (working, Nov 27); RELEASE grants Cash in an amount no source itemises; the wiki's Nov 21 checks priced the older cash codes: RELEASE 15,000, D4C 8,000, 300KLIKES 7,000."
         },
         {
           "title": "Stand Arrows",
-          "body": "Summons a stand for the Battlegrounds mode. Codes: QOLUPD granted 1 (working, Nov 22); 100KINTERESTED granted 2, alongside 2 Rokakaka Fruits (working, Nov 27); 350KLIKES granted 2 the same way (working, Nov 22); 250KLIKES granted 2 (working, Nov 27); WIRED granted 2 — Pocket Tactics retired it on Nov 22 and Try Hard Guides' Nov 27 list has it working again. The wiki also credits SCARYMONSTERS with 2 — Try Hard Guides' list does not itemise that row, so the table carries the fallback wording."
+          "body": "Summons a stand for the Battlegrounds mode. Codes: QOLUPD granted 1 (working, Nov 22); 100KINTERESTED granted 2, alongside 2 Rokakaka Fruits (working, Nov 27); 350KLIKES granted 2 the same way (working, Nov 22); 250KLIKES granted 2 (working, Nov 27); WIRED granted 2; Pocket Tactics retired it on Nov 22 and Try Hard Guides' Nov 27 list has it working again. The wiki also credits SCARYMONSTERS with 2 — Try Hard Guides' list does not itemise that row, so the table carries the fallback wording."
         },
         {
           "title": "Shiny Stand Arrow",
-          "body": "The rarer arrow variant. QOLUPD granted 1 (working, Nov 22); 300KLIKES granted 1 — Pocket Tactics retired it on Nov 22 and Try Hard Guides' Nov 27 list has it working again."
+          "body": "The rarer arrow variant. QOLUPD granted 1 (working, Nov 22); 300KLIKES granted 1; Pocket Tactics retired it on Nov 22 and Try Hard Guides' Nov 27 list has it working again."
         },
         {
           "title": "Rokakaka Fruits",
-          "body": "Reset your stand so you can reroll for a different one. The same triple — 100KINTERESTED, 350KLIKES and 250KLIKES — granted 2 each alongside the arrows; 150KLIKES granted 2 (back on Try Hard Guides' Nov 27 list); WIRED granted them per the wiki's Nov 21 check; 100KLIKES granted them before dropping off every list after Nov 9."
+          "body": "Reset your stand so you can reroll for a different one. The same triple; 100KINTERESTED, 350KLIKES and 250KLIKES — granted 2 each alongside the arrows; 150KLIKES granted 2 (back on Try Hard Guides' Nov 27 list); WIRED granted them per the wiki's Nov 21 check; 100KLIKES granted them before dropping off every list after Nov 9."
         },
         {
           "title": "Spin Tickets",
-          "body": "150KLIKES granted 1 (Try Hard Guides' Nov 27 list items it again, beside 2 Arrows and 2 Rokakaka Fruits); 100KLIKES granted 1 with 2 arrows and 2 fruits (listed working by Sportskeeda on Nov 9, dropped by every source since); SUPPLYPACKAGE granted 1 on earlier checks — Try Hard Guides' Nov 27 list carries the code as a freebie, without the amount. None of the sources details the spin pool, so this page does not either."
+          "body": "150KLIKES granted 1 (Try Hard Guides' Nov 27 list items it again, beside 2 Arrows and 2 Rokakaka Fruits); 100KLIKES granted 1 with 2 arrows and 2 fruits (listed working by Sportskeeda on Nov 9, dropped by every source since); SUPPLYPACKAGE granted 1 on earlier checks; Try Hard Guides' Nov 27 list carries the code as a freebie, without the amount. None of the sources details the spin pool, so this page does not either."
         }
       ]
     },
     {
       "id": "how-rewards-are-listed",
       "title": "How rewards are listed",
-      "body": "Sources itemise differently: Try Hard Guides' Nov 27 list leaves SCARYMONSTERS's reward blank, while the wiki's Nov 21 check credits it with 2 Stand Arrows and 2 Rokakaka Fruits. Where sources disagree or go quiet, the table carries the exact wording — \"Reward not listed by source\" — rather than picking a number.",
+      "body": "Sources itemise differently: Try Hard Guides' Nov 27 list leaves SCARYMONSTERS's reward blank, while the wiki's Nov 21 check credits it with 2 Stand Arrows and 2 Rokakaka Fruits. Where sources disagree or go quiet, the table carries the exact wording; \"Reward not listed by source\"; rather than picking a number.",
       "items": []
     },
     {
@@ -55,15 +55,15 @@
       "body": "Reward descriptions come from the same dated sources as the code table.",
       "items": [
         {
-          "title": "Try Hard Guides — Nov 27, 2026",
+          "title": "Try Hard Guides, Nov 27, 2026",
           "body": "The freshest full list, including its unitemised rows. [tryhardguides.com/a-bizarre-run-codes](https://tryhardguides.com/a-bizarre-run-codes/)"
         },
         {
-          "title": "Pocket Tactics — Nov 22, 2026",
+          "title": "Pocket Tactics, Nov 22, 2026",
           "body": "The list rewrite that added the QOLUPD and 350KLIKES rewards. [pockettactics.com/a-bizarre-run](https://www.pockettactics.com/a-bizarre-run)"
         },
         {
-          "title": "A Bizarre Run Wiki — checked Nov 21, 2026",
+          "title": "A Bizarre Run Wiki; checked Nov 21, 2026",
           "body": "Item descriptions, the horses guide and the source timeline. [a-bizarre-run.wiki/codes](https://a-bizarre-run.wiki/codes/)"
         }
       ]

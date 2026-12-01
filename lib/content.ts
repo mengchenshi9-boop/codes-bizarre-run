@@ -55,6 +55,7 @@ export type PageTable = {
 export type PageVideo = { src: string; title: string };
 
 export type PageSection = {
+  variant?: string;
   id: string;
   title: string;
   body: string;

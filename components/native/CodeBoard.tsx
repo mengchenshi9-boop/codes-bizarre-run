@@ -262,11 +262,11 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
   ];
 
   return (
-    <section className="board-zone" aria-label={ui.boardLabel}>
+    <section id="tool" className="board-zone" aria-label={ui.boardLabel}>
       <div className="board" data-capability="codes-finder" data-operation="dataset-query">
         <div className="board-head">
           <div className="search">
-            <label htmlFor="code-search">{ui.searchLabel}</label>
+            <label htmlFor="code-search" className="visually-hidden">{ui.searchLabel}</label>
             <input
               id="code-search"
               type="search"
@@ -332,10 +332,14 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
             ))}
           </div>
           <p className="status-strip" role="status">
-            <span>
-              {ui.statusStripPrefix} {rows.length} of {table.rows.length}
-            </span>
-            <span aria-hidden="true"> · </span>
+            {query !== "" || statusFilter !== "all" ? (
+              <>
+                <span>
+                  {ui.statusStripPrefix} {rows.length} of {table.rows.length}
+                </span>
+                <span aria-hidden="true">{" — "}</span>
+              </>
+            ) : null}
             <span>
               {ui.lastFullCheckLabel}{" "}
               <time dateTime={table.lastCheckedAt}>{lastChecked}</time>
@@ -359,7 +363,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
           </div>
         ) : (
           <table className="codes">
-            <caption>{table.caption}</caption>
+            <caption className="visually-hidden">{table.caption}</caption>
             <thead>
               <tr>
                 {ui.tableHead.map((head) => (
@@ -429,7 +433,6 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
             {ui.copyFailedHint}
           </p>
         ) : null}
-        <p className="board-foot">{ui.boardIntro}</p>
       </div>
     </section>
   );

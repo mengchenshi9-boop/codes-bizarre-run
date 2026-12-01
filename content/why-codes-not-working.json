@@ -62,7 +62,8 @@
           "title": "Report the code",
           "body": "Still refused? [Tell us](/contact/) the code and what the game answered."
         }
-      ]
+      ],
+      "variant": "list"
     },
     {
       "id": "when-two-sources-disagree",
@@ -87,7 +88,8 @@
           "title": "A Bizarre Run Wiki — checked Nov 21, 2026",
           "body": "Casing rules, one-use-per-account and the source timeline. [a-bizarre-run.wiki/codes](https://a-bizarre-run.wiki/codes/)"
         }
-      ]
+      ],
+      "variant": "list"
     }
   ],
   "schema": {

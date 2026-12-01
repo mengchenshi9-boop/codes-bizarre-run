@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { recipeStyles } from "@/components/native/recipe-styles";
 
 // The 404 page: full chrome, a plain explanation, a way back to the table.
 // The root layout passes children straight through (PageRenderer owns <html>
@@ -9,6 +10,9 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 export default function NotFound() {
   return (
     <html lang={siteConfig.language || "en"}>
+      <head>
+        <style data-shipsite-sheet="recipe">{recipeStyles}</style>
+      </head>
       <body>
         <SiteHeader config={siteConfig} />
         <main id="main" className="page">

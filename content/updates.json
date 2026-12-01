@@ -2,7 +2,7 @@
   "title": "A Bizarre Run Codes Update Log",
   "description": "Every A Bizarre Run codes check and code change since November 9, 2026, dated and linked to its source. The table is re-checked about every three days.",
   "h1": "What changed in A Bizarre Run codes",
-  "heroText": "Every check of the table and every code change, dated and linked to its source — so \"last checked\" is something you can verify, not a stamp.",
+  "heroText": "Every check of the table and every code change, dated and linked to its source; so \"last checked\" is something you can verify, not a stamp.",
   "ctas": [
     {
       "label": "Back to the working codes",
@@ -22,27 +22,27 @@
       "body": "The table aims for a full re-check about every three days. The last full check was November 27, 2026.",
       "items": [
         {
-          "title": "November 27, 2026 — full check",
-          "body": "Try Hard Guides' Nov 27 list is the freshest full list. It adds 100KINTERESTED (2 Stand Arrows + 2 Rokakaka Fruits), keeps 200KLIKES and SCARYMONSTERS on the working side, and still carries RELEASE, SHUTDOWNSORRY2, SHUTDOWNSORRY and SUPPLYPACKAGE — four rows Pocket Tactics no longer lists after its Nov 22 rewrite. The same rule settles all eight conflict rows: the Nov 22 rewrite retired 300KLIKES, WIRED, D4C and 150KLIKES, but the newer Nov 27 list carries all eight, so the newer dated claim wins and each of them is marked Working with both claims linked. Statuses this check: 15 working, 1 expired, 1 unconfirmed. [tryhardguides.com](https://tryhardguides.com/a-bizarre-run-codes/)"
+          "title": "November 27, 2026; full check",
+          "body": "Try Hard Guides' Nov 27 list is the freshest full list. It adds 100KINTERESTED (2 Stand Arrows + 2 Rokakaka Fruits), keeps 200KLIKES and SCARYMONSTERS on the working side, and still carries RELEASE, SHUTDOWNSORRY2, SHUTDOWNSORRY and SUPPLYPACKAGE; four rows Pocket Tactics no longer lists after its Nov 22 rewrite. The same rule settles all eight conflict rows: the Nov 22 rewrite retired 300KLIKES, WIRED, D4C and 150KLIKES, but the newer Nov 27 list carries all eight, so the newer dated claim wins and each of them is marked Working with both claims linked. Statuses this check: 15 working, 1 expired, 1 unconfirmed. [tryhardguides.com](https://tryhardguides.com/a-bizarre-run-codes/)"
         },
         {
-          "title": "November 23, 2026 — game update",
-          "body": "An update landed in-game; no code change recorded by the sources we watch. The 400K-likes milestone is close — the game sat at 378,040 upvotes on Nov 21 ([wiki](https://a-bizarre-run.wiki/codes/))."
+          "title": "November 23, 2026; game update",
+          "body": "An update landed in-game; no code change recorded by the sources we watch. The 400K-likes milestone is close; the game sat at 378,040 upvotes on Nov 21 ([wiki](https://a-bizarre-run.wiki/codes/))."
         },
         {
-          "title": "November 22, 2026 — Pocket Tactics rewrite",
-          "body": "Added 10MINDELAY, QOLUPD and 350KLIKES as working and listed STAGE3FIX as new (still unconfirmed — no second source). Retired 300KLIKES, WIRED, D4C and 150KLIKES. [pockettactics.com](https://www.pockettactics.com/a-bizarre-run)"
+          "title": "November 22, 2026; Pocket Tactics rewrite",
+          "body": "Added 10MINDELAY, QOLUPD and 350KLIKES as working and listed STAGE3FIX as new (still unconfirmed; no second source). Retired 300KLIKES, WIRED, D4C and 150KLIKES. [pockettactics.com](https://www.pockettactics.com/a-bizarre-run)"
         },
         {
-          "title": "November 16, 2026 — retirements confirmed",
+          "title": "November 16, 2026; retirements confirmed",
           "body": "Destructoid and PGG both marked RELEASE, D4C, 150KLIKES and SUPPLYPACKAGE expired, per the wiki's source timeline ([wiki](https://a-bizarre-run.wiki/codes/))."
         },
         {
-          "title": "November 14, 2026 — new codes enter the lists",
+          "title": "November 14, 2026; new codes enter the lists",
           "body": "SCARYMONSTERS, WIRED, SHUTDOWNSORRY and SHUTDOWNSORRY2 appear across the sources' lists, per the wiki's timeline ([wiki](https://a-bizarre-run.wiki/codes/))."
         },
         {
-          "title": "November 9, 2026 — Sportskeeda's list",
+          "title": "November 9, 2026; Sportskeeda's list",
           "body": "Sportskeeda listed 100KLIKES working (1 Spin Ticket, 2 Stand Arrows, 2 Rokakaka Fruits). No other source has carried it since, and the table marks it expired."
         }
       ]
@@ -50,7 +50,7 @@
     {
       "id": "what-is-being-watched",
       "title": "What is being watched",
-      "body": "Two things could move the table next: a 400K-likes milestone code (378,040 upvotes on Nov 21, a game update on Nov 23), and a second source for STAGE3FIX — one source alone stays Unconfirmed on this table.",
+      "body": "Two things could move the table next: a 400K-likes milestone code (378,040 upvotes on Nov 21, a game update on Nov 23), and a second source for STAGE3FIX; one source alone stays Unconfirmed on this table.",
       "items": []
     },
     {
