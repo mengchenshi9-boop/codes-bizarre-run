@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-27T17:17:06.198Z",
+  "updatedAt": "2026-12-01T03:43:07.529Z",
   "assets": {
     "/images/a-bizarre-run-contact.png": {
       "path": "/images/a-bizarre-run-contact.png",
@@ -218,6 +218,73 @@
       "annotatedAt": "2026-11-27T17:17:06.198Z",
       "sourceEtag": "043494ab5d10cab26db1763d5cc8c495"
     },
+    "/images/a-bizarre-run-game-frame.png": {
+      "path": "/images/a-bizarre-run-game-frame.png",
+      "width": 768,
+      "height": 432,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#a5abb8",
+        "#d69b64",
+        "#3e2f53",
+        "#dddfc1",
+        "#7dc968"
+      ],
+      "contentDescription": "Roblox game thumbnail for A Bizarre Run showing an anime-style character in a wide-brimmed hat with goggles against a swirling green psychedelic background, with the game's logo text in the lower left",
+      "subjectTags": [
+        "anime",
+        "character",
+        "game-thumbnail",
+        "jojo",
+        "green-background",
+        "logo"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-01T03:43:07.529Z",
+      "sourceEtag": "5181af34ff471054b985cd54e51f035d"
+    },
+    "/images/a-bizarre-run-game-icon.png": {
+      "path": "/images/a-bizarre-run-game-icon.png",
+      "width": 512,
+      "height": 512,
+      "orientation": "square",
+      "dominantColors": [
+        "#513a55",
+        "#251831",
+        "#3a2847",
+        "#8c6947",
+        "#634b36"
+      ],
+      "contentDescription": "Roblox game icon for A Bizarre Run showing a close-up of an anime-style character wearing a hat with goggles and a purple buttoned outfit against a dark starry background.",
+      "subjectTags": [
+        "anime",
+        "character",
+        "game-icon",
+        "jojo",
+        "close-up"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "entity-icon",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-01T03:43:07.529Z",
+      "sourceEtag": "e5dca2a4048b908a15e009f668661ea2"
+    },
     "/images/a-bizarre-run-icon-arrow.png": {
       "path": "/images/a-bizarre-run-icon-arrow.png",
       "width": 1880,
@@ -360,6 +427,6 @@
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-11-27T17:17:06.198Z"
+    "lastVlmSuccessAt": "2026-12-01T03:43:07.529Z"
   }
 }

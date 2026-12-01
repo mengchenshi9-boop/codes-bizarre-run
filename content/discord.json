@@ -4,8 +4,16 @@
   "h1": "Where new A Bizarre Run codes drop first",
   "heroText": "Codes surface in Discord servers hours before media lists update — but neither public server is confirmed official, so this page shows both, the official places, and how the table stays honest.",
   "ctas": [
-    { "label": "Back to the working codes", "href": "/", "primary": true },
-    { "label": "See what changed at the last check", "href": "/updates/", "primary": false }
+    {
+      "label": "Back to the working codes",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what changed at the last check",
+      "href": "/updates/",
+      "primary": false
+    }
   ],
   "sections": [
     {
