@@ -1,267 +1,268 @@
 import Link from "next/link";
-import type { Route, SiteConfig } from "@/lib/site-config";
-import type { PageContent, PageSection } from "@/lib/content";
+import { imgDims } from "@/lib/image-dims";
+import { Fragment } from "react";
+import { CodeBoard } from "@/components/native/CodeBoard";
+import { InlineText } from "@/components/native/InlineText";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { CodeBoard, type BoardTable } from "./CodeBoard";
-import { InlineText } from "./InlineText";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { AnalyticsTags } from "../site/AnalyticsTags";
+import type { PageSection } from "@/lib/content";
+import type { PageProps } from "@/components/native/page-parts";
 
-type HomePageProps = { route: Route; content: PageContent; config: SiteConfig };
-
-const STRIP_IMAGES = [
-  {
-    src: "/images/a-bizarre-run-gallery-1.png",
-    alt: "A jockey rides a racehorse out of the starting gate on a dirt track.",
-  },
-  {
-    src: "/images/a-bizarre-run-gallery-2.png",
-    alt: "A saddled brown horse stands beside a white fence.",
-  },
-  {
-    src: "/images/a-bizarre-run-gallery-3.png",
-    alt: "A person stands on a rock beside a dirt road as a dust cloud drifts across the mountains.",
-  },
-  {
-    src: "/images/a-bizarre-run-gallery-5.png",
-    alt: "Horse legs and hooves kick up dirt on the track.",
-  },
-  {
-    src: "/images/a-bizarre-run-gallery-6.png",
-    alt: "A flat desert landscape stretches to mountains under an orange sky at last light.",
-  },
-  {
-    src: "/images/a-bizarre-run-track.png",
-    alt: "Horses and jockeys race close to the rail on a dirt track, dust behind them.",
-  },
+const LINK_HINTS: [RegExp, string][] = [
+  [/rewards page/, "/items/"],
+  [/contact form/, "/contact/"],
+  [/why-codes-not-working page/, "/why-codes-not-working/"],
+  [/Discord page/, "/discord/"],
+  [/update log/i, "/updates/"],
+  [/redeem steps page/, "/redeem/"],
 ];
 
-function paragraphs(body: string | undefined): string[] {
-  if (!body) return [];
-  return body
-    .split(/\n\n+/)
-    .map((part) => part.trim())
-    .filter(Boolean);
+/** The approved copy carries plain sentences; the design draws the links
+ *  these phrases name, so the build realizes them here. */
+function LinkedText({ text }: { text: string }) {
+  if (text.includes("](")) return <InlineText text={text} />;
+  for (const [pattern, href] of LINK_HINTS) {
+    const match = pattern.exec(text);
+    if (match) {
+      const at = text.indexOf(match[0]);
+      return (
+        <>
+          {text.slice(0, at)}
+          <Link href={href}>{match[0]}</Link>
+          {text.slice(at + match[0].length)}
+        </>
+      );
+    }
+  }
+  return <>{text}</>;
 }
 
-function definitionRows(section: PageSection) {
-  const items = section.items ?? [];
-  if (items.length === 0) return null;
+function HowBlock({ section }: { section: PageSection }) {
   return (
-    <dl className="defs-list">
-      {items.map((item) => (
-        <div className="def-row" key={item.title}>
-          <dt>{item.title}</dt>
-          <dd>
-            <InlineText text={item.body} />
-          </dd>
+    <section className="section" id={section.id}>
+      <div className="container">
+        <div className="how-grid">
+          <div>
+            <h2>{section.title}</h2>
+            <InlineText text={section.body} />
+            <div className="defs">
+              {section.items?.map((item) => (
+                <div key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p><InlineText text={item.body} /></p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <figure className="band">
+            <img
+              src="/images/a-bizarre-run-game-icon.png"
+              alt="The A Bizarre Run game icon as published on Roblox"
+              loading="lazy" width={imgDims["/images/a-bizarre-run-game-icon.png"]?.[0]} height={imgDims["/images/a-bizarre-run-game-icon.png"]?.[1]} />
+            <figcaption>
+              The A Bizarre Run game icon as published on Roblox, retrieved
+              November 29, 2026.
+            </figcaption>
+          </figure>
         </div>
-      ))}
-    </dl>
+      </div>
+    </section>
   );
 }
 
-export default function HomePage({ route, content, config }: HomePageProps) {
+function LedgerBlock({ section }: { section: PageSection }) {
+  return (
+    <section className="section" id={section.id}>
+      <div className="container">
+        <h2>{section.title}</h2>
+        <InlineText text={section.body} />
+        <dl className="ledger">
+          {section.items?.map((item) => (
+            <Fragment key={item.title}>
+              <dt>{item.title}</dt>
+              <dd>
+                <LinkedText text={item.body} />
+              </dd>
+            </Fragment>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function WatchBlock({ section }: { section: PageSection }) {
+  const item = section.items?.[0];
+  const image = section.image;
+  return (
+    <section className="section" id={section.id}>
+      <div className="container">
+        <div className="watch-grid">
+          <div>
+            <h2>{section.title}</h2>
+            <InlineText text={section.body} />
+            {item ? (
+              <div className="watch-item">
+                <img
+                  className="entity-icon"
+                  src="/images/a-bizarre-run-gallery-4.png"
+                  alt="A hand holding a smartphone with a lit screen in a dark room"
+                  loading="lazy"
+                />
+                <p>
+                  <strong>{item.title}</strong> <LinkedText text={item.body} />
+                </p>
+              </div>
+            ) : null}
+          </div>
+          <figure className="band">
+            {image ? (
+              <>
+                <img src={image.src} alt={image.alt ?? ""} loading="lazy" />
+                {image.credit ? (
+                  <figcaption>
+                    {image.sourceUrl ? (
+                      <a href={image.sourceUrl}>{image.credit}</a>
+                    ) : (
+                      image.credit
+                    )}
+                  </figcaption>
+                ) : null}
+              </>
+            ) : (
+              <img
+                src="/images/a-bizarre-run-gallery-5.png"
+                alt="Horse legs and hooves kicking up dirt on a race track"
+                loading="lazy"
+              />
+            )}
+          </figure>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FaqBlock({
+  section,
+  faq,
+}: {
+  section: PageSection;
+  faq: { question: string; answer: string }[];
+}) {
+  return (
+    <section className="section" id={section.id}>
+      <div className="container">
+        <h2>{section.title}</h2>
+        <dl className="faq">
+          {faq.map((qa) => (
+            <div className="faq-item" key={qa.question}>
+              <dt>{qa.question}</dt>
+              <dd>
+                <LinkedText text={qa.answer} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+/** Home: the codes table is the first screen — title and one lede above the
+ *  board, the photo in the stage band's right half (hidden under 900px), and
+ *  the status/method/faq sections below in the copy's order. */
+export function HomePage({ route, content, config }: PageProps) {
   const ui = uiStringsFor(config.language);
   const boardSection = content.sections.find((section) => section.table);
-  const restSections = content.sections.filter(
-    (section) => section.id !== boardSection?.id,
-  );
-  const analyticsTags = (
-    config as unknown as { analyticsTags?: { ga4?: string } | null }
-  ).analyticsTags;
-
+  const below = content.sections.filter((section) => !section.table);
+  const quietCtas = (content.ctas ?? []).slice(1);
   return (
     <>
-      <SiteHeader config={config} />
+      <a className="skip-link" href="#main">{ui.skipLabel}</a>
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <section className="stage">
-          <div className="container stage-grid">
-            <div className="stage-copy">
-              <h1>{content.h1}</h1>
-              <p className="lede">
-                <InlineText text={content.heroText} />
-              </p>
-            </div>
-            <figure className="stage-photo">
-              <img
-                src="/images/a-bizarre-run-gallery-4.png"
-                alt="A hand holds a smartphone with a lit screen in a dark room."
-                width={760}
-                height={570}
-              />
-            </figure>
-          </div>
-        </section>
-
-        {boardSection?.table ? (
-          <section className="board-zone container" id={boardSection?.id ?? "codes"}>
-            <CodeBoard
-              table={boardSection.table as unknown as BoardTable}
-              ui={ui}
-              contactHref="/contact/"
-              whyHref="/why-codes-not-working/"
-              updatesHref="/updates/"
-              discordHref="/discord/"
-            />
-            {paragraphs(boardSection.body).map((text, index) => (
-              <p className="board-after" key={index}>
-                <InlineText text={text} />
-              </p>
-            ))}
-            <div className="cta-row cta-row--quiet">
-              <Link href="/redeem/">{ui.jumpRedeem}</Link>
-              <Link href="/why-codes-not-working/">{ui.jumpWhy}</Link>
-              <Link href="/updates/">{ui.jumpUpdates}</Link>
-              {(content.ctas ?? [])
-                .filter((cta) => !cta.primary)
-                .map((cta) => (
-                  <Link key={cta.href} href={cta.href}>
-                    {cta.label}
-                  </Link>
-                ))}
-            </div>
-          </section>
-        ) : null}
-
-        <section className="band field-strip" aria-label="The race-world stills">
-          <div className="strip-track">
-            {STRIP_IMAGES.map((image) => (
-              <figure className="strip-frame" key={image.src}>
-                <img src={image.src} alt={image.alt} loading="lazy" width={1200} height={800} />
+        <section className="stage" id="working-codes">
+          <div className="container">
+            <div className="stage-grid">
+              <div>
+                <h1>{content.h1}</h1>
+                <p className="lede"><InlineText text={content.heroText} /></p>
+              </div>
+              <figure className="stage-photo">
+                <img
+                  src="/images/a-bizarre-run-masthead.png"
+                  alt="Hands holding a smartphone in a dark room, its glowing screen lighting them"
+                />
               </figure>
-            ))}
-          </div>
-          <p className="strip-caption container">{ui.galleryCaption}</p>
-        </section>
-
-        {restSections.map((section) => {
-          if (section.id === "how-we-decide") {
-            return (
-              <section
-                className="container page-section how-decide"
-                id={section.id}
-                key={section.id}
-              >
-                <h2>{section.title}</h2>
-                {paragraphs(section.body).map((text, index) => (
-                  <p className="section-lead" key={index}>
-                    <InlineText text={text} />
+            </div>
+            {boardSection?.table ? (
+              <>
+                <CodeBoard
+                  table={{
+                    caption: boardSection.table.caption ?? "",
+                    columns: boardSection.table.columns ?? [],
+                    lastCheckedAt: boardSection.table.lastCheckedAt ?? "",
+                    rows: boardSection.table.rows.map((row) => ({
+                      cells: row.cells,
+                      status: row.status ?? "unconfirmed",
+                      recordKey: row.recordKey ?? "",
+                      observedAt: row.observedAt ?? "",
+                      sourceUrl: row.sourceUrl ?? "",
+                      evidenceRefs: row.evidenceRefs ?? [],
+                    })),
+                  }}
+                  ui={ui}
+                  contactHref="/contact/"
+                  whyHref="/why-codes-not-working/"
+                  updatesHref="/updates/"
+                  discordHref="/discord/"
+                />
+                <div className="board-note">
+                  <h2>{boardSection.title}</h2>
+                  <p>
+                    <LinkedText text={boardSection.body} />
                   </p>
-                ))}
-                {definitionRows(section)}
-              </section>
-            );
-          }
-          if (section.id === "when-sources-disagree") {
-            const items = section.items ?? [];
-            return (
-              <section
-                className="page-section conflict"
-                id={section.id}
-                key={section.id}
-              >
-                <div className="container">
-                  <h2>{section.title}</h2>
-                  {paragraphs(section.body).map((text, index) => (
-                    <p className="section-lead" key={index}>
-                      <InlineText text={text} />
-                    </p>
-                  ))}
-                  {items.length ? (
-                    <table className="ledger-table">
-                      <thead>
-                        <tr>
-                          <th scope="col">{ui.ledgerHeadSource}</th>
-                          <th scope="col">{ui.ledgerHeadClaim}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {items.map((item) => (
-                          <tr key={item.title}>
-                            <th scope="row">{item.title}</th>
-                            <td>
-                              <InlineText text={item.body} />
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                  {quietCtas.length > 0 ? (
+                    <div className="cta-row">
+                      {quietCtas.map((cta) => (
+                        <Link key={cta.href} href={cta.href}>
+                          {cta.label}
+                        </Link>
+                      ))}
+                    </div>
                   ) : null}
                 </div>
-              </section>
-            );
+              </>
+            ) : null}
+          </div>
+        </section>
+        {below.map((section) => {
+          if (section.id === "how-we-decide") {
+            return <HowBlock key={section.id} section={section} />;
+          }
+          if (section.id === "when-sources-disagree") {
+            return <LedgerBlock key={section.id} section={section} />;
           }
           if (section.id === "next-code-watch") {
-            return (
-              <section
-                className="container page-section watch-section"
-                id={section.id}
-                key={section.id}
-              >
-                <div className="watch-grid">
-                  <div className="watch-copy">
-                    <h2>{section.title}</h2>
-                    {paragraphs(section.body).map((text, index) => (
-                      <p key={index}>
-                        <InlineText text={text} />
-                      </p>
-                    ))}
-                    <div className="jump-links">
-                      <Link href="/updates/">{ui.watchUpdatesLink}</Link>
-                      <Link href="/discord/">{ui.watchDiscordLink}</Link>
-                    </div>
-                  </div>
-                  <figure className="watch-media">
-                    <img
-                      src="/images/a-bizarre-run-masthead.png"
-                      alt="A phone screen glows with a chat interface in a dark room."
-                      loading="lazy"
-                      width={640}
-                      height={420}
-                    />
-                    <figcaption>{ui.watchCaption}</figcaption>
-                  </figure>
-                </div>
-              </section>
-            );
+            return <WatchBlock key={section.id} section={section} />;
           }
-          if (section.id === "faq-section") {
           return (
-            <section className="container page-section faq-section" id={section.id} key={section.id}>
-              <h2>{section.title}</h2>
-              <div className="faq-list">
-                {(content.faq ?? []).map((entry) => (
-                  <details key={entry.question}>
-                    <summary>{entry.question}</summary>
-                    <p>
-                      <InlineText text={entry.answer} />
-                    </p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          );
-        }
-          return (
-            <section
-              className="container page-section"
-              id={section.id}
-              key={section.id}
-            >
-              <h2>{section.title}</h2>
-              {paragraphs(section.body).map((text, index) => (
-                <p key={index}>
-                  <InlineText text={text} />
-                </p>
-              ))}
-              {definitionRows(section)}
-            </section>
+            <FaqBlock key={section.id} section={section} faq={content.faq ?? []} />
           );
         })}
+        <section className="section" id="back-to-board">
+          <div className="container">
+            <div className="closing-inner">
+              <p>{ui.closingLine}</p>
+              <a className="btn-primary" href="#tool">
+                {ui.closingCta}
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} />
-      <AnalyticsTags tags={analyticsTags} />
     </>
   );
 }

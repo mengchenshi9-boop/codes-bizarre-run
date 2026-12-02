@@ -6,564 +6,420 @@
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Codes Bizarre Run — Working Codes, Checked Nov 27",
-      "description": "Every working A Bizarre Run code as of November 27, 2026, each with its reward, status and source — plus how to redeem codes and why codes stop working.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Codes",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "09371aafd2346300ff499075b322d5d200e67ca3bdffde95716e0873510a7f81",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:ed111b7409b344ab105f4392dc571f5dd4b3c176afba95f1106a95e498e46009",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-29"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Codes Bizarre Run",
-      "description": "Report a dead code, a wrong reward or a privacy request to Codes Bizarre Run. Messages go through the form on this page and are kept 90 days.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "f57798ce9ad0f0b74f54492bb601b991e17c9a5d222e1f779d3cd580f62fe77c",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:486966656c4c9c74d79cc366113e3434d2f69e256873e6fe7224a31d5ff11a30",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-29"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy — Codes Bizarre Run",
-      "description": "Privacy Policy for Codes Bizarre Run: data practices, commitments, and how to reach the operator.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "b0633356de4a4b2f8e622f65e813bb1bf21c3cb777a380be89e749cd43ca78c1",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:d3f6a72095e6934cd5a0440c0388cdc1247bf2c3eb568fac5db00c8e284959f9",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-29"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Service — Codes Bizarre Run",
-      "description": "Terms of Service for Codes Bizarre Run: data practices, commitments, and how to reach the operator.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "03eb265b2aba61c7704fdec8689fb774c31fd392c4819b2f5caec535e60c0c3d",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:9f9c62110e152fc18694fa86bd30bb791b42836c46c94b49813913b098ff4a11",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-29"
-    },
-    {
-      "path": "/redeem/",
-      "contentKey": "redeem",
-      "title": "How to Redeem A Bizarre Run Codes (Step by Step)",
-      "description": "Redeem A Bizarre Run codes in under a minute: the three prerequisites to clear first, the exact in-game steps, and what to do when a code is refused.",
-      "navLabel": "Redeem",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "canonical": "/redeem/"
-    },
-    {
-      "path": "/why-codes-not-working/",
-      "contentKey": "why-codes-not-working",
-      "title": "A Bizarre Run Code Not Working? Why and How to Fix It",
-      "description": "Why an A Bizarre Run code stops working: casing slips, one-time limits, locked prerequisites and fast expiry - each with the fix, checked November 27, 2026.",
-      "navLabel": "Why codes fail",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "canonical": "/why-codes-not-working/"
-    },
-    {
-      "path": "/items/",
-      "contentKey": "items",
-      "title": "A Bizarre Run Items and What They Do",
-      "description": "What A Bizarre Run codes give you: Cash, Stand Arrows, Shiny Stand Arrows, Rokakaka Fruits and Spin Tickets - what each does and which codes granted them.",
-      "navLabel": "Items",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "canonical": "/items/"
-    },
-    {
-      "path": "/updates/",
-      "contentKey": "updates",
-      "title": "A Bizarre Run Codes Update Log",
-      "description": "Every A Bizarre Run codes check and code change since November 9, 2026, dated and linked to its source. The table is re-checked about every three days.",
-      "navLabel": "Updates",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "canonical": "/updates/"
-    },
-    {
-      "path": "/discord/",
-      "contentKey": "discord",
-      "title": "A Bizarre Run Discord: Where Codes Drop",
-      "description": "Where new A Bizarre Run codes drop first: the public Discord servers, the official Roblox places, and how this site confirms a code before marking it working.",
-      "navLabel": "Discord",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "canonical": "/discord/"
-    },
-    {
-      "path": "/about/",
-      "contentKey": "about",
-      "title": "About Codes Bizarre Run",
-      "description": "Who runs Codes Bizarre Run and how the code table is checked: sources, conflict rules, the three-day recheck target, and how to report a bad code.",
-      "navLabel": "About",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "canonical": "/about/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Codes Bizarre Run — Working Codes, Checked Nov 27",
+    "description": "Every working A Bizarre Run code as of November 27, 2026, each with its reward, status and source — plus how to redeem codes and why codes stop working.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Codes",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "db602e6646c5cecd4e0907f47d58b045485732bda985db421338268cbd543592",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:f81b953773bca38db8f624e5453907def356910c742cc226ed1e35ad822ecb1f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Codes Bizarre Run",
+    "description": "Report a dead code, a wrong reward or a privacy request to Codes Bizarre Run. Messages go through the form on this page and are kept 90 days.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:3179d0066fab95750cf6607ae886256dc059e90010aa6a35c4a513cc21b101c8",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — Codes Bizarre Run",
+    "description": "Privacy Policy for Codes Bizarre Run: data practices, commitments, and how to reach the operator.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:5f11b179eaecf884e03ed49214b1c224e73b50519e0d1a164d5e6d260caa0232",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service — Codes Bizarre Run",
+    "description": "Terms of Service for Codes Bizarre Run: data practices, commitments, and how to reach the operator.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b3f85b8148c5bb2c5fde9eb54910c7e35c42d84e2c2fbde1d337605aab7056d7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/redeem/",
+    "contentKey": "redeem",
+    "title": "How to Redeem A Bizarre Run Codes (Step by Step)",
+    "description": "Redeem A Bizarre Run codes in under a minute: the three prerequisites to clear first, the exact in-game steps, and what to do when a code is refused.",
+    "index": true,
+    "canonical": "/redeem/",
+    "navLabel": "Redeem",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:3ee482b37db3d4a9c658d665e83953507f436373ba1f1b7a762ecd5bcafa07b1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/why-codes-not-working/",
+    "contentKey": "why-codes-not-working",
+    "title": "A Bizarre Run Code Not Working? Why and How to Fix It",
+    "description": "Why an A Bizarre Run code stops working: casing slips, one-time limits, locked prerequisites and fast expiry: each cause with its fix, checked against dated sources.",
+    "index": true,
+    "canonical": "/why-codes-not-working/",
+    "navLabel": "Codes Not Working",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c5714af2a9078ddb063b8d92ec6bb15567f55691d7875133668600a3065ef0f5",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/items/",
+    "contentKey": "items",
+    "title": "A Bizarre Run Items and What They Do",
+    "description": "What A Bizarre Run codes give you: Cash, Stand Arrows, Shiny Stand Arrows, Rokakaka Fruits and Spin Tickets — what each does and which dated codes granted them.",
+    "index": true,
+    "canonical": "/items/",
+    "navLabel": "Items",
+    "role": "directory",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:907252f8be60d2613578289761767c91cca328693ab207c8e8da01fbce0fe332",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/updates/",
+    "contentKey": "updates",
+    "title": "A Bizarre Run Codes Update Log",
+    "description": "Every A Bizarre Run codes check and code change since November 9, 2026, dated and linked to its source. The table is re-checked about every three days.",
+    "index": true,
+    "canonical": "/updates/",
+    "navLabel": "Updates",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:9e6afea6ab36ddbc5609b94913fddf9c718a63b5bffb5ef53878009a6f141384",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/discord/",
+    "contentKey": "discord",
+    "title": "A Bizarre Run Discord: Where Codes Drop",
+    "description": "Where new A Bizarre Run codes drop first: the public Discord servers, the official Roblox places, and how this site confirms a code before marking it working.",
+    "index": true,
+    "canonical": "/discord/",
+    "navLabel": "Discord",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:7cc7788ae64317e8c780ce0d8a9595811547f0b1aefb25e4e4c7a3326b0776d0",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About Codes Bizarre Run",
+    "description": "Who runs Codes Bizarre Run and how the code table is checked: sources, conflict rules, the three-day recheck target, and how to report a bad code.",
+    "index": true,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:1fabf80d3047135b1c26e13ccd0c6445d4ab96e13e308822c26fd0e5c0530107",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-01"
+  }
+],
   "nav": [
-    {
-      "label": "Codes",
-      "href": "/"
-    },
-    {
-      "label": "Redeem",
-      "href": "/redeem/"
-    },
-    {
-      "label": "Why codes fail",
-      "href": "/why-codes-not-working/"
-    },
-    {
-      "label": "Items",
-      "href": "/items/"
-    },
-    {
-      "label": "Updates",
-      "href": "/updates/"
-    },
-    {
-      "label": "Discord",
-      "href": "/discord/"
-    },
-    {
-      "label": "About",
-      "href": "/about/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Codes",
+    "href": "/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Redeem",
+        "href": "/redeem/"
+      },
+      {
+        "label": "Why codes fail",
+        "href": "/why-codes-not-working/"
+      },
+      {
+        "label": "Items",
+        "href": "/items/"
+      },
+      {
+        "label": "Updates",
+        "href": "/updates/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
+  "background": "#142823",
+  "surface": "#1c3a33",
+  "text": "#f2efe6",
+  "accent": "#f0b429",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One board-centred page: every route is a single reading colu",
+  "navigationModel": "A thin header: square mark and wordmark left, seven text lin",
+  "heroComposition": "A stage band over the dusk-track photograph: headline and le",
+  "radiusFamily": "Board 18px, cards 14px, controls and buttons 10px; photograp",
+  "buttonGeometry": "Primary: min-height 48px, 22px side padding, 10px radius, fl",
+  "surfaceTreatment": "Lightness steps only: #142823 ground, #1C3A33 board, #24463D",
+  "backgroundTexture": "None: the dusk-track photograph behind the stage band is the",
+  "dataDisplay": "One table grammar everywhere: 15px rows, statuses as a check",
+  "iconLanguage": "Almost none: one brand mark, checkpoint dots, status words;",
+  "sectionSequence": [
+    "stage-board",
+    "how-we-decide",
+    "when-sources-disagree",
+    "next-code-watch",
+    "full-bleed-dusk-band",
+    "faq"
+  ],
+  "density": "compact",
+  "motion": "subtle",
+  "motionMotifs": [
+    "rows fade-drop on filter keystrokes, 120ms",
+    "Copied ✓ swap holds 1.2s so it is always seen",
+    "the tick strip dims filtered-out segments"
+  ],
+  "typeScale": 1.6,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1200,
+  "colors": {
     "background": "#142823",
     "surface": "#1c3a33",
     "text": "#f2efe6",
     "accent": "#f0b429",
-    "font": "system-ui, sans-serif"
+    "secondary": "#5c8b7c",
+    "gradient": {
+      "angle": 150,
+      "from": "#2e3924",
+      "to": "#565225"
+    },
+    "font": "\"Public Sans\",ui-sans-serif,system-ui,sans-serif",
+    "headingFont": "\"Bai Jamjuree\",\"Public Sans\",ui-sans-serif,system-ui,sans-serif"
   },
-  "visual": {
-    "layoutArchetype": "One 1200px column on an ink-green field: a stage band with t",
-    "navigationModel": "Top header: the code-slot mark and the wordmark at the left,",
-    "heroComposition": "A 7/5 split over a darkened dust-track band: h1 and one para",
-    "radiusFamily": "The board 18px, cards and inputs 10px, code chips 8px, statu",
-    "buttonGeometry": "One amber primary: 48px tall, 22px side padding, 10px radius",
-    "surfaceTreatment": "Lightness steps only: the board and panels sit one tone abov",
-    "backgroundTexture": "None. The only textured field is the dust-track photograph b",
-    "dataDisplay": "Each row is a checkpoint: an 8px status dot in a fixed left",
-    "iconLanguage": "Almost none: the header's code-slot mark, a 16px copy glyph",
-    "sectionSequence": [
-      "working-codes-the-board",
-      "how-we-decide",
-      "when-sources-disagree",
-      "next-code-watch",
-      "faq"
-    ],
-    "density": "compact",
-    "motion": "subtle",
-    "motionMotifs": [
-      "A row's Copy button swaps to Copied ✓ for 1.2s with no fade",
-      "Filtered rows cross-fade in 120ms and the tick strip dims th",
-      "Nothing loops, nothing parallaxes, nothing animates on scrol"
-    ],
-    "typeScale": 1.25,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 68,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#142823",
-      "surface": "#1c3a33",
-      "text": "#f2efe6",
-      "accent": "#f0b429",
-      "secondary": "#5c8b7c",
-      "gradient": {
-        "angle": 150,
-        "from": "#2e3924",
-        "to": "#565225"
-      },
-      "font": "\"Public Sans\", ui-sans-serif, system-ui, sans-serif",
-      "headingFont": "\"Bai Jamjuree\", \"Public Sans\", ui-sans-serif, sans-serif"
-    },
-    "variantDefaults": {
-      "hero": "h1 at clamp(30px,4.2vw,50px) in two lines, one paragraph at",
-      "tool": "One bounded board panel (18px radius, #1C3A33): header row w",
-      "table": "Header row in 13px display type, rows at 15px with 11px padd",
-      "cards": "No panels: definition columns with a status dot, a term in d",
-      "faq": "A plain stack: question 17px semibold in the display face, a",
-      "statusStrip": "A claim ledger: publisher and date in mono on a fixed 220px",
-      "media": "Photographs are cut straight, never rounded and never shadow",
-      "nav": "Mark 32px plus the wordmark Codes Bizarre Run at 17px semibo",
-      "footer": "A darker band (#10211C) closing every page: mark and wordmar",
-      "actions": "Only one amber button exists on a page: Copy all 7 working c",
-      "input": "46px tall, full width of its cell, #24463D fill with a 2px #",
-      "select": "Styled to match the input family (appearance none, own chevr"
-    },
-    "aestheticDirection": "dust-stage board — a night-time race checkpoint board: ink-g",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.1,
-        "section": 1.35
-      },
-      "displayFloorBoost": 1.05,
-      "textureOpacity": 0.12,
-      "motion": {
-        "duration": 0.9,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.2,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "A Bizarre Run codes that work right now",
-      "lede": "Seven working, nine expired, one unconfirmed — each row dated, sourced and one tap from your clipboard."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+  "variantDefaults": {
+    "hero": "one headline line plus one lede and small jump-links; no eye",
+    "faq": "question 17px semibold, answer directly under, 26px between",
+    "footer": "#10211C band, mark and wordmark left, two link columns, one",
+    "media": "photographs square-cut to their column, no frame, caption 13"
   },
-  "composition": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "variant": "full-bleed dust-track photograph darkened under a 7/5 split:",
-          "label": "stage band",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "h1 in two lines at display size, one paragraph under it, the",
-                  "source": "opening",
-                  "emphasis": "lead",
-                  "collapse": "stack"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "portrait 4:5 photograph flush to the band's right edge and b",
-                  "label": "a hand holding a glowing phone in a dark room",
-                  "collapse": "hide"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "label": "the code board",
-          "children": [
-            {
-              "type": "tool",
-              "variant": "one bounded board panel: a header row with the search field,",
-              "source": "working-codes",
-              "emphasis": "lead",
-              "collapse": "stack",
-              "capability": "codes-finder",
-              "motion": "rows cross-fade in 120ms as the filter changes; a copied row"
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "label": "the field strip",
-          "children": [
-            {
-              "type": "gallery",
-              "variant": "six 4:5 frames in one continuous full-bleed band with 4px ga",
-              "collapse": "scroll"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "label": "how each status is decided",
-          "children": [
-            {
-              "type": "cards",
-              "variant": "three plain definition columns, no panel, no icon, no fill:",
-              "source": "how-we-decide",
-              "collapse": "stack"
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "label": "when sources disagree",
-          "children": [
-            {
-              "type": "statusStrip",
-              "variant": "a claim ledger: one row per publisher — name and date in mon",
-              "source": "when-sources-disagree",
-              "collapse": "stack"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "label": "the next new code",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "next-code-watch",
-                  "emphasis": "lead"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "a 96px square mark beside the list item it belongs to, cropp",
-                  "label": "a phone in a dark room",
-                  "collapse": "stack"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "variant": "six questions in a single stack, question 17px semibold, ans",
-          "source": "faq",
-          "collapse": "stack"
-        },
-        {
-          "type": "footer"
-        }
-      ]
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1,
+      "section": 1
+    },
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.5,
+      "distance": 1,
+      "ease": "ease"
     }
   },
-  "routeCompositions": {
-    "/contact/": {
-      "root": {
-        "type": "shell",
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Fifteen codes still work.",
+    "lede": "Every A Bizarre Run code in one checked table — copy a working code in one tap, free, no login."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "group",
+        "variant": "stage band over the dusk-track photograph, ink-green scrim h",
         "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "group",
-            "label": "opening",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "h1 one line, one paragraph under it carrying the last-update",
-                "source": "opening",
-                "emphasis": "lead"
-              }
-            ]
-          },
           {
             "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "a 4:5 photograph flush to the right edge of its column, capt",
-                    "label": "a hand on a keyboard beside a phone",
-                    "collapse": "stack"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "cards",
-            "variant": "four plain rows, each a term in display type and one sentenc",
-            "source": "what-to-write",
-            "collapse": "stack"
-          },
-          {
-            "type": "prose",
-            "source": "limits",
-            "emphasis": "quiet"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "variant": "one reading column at 68ch, h2 steps at the small step, rete",
-            "source": "data-we-keep",
-            "emphasis": "lead",
-            "collapse": "stack"
-          },
-          {
-            "type": "prose",
-            "variant": "continues the same reading column",
-            "source": "your-rights"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "variant": "one reading column at 68ch; the non-affiliation sentence set",
-            "source": "unofficial",
-            "emphasis": "lead",
-            "collapse": "stack"
-          },
-          {
-            "type": "prose",
-            "variant": "continues the reading column",
-            "source": "as-is"
-          },
-          {
-            "type": "prose",
-            "variant": "continues the reading column",
-            "source": "acceptable-use"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "variant": "full-bleed dust-track photograph darkened under a 7/5 split:",
-            "label": "stage band",
             "children": [
               {
                 "type": "group",
@@ -571,88 +427,8 @@
                 "children": [
                   {
                     "type": "hero",
-                    "variant": "h1 in two lines at display size, one paragraph under it, the",
-                    "source": "opening",
-                    "emphasis": "lead",
-                    "collapse": "stack"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "portrait 4:5 photograph flush to the band's right edge and b",
-                    "label": "a hand holding a glowing phone in a dark room",
-                    "collapse": "hide"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "label": "the code board",
-            "children": [
-              {
-                "type": "tool",
-                "variant": "one bounded board panel: a header row with the search field,",
-                "source": "working-codes",
-                "emphasis": "lead",
-                "collapse": "stack",
-                "capability": "codes-finder",
-                "motion": "rows cross-fade in 120ms as the filter changes; a copied row"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "label": "the field strip",
-            "children": [
-              {
-                "type": "gallery",
-                "variant": "six 4:5 frames in one continuous full-bleed band with 4px ga",
-                "collapse": "scroll"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "label": "how each status is decided",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "three plain definition columns, no panel, no icon, no fill:",
-                "source": "how-we-decide",
-                "collapse": "stack"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "label": "when sources disagree",
-            "children": [
-              {
-                "type": "statusStrip",
-                "variant": "a claim ledger: one row per publisher — name and date in mon",
-                "source": "when-sources-disagree",
-                "collapse": "stack"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "label": "the next new code",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "next-code-watch",
+                    "variant": "one headline line, one lede, small jump-links under it",
+                    "source": "working-codes",
                     "emphasis": "lead"
                   }
                 ]
@@ -663,712 +439,943 @@
                 "children": [
                   {
                     "type": "media",
-                    "variant": "a 96px square mark beside the list item it belongs to, cropp",
-                    "label": "a phone in a dark room",
-                    "collapse": "stack"
+                    "variant": "stage photo flush right, brightness .82, display:none under",
+                    "source": "working-codes",
+                    "collapse": "hide"
                   }
                 ]
               }
             ]
           },
           {
-            "type": "faq",
-            "variant": "six questions in a single stack, question 17px semibold, ans",
-            "source": "faq",
-            "collapse": "stack"
+            "type": "tool",
+            "variant": "the board card: search field, four status filter buttons, 17",
+            "source": "working-codes",
+            "capability": "codes-finder",
+            "motion": "rows drop out instantly on each keystroke; the tick strip di"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "source": "how-we-decide",
+        "children": [
+          {
+            "type": "prose"
           },
           {
-            "type": "footer"
+            "type": "cards",
+            "variant": "three definition blocks, 3-up over 700px, stacked under"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "source": "when-sources-disagree",
+        "children": [
+          {
+            "type": "prose"
+          },
+          {
+            "type": "table",
+            "variant": "conflict ledger: both sources' own words and dates side by s",
+            "source": "when-sources-disagree",
+            "mobilePresentation": "cards"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "source": "next-code-watch",
+        "children": [
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "96px entity square beside the list item it illustrates",
+                    "source": "next-code-watch"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "gallery",
+                    "variant": "six-frame 4:5 field strip, 4px gaps, square corners",
+                    "source": "next-code-watch"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "source": "faq-section",
+        "children": [
+          {
+            "type": "faq",
+            "variant": "plain stack, question 17px semibold, no divider lines"
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "variant": "stage band over the dusk-track photograph, ink-green scrim h",
+          "children": [
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 7,
+                  "children": [
+                    {
+                      "type": "hero",
+                      "variant": "one headline line, one lede, small jump-links under it",
+                      "source": "working-codes",
+                      "emphasis": "lead"
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "span": 5,
+                  "children": [
+                    {
+                      "type": "media",
+                      "variant": "stage photo flush right, brightness .82, display:none under",
+                      "source": "working-codes",
+                      "collapse": "hide"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tool",
+              "variant": "the board card: search field, four status filter buttons, 17",
+              "source": "working-codes",
+              "capability": "codes-finder",
+              "motion": "rows drop out instantly on each keystroke; the tick strip di"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "source": "how-we-decide",
+          "children": [
+            {
+              "type": "prose"
+            },
+            {
+              "type": "cards",
+              "variant": "three definition blocks, 3-up over 700px, stacked under"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "source": "when-sources-disagree",
+          "children": [
+            {
+              "type": "prose"
+            },
+            {
+              "type": "table",
+              "variant": "conflict ledger: both sources' own words and dates side by s",
+              "source": "when-sources-disagree",
+              "mobilePresentation": "cards"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "source": "next-code-watch",
+          "children": [
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 7,
+                  "children": [
+                    {
+                      "type": "prose"
+                    },
+                    {
+                      "type": "media",
+                      "variant": "96px entity square beside the list item it illustrates",
+                      "source": "next-code-watch"
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "span": 5,
+                  "children": [
+                    {
+                      "type": "gallery",
+                      "variant": "six-frame 4:5 field strip, 4px gaps, square corners",
+                      "source": "next-code-watch"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "source": "faq-section",
+          "children": [
+            {
+              "type": "faq",
+              "variant": "plain stack, question 17px semibold, no divider lines"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "codes-finder",
+    "title": "Find a working code and copy it",
+    "summary": "Search and filter the 17 published A Bizarre Run code rows by code text, reward or status, then copy a single code or all seven working codes to the clipboard.",
+    "operation": "dataset-query",
+    "params": {
+      "source": "working-codes",
+      "pageSize": 25,
+      "searchColumns": [
+        "0",
+        "1"
+      ],
+      "statusFilter": true
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The search runs in the visitor's browser over the rows already on the page; no query, code or copy leaves the device.",
+    "inputs": [
+      {
+        "id": "query",
+        "kind": "text",
+        "label": "Search a code or reward",
+        "placeholder": "QOLUPD, arrows, 2000 cash"
+      },
+      {
+        "id": "status",
+        "kind": "select",
+        "label": "Status",
+        "options": [
+          {
+            "value": "all",
+            "label": "All 17"
+          },
+          {
+            "value": "working",
+            "label": "Working 7"
+          },
+          {
+            "value": "expired",
+            "label": "Expired 9"
+          },
+          {
+            "value": "unconfirmed",
+            "label": "Unconfirmed 1"
           }
         ]
       }
-    }
-  },
-  "capabilities": [
-    {
-      "id": "codes-finder",
-      "title": "Find a working code and copy it",
-      "summary": "Search and filter the 17 published A Bizarre Run code rows by code text, reward or status, then copy a single code or all seven working codes to the clipboard.",
-      "operation": "dataset-query",
-      "params": {
-        "source": "working-codes",
-        "pageSize": 25,
-        "searchColumns": [
-          "0",
-          "1"
-        ],
-        "statusFilter": true
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The search runs in the visitor's browser over the rows already on the page; no query, code or copy leaves the device.",
-      "inputs": [
-        {
-          "id": "query",
-          "kind": "text",
-          "label": "Search a code or reward",
-          "placeholder": "QOLUPD, arrows, 2000 cash"
-        },
-        {
-          "id": "status",
-          "kind": "select",
-          "label": "Status",
-          "options": [
-            {
-              "value": "all",
-              "label": "All 17"
-            },
-            {
-              "value": "working",
-              "label": "Working 7"
-            },
-            {
-              "value": "expired",
-              "label": "Expired 9"
-            },
-            {
-              "value": "unconfirmed",
-              "label": "Unconfirmed 1"
-            }
-          ]
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "table",
-          "label": "Code rows that match the search"
-        },
-        {
-          "kind": "text",
-          "label": "The copied code, or all seven working codes, on the clipboard"
-        }
-      ],
-      "states": {
-        "idle": "All 17 rows in the copy's order, the search field ready, the board's head showin",
-        "working": "Filtering is instant on each keystroke; rows drop out and the tick strip dims th",
-        "success": "Matching rows render; the row's Copy becomes Copied ✓ for 1.2s; Copy all 7 worki",
-        "error": "Clipboard refused: the row's button reads Press Ctrl+C and the code chip stays selected so the visitor can copy by hand.",
-        "empty": "No rows: the board shows 'No codes match that search.' with one button, Show all 17 codes, which clears the query and th"
-      },
-      "validation": [
-        {
-          "id": "query-charset",
-          "rule": "at most 40 characters; letters, digits and spaces are kept, other characters are ignored",
-          "message": "Codes are letters and digits only"
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 1024,
-        "notes": "Client-side filter and clipboard write over 17 rows already published on the page; nothing is sent anywhere."
-      },
-      "telemetry": [
-        "task-start",
-        "task-complete",
-        "export"
-      ]
-    }
-  ],
-  "toolSpecs": [],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [
-      "dataset-query"
     ],
-    "requiresAuth": false,
-    "requiresBilling": false
-  },
+    "outputs": [
+      {
+        "kind": "table",
+        "label": "Code rows that match the search"
+      },
+      {
+        "kind": "text",
+        "label": "The copied code, or all seven working codes, on the clipboard"
+      }
+    ],
+    "states": {
+      "idle": "All 17 rows in the copy's order, the search field ready, the board's head showin",
+      "working": "Filtering is instant on each keystroke; rows drop out and the tick strip dims th",
+      "success": "Matching rows render; the row's Copy becomes Copied ✓ for 1.2s; Copy all 7 worki",
+      "error": "Clipboard refused: the row's button reads Press Ctrl+C and the code chip stays selected so the visitor can copy by hand.",
+      "empty": "No rows: the board shows 'No codes match that search.' with one button, Show all 17 codes, which clears the query and th"
+    },
+    "validation": [
+      {
+        "id": "query-charset",
+        "rule": "at most 40 characters; letters, digits and spaces are kept, other characters are ignored",
+        "message": "Codes are letters and digits only"
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 1024,
+      "notes": "Client-side filter and clipboard write over 17 rows already published on the page; nothing is sent anywhere."
+    },
+    "telemetry": [
+      "task-start",
+      "task-complete",
+      "export"
+    ]
+  }
+],
+  "toolSpecs": [],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["dataset-query"],"requiresAuth":false,"requiresBilling":false},
   "publicSalesAllowed": false,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "fae83da74f3fb742d238e23c969114fc1c45f5dea483b34ddd07002977b2957e",
   "assetPlan": [
-    {
-      "path": "/images/a-bizarre-run-dust-band.png",
-      "subject": "A dusk dirt track through low desert scrub with two figures walking it",
-      "purpose": "",
-      "alt": "A sandy dirt track running through low desert scrub at dusk, two people walking along it",
-      "source": "https://images.pexels.com/photos/17496169/pexels-photo-17496169.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/people-hiking-on-dirt-road-near-beach-at-sunset-17496169/",
-      "license": "pexels-license",
-      "attribution": "Tauseef Kazmi via Pexels",
-      "kind": "decorative",
-      "role": "atmospheric-background",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Full-bleed behind the stage band only, under a 95%-to-55% left-to-right ink-green scrim, so the left half where the words sit is nearly solid and the right edge",
-      "shape": "full-bleed 100% width, cropped to the band's height, square corners"
-    },
-    {
-      "path": "/images/a-bizarre-run-masthead.png",
-      "subject": "A person's hands holding a phone in a dark setting, the glowing screen lighting them",
-      "purpose": "",
-      "alt": "Hands holding a smartphone in a dark room, its glowing screen lighting them",
-      "source": "https://images.pexels.com/photos/7278805/pexels-photo-7278805.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/overhead-shot-of-a-person-using-a-cellphone-7278805/",
-      "license": "pexels-license",
-      "attribution": "MART PRODUCTION via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A 4:5 portrait running flush to the right edge and bottom of the stage band, darkened 18% so it sits inside the field; display:none under 900px so the phone lay",
-      "shape": "4:5 portrait, flush to its column's right and bottom edges, square corners"
-    },
-    {
-      "path": "/images/a-bizarre-run-gallery-4.png",
-      "subject": "A hand holding a phone with a lit screen in a dark room lit by warm lamps",
-      "purpose": "",
-      "alt": "A hand holding a lit smartphone in a dark room",
-      "source": "https://images.pexels.com/photos/6279107/pexels-photo-6279107.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/person-in-the-dark-room-holding-smartphone-6279107/",
-      "license": "pexels-license",
-      "attribution": "Artem Podrez via Pexels",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": "Where codes appear first",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A 96px square with a 2px edge, sitting beside the one list item it illustrates, cropped square on the phone; it never repeats per row.",
-      "shape": "96px square, 10px radius, 2px edge"
-    },
-    {
-      "path": "/images/a-bizarre-run-gallery-1.png",
-      "subject": "A jockey riding a racehorse away from the starting gate as handlers stand behind",
-      "purpose": "",
-      "alt": "A jockey riding a racehorse away from the starting gate with handlers and other horses behind",
-      "source": "https://images.pexels.com/photos/12950446/pexels-photo-12950446.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/man-in-white-helmet-riding-brown-horse-12950446/",
-      "license": "pexels-license",
-      "attribution": "@coldbeer via Pexels",
-      "kind": "decorative",
-      "role": "gallery-media",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "One frame of the six-frame field strip after the board: a 4:5 crop, square corners, 4px gap, no per-frame caption, held at the same darkness as the rest of the",
-      "shape": "4:5 frame in a six-frame strip"
-    },
-    {
-      "path": "/images/a-bizarre-run-gallery-2.png",
-      "subject": "A brown horse in a leather saddle and blue saddle pad standing beside a fence",
-      "purpose": "",
-      "alt": "A brown horse wearing a dark leather saddle and blue saddle pad beside a white fence",
-      "source": "https://images.pexels.com/photos/7883108/pexels-photo-7883108.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/close-up-of-horse-with-saddle-7883108/",
-      "license": "pexels-license",
-      "attribution": "Barbara Olsen via Pexels",
-      "kind": "decorative",
-      "role": "gallery-media",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Same 4:5 crop and 4px gap as its neighbours; no caption of its own.",
-      "shape": "4:5 frame in a six-frame strip"
-    },
-    {
-      "path": "/images/a-bizarre-run-gallery-3.png",
-      "subject": "A person standing on a rock beside a dirt road while a dust cloud drifts across a mountain line",
-      "purpose": "",
-      "alt": "A person on a rock beside a dirt road with dust drifting across a mountain line",
-      "source": "https://images.pexels.com/photos/19821190/pexels-photo-19821190.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/dust-over-person-standing-on-rock-by-dirt-road-19821190/",
-      "license": "pexels-license",
-      "attribution": "Willian Justen de Vasconcellos via Pexels",
-      "kind": "decorative",
-      "role": "gallery-media",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Same 4:5 crop and 4px gap; the dust reads as the strip's lightest frame.",
-      "shape": "4:5 frame in a six-frame strip"
-    },
-    {
-      "path": "/images/a-bizarre-run-gallery-5.png",
-      "subject": "Close-up of horse legs and hooves on a dirt track with dirt kicked up around them",
-      "purpose": "",
-      "alt": "Horse legs and hooves on sand with dirt kicked up around them",
-      "source": "https://images.pexels.com/photos/39450728/pexels-photo-39450728.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/close-up-of-horse-legs-with-riding-gear-on-sand-39450728/",
-      "license": "pexels-license",
-      "attribution": "Bara Cross via Pexels",
-      "kind": "decorative",
-      "role": "gallery-media",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Same 4:5 crop and 4px gap; the ground fills the frame so the strip has one texture beat.",
-      "shape": "4:5 frame in a six-frame strip"
-    },
-    {
-      "path": "/images/a-bizarre-run-gallery-6.png",
-      "subject": "A flat desert plain running to distant mountains under an orange sky at last light",
-      "purpose": "",
-      "alt": "A flat desert plain stretching to distant mountains under an orange sky at last light",
-      "source": "https://images.pexels.com/photos/27332122/pexels-photo-27332122.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/sunset-over-the-desert-in-the-namib-desert-27332122/",
-      "license": "pexels-license",
-      "attribution": "Francesco Ungaro via Pexels",
-      "kind": "decorative",
-      "role": "gallery-media",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Same 4:5 crop and 4px gap; it is the one warm frame in the strip and closes the strip's colour.",
-      "shape": "4:5 frame in a six-frame strip"
-    },
-    {
-      "path": "/images/a-bizarre-run-track.png",
-      "subject": "Several horses and jockeys racing close to a rail on a dirt track, dust behind them",
-      "purpose": "",
-      "alt": "Horses and jockeys racing close to a rail on a dirt track, kicking up dust",
-      "source": "https://images.pexels.com/photos/13055806/pexels-photo-13055806.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/people-riding-horses-on-the-field-13055806/",
-      "license": "pexels-license",
-      "attribution": "Tom Fisk via Pexels",
-      "kind": "decorative",
-      "role": "gallery-media",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Same 4:5 crop and 4px gap; the last frame before the page returns to text.",
-      "shape": "4:5 frame in a six-frame strip"
-    },
-    {
-      "path": "/images/a-bizarre-run-contact.png",
-      "subject": "A hand typing on a black keyboard beside a black phone on a desk",
-      "purpose": "",
-      "alt": "A person's hand typing on a keyboard beside a smartphone on a white desk",
-      "source": "https://images.pexels.com/photos/3946049/pexels-photo-3946049.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/mobile-phone-beside-a-keyboard-3946049/",
-      "license": "pexels-license",
-      "attribution": "Maria Stewart via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/contact/",
-      "sectionId": "what-to-write",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A 4:5 photograph flush to the right edge of its column beside the form, its caption at 13px under the left edge; a small square on a phone, above the report lis",
-      "shape": "4:5 portrait, square corners",
-      "caption": "A hand on a keyboard, a phone set down beside it."
-    },
-    {
-      "path": "/images/entities/code-100kinterested.svg",
-      "subject": "100KINTERESTED",
-      "purpose": "",
-      "alt": "100KINTERESTED",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-100kinterested",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-350klikes.svg",
-      "subject": "350KLIKES",
-      "purpose": "",
-      "alt": "350KLIKES",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-350klikes",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-qolupd.svg",
-      "subject": "QOLUPD",
-      "purpose": "",
-      "alt": "QOLUPD",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-qolupd",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-10mindelay.svg",
-      "subject": "10MINDELAY",
-      "purpose": "",
-      "alt": "10MINDELAY",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-10mindelay",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-200klikes.svg",
-      "subject": "200KLIKES",
-      "purpose": "",
-      "alt": "200KLIKES",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-200klikes",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-250klikes.svg",
-      "subject": "250KLIKES",
-      "purpose": "",
-      "alt": "250KLIKES",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-250klikes",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-scarymonsters.svg",
-      "subject": "SCARYMONSTERS",
-      "purpose": "",
-      "alt": "SCARYMONSTERS",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-scarymonsters",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-300klikes.svg",
-      "subject": "300KLIKES",
-      "purpose": "",
-      "alt": "300KLIKES",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-300klikes",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-wired.svg",
-      "subject": "WIRED",
-      "purpose": "",
-      "alt": "WIRED",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-wired",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-d4c.svg",
-      "subject": "D4C",
-      "purpose": "",
-      "alt": "D4C",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-d4c",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-150klikes.svg",
-      "subject": "150KLIKES",
-      "purpose": "",
-      "alt": "150KLIKES",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-150klikes",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-release.svg",
-      "subject": "RELEASE",
-      "purpose": "",
-      "alt": "RELEASE",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-release",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-shutdownsorry2.svg",
-      "subject": "SHUTDOWNSORRY2",
-      "purpose": "",
-      "alt": "SHUTDOWNSORRY2",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-shutdownsorry2",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-shutdownsorry.svg",
-      "subject": "SHUTDOWNSORRY",
-      "purpose": "",
-      "alt": "SHUTDOWNSORRY",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-shutdownsorry",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-supplypackage.svg",
-      "subject": "SUPPLYPACKAGE",
-      "purpose": "",
-      "alt": "SUPPLYPACKAGE",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-supplypackage",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-100klikes.svg",
-      "subject": "100KLIKES",
-      "purpose": "",
-      "alt": "100KLIKES",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-100klikes",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/code-stage3fix.svg",
-      "subject": "STAGE3FIX",
-      "purpose": "",
-      "alt": "STAGE3FIX",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "code-stage3fix",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{\n  --background:#142823; --surface:#1C3A33; --surface-2:#24463D;\n  --text:#F2EFE6; --muted:#B9C6BF; --accent:#F0B429; --accent-ink:#142823;\n  --edge:#5C8B7C; --line:#2A4F45;\n  --working:#5FD3A3; --expired:#EE9384; --unconfirmed:#9FB4D6;\n  --font-display:\"Bai Jamjuree\",\"Public Sans\",ui-sans-serif,system-ui,sans-serif;\n  --font-body:\"Public Sans\",ui-sans-serif,system-ui,sans-serif;\n  --font-mono:\"IBM Plex Mono\",ui-monospace,SFMono-Regular,monospace;\n  --step-small:13px; --step-body:16px; --step-h3:18px; --step-h2:clamp(22px,2.2vw,30px); --step-h1:clamp(30px,4.2vw,50px);\n  --space-related:8px; --space-group:20px; --space-section:60px;\n  --radius-card:14px; --radius-board:18px; --radius-control:10px;\n  --container:1200px; --measure:68ch;\n}\n*,*::before,*::after{box-sizing:border-box}\nhtml{-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--background);color:var(--text);font-family:var(--font-body);font-size:var(--step-body);line-height:1.6;font-synthesis-weight:none}\nh1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.015em;text-wrap:balance;margin:0 0 var(--space-related)}\nh1{font-size:var(--step-h1);line-height:1.06}\nh2{font-size:var(--step-h2);line-height:1.16}\nh3{font-size:var(--step-h3);line-height:1.32}\np,li,figcaption,td,th{text-wrap:pretty}\np{margin:0 0 var(--space-related);max-width:var(--measure)}\nul,ol{margin:0 0 var(--space-group);padding-left:1.15em}\nli{margin-bottom:6px}\na{color:var(--text);text-decoration-color:var(--edge);text-underline-offset:3px}\na:hover{text-decoration-color:var(--accent)}\n:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}\n.container{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\n \n.site-header{border-bottom:0;padding-block:12px}\n.site-header .container{display:flex;align-items:center;justify-content:space-between;gap:24px}\n.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600;font-size:17px;text-decoration:none}\n.brand svg{display:block}\n.nav-links{display:flex;gap:26px}\n.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-size:15px;color:var(--muted);text-decoration:none}\n.nav-links a:hover,.nav-links a[aria-current=page]{color:var(--text)}\n \n.stage{background-image:linear-gradient(90deg,rgba(20,40,35,.95) 0%,rgba(20,40,35,.86) 52%,rgba(20,40,35,.55) 100%),url(/images/a-bizarre-run-dust-band.png);background-size:cover;background-position:center 40%}\n.stage .container{padding-block:clamp(26px,4.4vw,52px)}\n.stage-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-group);align-items:end}\n.lede{font-size:17px;line-height:1.55;color:var(--muted);max-width:54ch}\n.jump-links{display:flex;flex-wrap:wrap;gap:18px;font-size:var(--step-small);margin-top:var(--space-related)}\n.jump-links a{color:var(--muted)}\n.stage-photo{margin:0;align-self:stretch}\n.stage-photo img{width:100%;height:100%;min-height:220px;max-height:340px;object-fit:cover;object-position:center;display:block;filter:brightness(.82)}\n \n.board{background:var(--surface);border-radius:var(--radius-board);padding:18px;margin-top:clamp(18px,3vw,28px)}\n.board-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}\n.search{flex:1 1 240px;min-width:0;height:46px;padding:0 14px;background:var(--surface-2);border:2px solid var(--edge);border-radius:var(--radius-control);color:var(--text);font-family:var(--font-body);font-size:16px}\n.search::placeholder{color:var(--muted)}\n.search:hover{border-color:var(--text)}\n.search:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}\n.filters{display:flex;flex-wrap:wrap;gap:6px}\n.filters button{min-height:40px;padding:0 14px;background:var(--surface-2);border:2px solid var(--edge);border-radius:var(--radius-control);color:var(--text);font-family:var(--font-body);font-size:14px;font-weight:500;cursor:pointer;transition:background-color .12s ease,color .12s ease,border-color .12s ease}\n.filters button:hover{border-color:var(--text)}\n.filters button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--background)}\n.btn-primary{min-height:48px;padding:0 22px;border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);font-family:var(--font-display);font-size:16px;font-weight:600;cursor:pointer;transition:background-color .12s ease,transform .12s ease}\n.btn-primary:hover{background:#FFC74A}\n.btn-primary:active{background:#D79E18;transform:translateY(1px)}\n.btn-primary:disabled,.btn-primary[aria-disabled=true]{background:#6E5A22;color:#E7E2D2;cursor:not-allowed}\n \n.status-strip{display:flex;gap:3px;margin:0 0 14px}\n.status-strip span{height:6px;flex:1 1 0;border-radius:2px;background:var(--surface-2)}\n.status-strip .is-working{background:var(--working)}\n.status-strip .is-expired{background:var(--expired)}\n.status-strip .is-unconfirmed{background:var(--unconfirmed)}\n.status-strip .is-dim{opacity:.28}\n \n.codes{width:100%;border-collapse:collapse;font-size:15px}\n.codes caption{text-align:left;font-size:var(--step-small);color:var(--muted);padding:0 0 10px}\n.codes th{font-family:var(--font-display);font-size:var(--step-small);font-weight:600;color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--line)}\n.codes td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}\n.codes tbody tr[hidden]{display:none}\n.checkpoint{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);vertical-align:middle}\n.checkpoint--working{background:var(--working)}\n.checkpoint--expired{background:transparent;box-shadow:inset 0 0 0 2px var(--expired)}\n.checkpoint--unconfirmed{background:linear-gradient(90deg,var(--unconfirmed) 50%,transparent 50%);box-shadow:inset 0 0 0 1px var(--unconfirmed)}\n.status-word{font-size:14px}\n.status-word--working{color:var(--working)}\n.status-word--expired{color:var(--expired)}\n.status-word--unconfirmed{color:var(--unconfirmed)}\n.code-chip{display:inline-block;font-family:var(--font-mono);font-size:14px;letter-spacing:0;background:var(--surface-2);border:2px solid var(--edge);border-radius:8px;padding:5px 9px;color:var(--text)}\n.source-line{display:block;font-size:var(--step-small);color:var(--muted);max-width:34ch}\n.source-line a{color:var(--muted)}\n.btn-copy{min-height:40px;padding:0 12px;background:var(--surface-2);border:2px solid var(--edge);border-radius:var(--radius-control);color:var(--text);font-family:var(--font-body);font-size:14px;font-weight:600;cursor:pointer;transition:background-color .12s ease,color .12s ease,border-color .12s ease}\n.btn-copy:hover{background:var(--surface);border-color:var(--text)}\n.btn-copy:active{background:#17322B}\n.btn-copy[data-copied=true]{background:var(--working);border-color:var(--working);color:#0B211A}\n.btn-copy:disabled{opacity:.55;cursor:not-allowed}\n.empty-state{padding:22px 8px;color:var(--muted)}\n.empty-state button{margin-top:10px}\n \n.band{margin-top:var(--space-section)}\n.band img{width:100%;aspect-ratio:21/9;object-fit:cover;display:block}\n.figcaption,figcaption{margin-top:8px;font-size:var(--step-small);color:var(--muted)}\n.defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-group);margin-top:var(--space-group)}\n.defs h3{display:flex;align-items:center;gap:8px}\n.ledger{display:grid;grid-template-columns:220px minmax(0,1fr);gap:6px 20px;margin-top:var(--space-group)}\n.ledger dt{font-family:var(--font-mono);font-size:14px;color:var(--text)}\n.ledger dd{margin:0 0 14px;color:var(--muted)}\n.watch{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-group);align-items:start}\n.entity-icon{width:96px;height:96px;object-fit:cover;border:2px solid var(--edge);border-radius:var(--radius-card);display:block}\n.faq dt{font-family:var(--font-display);font-size:17px;font-weight:600;margin-top:26px}\n.faq dd{margin:6px 0 0;color:var(--muted);max-width:var(--measure)}\n.site-footer{margin-top:var(--space-section);padding-block:28px 34px;background:#10211C}\n.site-footer .cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:var(--space-group)}\n.site-footer h2{font-size:var(--step-small);font-family:var(--font-body);font-weight:600;color:var(--muted);margin-bottom:8px}\n.site-footer a{display:inline-flex;align-items:center;min-height:36px;color:var(--text);text-decoration:none;font-size:15px}\n.site-footer a:hover{text-decoration:underline}\n.site-footer small{display:block;margin-top:22px;font-size:var(--step-small);color:var(--muted);max-width:80ch}\n.form-panel{background:var(--surface);border-radius:var(--radius-board);padding:20px}\n.field label{display:block;font-size:var(--step-small);color:var(--muted);margin-bottom:6px}\n.field input,.field select,.field textarea{width:100%;background:var(--surface-2);border:2px solid var(--edge);border-radius:var(--radius-control);color:var(--text);font-family:var(--font-body);font-size:16px;padding:12px 14px}\n.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}\n.field{max-width:560px;margin-bottom:14px}\n.retention{font-size:var(--step-small);color:var(--text);background:var(--surface-2);border-left:3px solid var(--accent);padding:10px 12px;margin:0 0 14px;max-width:560px}\n@media (max-width:900px){\n  .stage-grid{grid-template-columns:1fr}\n  .stage-photo{display:none}\n  .site-footer .cols{grid-template-columns:1fr 1fr}\n  .watch{grid-template-columns:1fr}\n}\n@media (max-width:700px){\n  :root{--space-section:42px}\n  .defs{grid-template-columns:1fr;gap:18px}\n  .ledger{grid-template-columns:1fr}\n  .ledger dd{margin:-4px 0 14px}\n  .board{padding:14px;border-radius:var(--radius-card)}\n  .filters{width:100%}\n  .filters button{flex:1 1 auto;min-height:44px}\n  .btn-primary{width:100%}\n  .codes thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}\n  .codes,.codes tbody,.codes tr,.codes td{display:block;width:100%}\n  .codes tr{padding:14px 0;border-bottom:1px solid var(--line)}\n  .codes td{border:0;padding:3px 0}\n  .codes td[data-label]:not(:empty)::before{content:attr(data-label) \" \";font-size:12px;color:var(--muted)}\n  .code-chip{width:100%;text-align:center;padding:10px 9px;font-size:15px}\n  .btn-copy{width:100%;min-height:44px;margin-top:6px}\n  .band img{aspect-ratio:4/3}\n  .site-footer .cols{grid-template-columns:1fr}\n}\n@media (prefers-reduced-motion:reduce){\n  *{transition:none!important;animation:none!important}\n}",
+  {
+    "path": "/images/a-bizarre-run-contact.png",
+    "subject": "A hand typing on a black keyboard beside a smartphone on a white desk",
+    "purpose": "",
+    "alt": "A person's hand types on a black keyboard next to a black smartphone on a white desk",
+    "source": "https://images.pexels.com/photos/3946049/pexels-photo-3946049.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/mobile-phone-beside-a-keyboard-3946049/",
+    "license": "pexels-license",
+    "attribution": "Maria Stewart via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/contact/",
+    "sectionId": "what-to-write",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A 3:2 figure set beside the what-to-write copy, straight cut, one 13px caption under its left edge",
+    "shape": "3:2 figure, square corners"
+  },
+  {
+    "path": "/images/a-bizarre-run-dust-band.png",
+    "subject": "A dusk dirt track through low desert scrub with two figures walking it",
+    "purpose": "",
+    "alt": "A sandy dirt track running through low desert scrub at dusk, two people walking along it",
+    "source": "https://images.pexels.com/photos/17496169/pexels-photo-17496169.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/people-hiking-on-dirt-road-near-beach-at-sunset-17496169/",
+    "license": "pexels-license",
+    "attribution": "Tauseef Kazmi via Pexels",
+    "kind": "decorative",
+    "role": "atmospheric-background",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Full-bleed behind the stage band only, under a 95%-to-55% left-to-right ink-green scrim, so the left half where the words sit is nearly solid and the right edge",
+    "shape": "full-bleed 100% width, cropped to the band's height, square corners"
+  },
+  {
+    "path": "/images/a-bizarre-run-masthead.png",
+    "subject": "A person's hands holding a phone in a dark setting, the glowing screen lighting them",
+    "purpose": "",
+    "alt": "Hands holding a smartphone in a dark room, its glowing screen lighting them",
+    "source": "https://images.pexels.com/photos/7278805/pexels-photo-7278805.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/overhead-shot-of-a-person-using-a-cellphone-7278805/",
+    "license": "pexels-license",
+    "attribution": "MART PRODUCTION via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A 4:5 portrait running flush to the right edge and bottom of the stage band, darkened 18% so it sits inside the field; hidden under 900px so the phone layout le",
+    "shape": "4:5 portrait, flush right and bottom, square corners"
+  },
+  {
+    "path": "/images/a-bizarre-run-gallery-4.png",
+    "subject": "A hand holding a phone with a lit screen in a dark room lit by warm lamps",
+    "purpose": "",
+    "alt": "A hand holding a smartphone with a lit screen in a dark room",
+    "source": "https://images.pexels.com/photos/6279107/pexels-photo-6279107.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/person-in-the-dark-room-holding-smartphone-6279107/",
+    "license": "pexels-license",
+    "attribution": "Artem Podrez via Pexels",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": "where-codes-surface-first",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A 96px square with a 2px #5C8B7C edge, sitting beside the one list item it illustrates, cropped square on the phone; never repeated per row",
+    "shape": "96px square, 10px radius, 2px edge"
+  },
+  {
+    "path": "/images/a-bizarre-run-gallery-1.png",
+    "subject": "A jockey riding a racehorse away from the starting gate as handlers stand behind",
+    "purpose": "",
+    "alt": "A jockey riding a racehorse away from the starting gate with handlers and other horses behind",
+    "source": "https://images.pexels.com/photos/12950446/pexels-photo-12950446.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/man-in-white-helmet-riding-brown-horse-12950446/",
+    "license": "pexels-license",
+    "attribution": "@coldbeer via Pexels",
+    "kind": "decorative",
+    "role": "gallery-media",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "One frame of the six-frame field strip after the board: 4:5 crop, square corners, 4px gap, no per-frame caption, same darkness as the rest of the strip",
+    "shape": "4:5 frame in a six-frame strip"
+  },
+  {
+    "path": "/images/a-bizarre-run-gallery-2.png",
+    "subject": "A brown horse wearing a dark leather saddle and blue saddle pad beside a white fence",
+    "purpose": "",
+    "alt": "A saddled brown horse standing beside a white fence",
+    "source": "https://images.pexels.com/photos/7883108/pexels-photo-7883108.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/close-up-of-horse-with-saddle-7883108/",
+    "license": "pexels-license",
+    "attribution": "Barbara Olsen via Pexels",
+    "kind": "decorative",
+    "role": "gallery-media",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Second frame of the six-frame strip, 4:5 crop, square corners, no caption",
+    "shape": "4:5 frame in a six-frame strip"
+  },
+  {
+    "path": "/images/a-bizarre-run-gallery-3.png",
+    "subject": "A person on a rock beside a dirt road as a dust cloud drifts across mountains",
+    "purpose": "",
+    "alt": "A person stands on a rock beside a dirt road as a thick dust cloud drifts across a mountainous landscape",
+    "source": "https://images.pexels.com/photos/19821190/pexels-photo-19821190.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/dust-over-person-standing-on-rock-by-dirt-road-19821190/",
+    "license": "pexels-license",
+    "attribution": "Willian Justen de Vasconcellos via Pexels",
+    "kind": "decorative",
+    "role": "gallery-media",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Third frame of the six-frame strip, 4:5 crop, square corners, no caption",
+    "shape": "4:5 frame in a six-frame strip"
+  },
+  {
+    "path": "/images/a-bizarre-run-gallery-5.png",
+    "subject": "Close-up of horse legs and hooves kicking up dirt on a track",
+    "purpose": "",
+    "alt": "Close-up of horse legs and hooves on a dirt track with dirt kicked up around them",
+    "source": "https://images.pexels.com/photos/39450728/pexels-photo-39450728.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/close-up-of-horse-legs-with-riding-gear-on-sand-39450728/",
+    "license": "pexels-license",
+    "attribution": "Bara Cross via Pexels",
+    "kind": "decorative",
+    "role": "gallery-media",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Fourth frame of the six-frame strip, 4:5 crop, square corners, no caption",
+    "shape": "4:5 frame in a six-frame strip"
+  },
+  {
+    "path": "/images/a-bizarre-run-gallery-6.png",
+    "subject": "A flat desert landscape stretching to mountains under an orange last-light sky",
+    "purpose": "",
+    "alt": "A flat desert landscape stretches to distant mountains under an orange sky at last light",
+    "source": "https://images.pexels.com/photos/27332122/pexels-photo-27332122.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/sunset-over-the-desert-in-the-namib-desert-27332122/",
+    "license": "pexels-license",
+    "attribution": "Francesco Ungaro via Pexels",
+    "kind": "decorative",
+    "role": "gallery-media",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Fifth frame of the six-frame strip, 4:5 crop, square corners, no caption",
+    "shape": "4:5 frame in a six-frame strip"
+  },
+  {
+    "path": "/images/a-bizarre-run-track.png",
+    "subject": "Horses and jockeys racing close to a rail on a dirt track, dust up",
+    "purpose": "",
+    "alt": "Several horses and jockeys race close to a rail on a dirt track, kicking up dust",
+    "source": "https://images.pexels.com/photos/13055806/pexels-photo-13055806.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/people-riding-horses-on-the-field-13055806/",
+    "license": "pexels-license",
+    "attribution": "Tom Fisk via Pexels",
+    "kind": "decorative",
+    "role": "gallery-media",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Sixth frame of the six-frame strip, 4:5 crop, square corners, no caption",
+    "shape": "4:5 frame in a six-frame strip"
+  },
+  {
+    "path": "/images/a-bizarre-run-game-frame.png",
+    "subject": "Official A Bizarre Run game thumbnail: the game's own race scene, 768x432",
+    "purpose": "",
+    "alt": "Official A Bizarre Run thumbnail from its Roblox game page, showing the game's race scene",
+    "source": "https://tr.rbxcdn.com/180DAY-ec727e6785e86e0efd97a68932b9cafd/768/432/Image/Png/noFilter.png",
+    "sourcePage": "https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=9867225552&size=768x432&format=Png&isCircular=false",
+    "license": "official-product-media",
+    "attribution": "Roblox public game thumbnail for A Bizarre Run (universe 9867225552), retrieved 2026-11-29; unofficial fan reference, not affiliated with Roblox or the game's developers",
+    "kind": "factual",
+    "role": "section-media",
+    "route": "/items/",
+    "sectionId": "the-five-items",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A 16:9 figure cut straight above the items table, one 13px caption naming what it shows; it sits as evidence the page is about the real game",
+    "shape": "16:9 figure, square corners",
+    "caption": "The A Bizarre Run game page thumbnail as published on Roblox, retrieved November 29, 2026."
+  },
+  {
+    "path": "/images/a-bizarre-run-game-icon.png",
+    "subject": "Official A Bizarre Run game icon as published on Roblox, 512x512",
+    "purpose": "",
+    "alt": "Official A Bizarre Run game icon from its Roblox game page",
+    "source": "https://tr.rbxcdn.com/180DAY-b2c1dca44f6eca031b734b50c389ecec/512/512/Image/Png/noFilter.png",
+    "sourcePage": "https://thumbnails.roblox.com/v1/games/icons?universeIds=9867225552&size=512x512&format=Png&isCircular=false",
+    "license": "official-product-media",
+    "attribution": "Roblox public game icon for A Bizarre Run (universe 9867225552), retrieved 2026-11-29; unofficial fan reference, not affiliated with Roblox or the game's developers",
+    "kind": "factual",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-we-decide",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A 160px square with a 2px #5C8B7C edge set beside the how-we-decide copy, one 13px caption under it",
+    "shape": "160px square, 10px radius, 2px edge",
+    "caption": "The A Bizarre Run game icon as published on Roblox, retrieved November 29, 2026."
+  },
+  {
+    "path": "/images/entities/code-100kinterested.svg",
+    "subject": "100KINTERESTED",
+    "purpose": "",
+    "alt": "100KINTERESTED",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-100kinterested",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-350klikes.svg",
+    "subject": "350KLIKES",
+    "purpose": "",
+    "alt": "350KLIKES",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-350klikes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-qolupd.svg",
+    "subject": "QOLUPD",
+    "purpose": "",
+    "alt": "QOLUPD",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-qolupd",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-10mindelay.svg",
+    "subject": "10MINDELAY",
+    "purpose": "",
+    "alt": "10MINDELAY",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-10mindelay",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-200klikes.svg",
+    "subject": "200KLIKES",
+    "purpose": "",
+    "alt": "200KLIKES",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-200klikes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-250klikes.svg",
+    "subject": "250KLIKES",
+    "purpose": "",
+    "alt": "250KLIKES",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-250klikes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-scarymonsters.svg",
+    "subject": "SCARYMONSTERS",
+    "purpose": "",
+    "alt": "SCARYMONSTERS",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-scarymonsters",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-300klikes.svg",
+    "subject": "300KLIKES",
+    "purpose": "",
+    "alt": "300KLIKES",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-300klikes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-wired.svg",
+    "subject": "WIRED",
+    "purpose": "",
+    "alt": "WIRED",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-wired",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-d4c.svg",
+    "subject": "D4C",
+    "purpose": "",
+    "alt": "D4C",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-d4c",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-150klikes.svg",
+    "subject": "150KLIKES",
+    "purpose": "",
+    "alt": "150KLIKES",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-150klikes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-release.svg",
+    "subject": "RELEASE",
+    "purpose": "",
+    "alt": "RELEASE",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-release",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-shutdownsorry2.svg",
+    "subject": "SHUTDOWNSORRY2",
+    "purpose": "",
+    "alt": "SHUTDOWNSORRY2",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-shutdownsorry2",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-shutdownsorry.svg",
+    "subject": "SHUTDOWNSORRY",
+    "purpose": "",
+    "alt": "SHUTDOWNSORRY",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-shutdownsorry",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-supplypackage.svg",
+    "subject": "SUPPLYPACKAGE",
+    "purpose": "",
+    "alt": "SUPPLYPACKAGE",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-supplypackage",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-100klikes.svg",
+    "subject": "100KLIKES",
+    "purpose": "",
+    "alt": "100KLIKES",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-100klikes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/code-stage3fix.svg",
+    "subject": "STAGE3FIX",
+    "purpose": "",
+    "alt": "STAGE3FIX",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "code-stage3fix",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#142823;--surface:#1C3A33;--surface-2:#24463D;--text:#F2EFE6;--muted:#B9C6BF;--accent:#F0B429;--on-accent:#142823;--accent-ink:var(--on-accent);--edge:#5C8B7C;--line:#2A4F45;--working:#5FD3A3;--expired:#EE9384;--unconfirmed:#9FB4D6;--font-display:\"Bai Jamjuree\",\"Public Sans\",ui-sans-serif,system-ui,sans-serif;--font-body:\"Public Sans\",ui-sans-serif,system-ui,sans-serif;--step-small:13px;--step-body:16px;--step-h3:18px;--step-h2:clamp(22px,2.2vw,30px);--step-h1:clamp(30px,4.2vw,50px);--space-related:8px;--space-group:20px;--space-section:60px;--radius-card:14px;--radius-board:18px;--radius-control:10px;--container:1200px;--measure:68ch}*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-body);font-size:var(--step-body);line-height:1.6;font-synthesis-weight:none}h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.015em;text-wrap:balance;margin:0 0 var(--space-related)}h1{font-size:var(--step-h1);line-height:1.06}h2{font-size:var(--step-h2);line-height:1.16}h3{font-size:var(--step-h3);line-height:1.32}p,li,figcaption,td,th{text-wrap:pretty}p{margin:0 0 var(--space-related);max-width:var(--measure)}ul,ol{margin:0 0 var(--space-group);padding-left:1.15em}li{margin-bottom:6px}a{color:var(--text);text-decoration-color:var(--edge);text-underline-offset:3px}a:hover{text-decoration-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}.container{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}.site-header{padding-block:12px}.site-header .container{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600;font-size:17px;text-decoration:none}.brand svg{display:block}.nav-toggle{display:none;min-height:44px;min-width:48px;padding:0 14px;background:var(--surface-2);border:2px solid var(--edge);border-radius:var(--radius-control);color:var(--text);font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer}.nav-toggle:hover{border-color:var(--text)}.nav-toggle:active{background:#17322B}.nav-toggle[aria-expanded=true]{background:var(--text);border-color:var(--text);color:var(--background)}.nav-links{display:flex;gap:26px}.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-size:15px;color:var(--muted);text-decoration:none}.nav-links a:hover,.nav-links a[aria-current=page]{color:var(--text)}.stage{background-color:rgba(20,40,35,.88);background-image:url(/images/a-bizarre-run-dust-band.png);background-size:cover;background-position:center 40%;background-blend-mode:multiply}.stage .container{padding-block:clamp(26px,4.4vw,52px)}.stage-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-group);align-items:end}.lede{font-size:17px;line-height:1.55;color:var(--muted);max-width:54ch}.jump-links{display:flex;flex-wrap:wrap;gap:18px;font-size:var(--step-small);margin-top:var(--space-related)}.jump-links a{color:var(--muted)}.stage-photo{margin:0;align-self:stretch}.stage-photo img{width:100%;height:100%;min-height:220px;max-height:340px;object-fit:cover;object-position:center;display:block;filter:brightness(.82)}.board{background:var(--surface);border-radius:var(--radius-board);padding:18px;margin-top:clamp(18px,3vw,28px)}.board-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}.search{flex:1 1 240px;min-width:0;height:46px;padding:0 14px;background:var(--surface-2);border:2px solid var(--edge);border-radius:var(--radius-control);color:var(--text);font-family:var(--font-body);font-size:16px}.search::placeholder{color:var(--muted)}.search:hover{border-color:var(--text)}.search:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}.filters{display:flex;flex-wrap:wrap;gap:6px}.filters button{min-height:40px;padding:0 14px;background:var(--surface-2);border:2px solid var(--edge);border-radius:var(--radius-control);color:var(--text);font-family:var(--font-body);font-size:14px;font-weight:500;cursor:pointer;transition:background-color .12s ease,color .12s ease,border-color .12s ease}.filters button:hover{border-color:var(--text);color:var(--accent)}.filters button:active{background:#17322B}.filters button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--background)}.btn-primary{min-height:48px;padding:0 22px;border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);font-family:var(--font-display);font-size:16px;font-weight:600;cursor:pointer;transition:background-color .12s ease,transform .12s ease}.btn-primary:hover{background:#FFC74A}.btn-primary:active{background:#D79E18;transform:translateY(1px)}.btn-primary[data-copied=true]{background:var(--working);color:#0B211A}.btn-primary:disabled,.btn-primary[aria-disabled=true]{background:#6E5A22;color:#E7E2D2;cursor:not-allowed}.status-strip{display:flex;gap:3px;margin:0 0 14px}.status-strip span{height:6px;flex:1 1 0;border-radius:2px;background:var(--surface-2)}.status-strip .is-working{background:var(--working)}.status-strip .is-expired{background:var(--expired)}.status-strip .is-unconfirmed{background:var(--unconfirmed)}.status-strip .is-dim{opacity:.28}.codes{width:100%;border-collapse:collapse;font-size:15px}.codes caption{text-align:left;font-size:var(--step-small);color:var(--muted);padding:0 0 10px}.codes th{font-family:var(--font-display);font-size:var(--step-small);font-weight:600;color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--line)}.codes td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.codes tbody tr[hidden]{display:none}.checkpoint{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);vertical-align:middle}.checkpoint--working{background:var(--working)}.checkpoint--expired{background:transparent;box-shadow:inset 0 0 0 2px var(--expired)}.checkpoint--unconfirmed{background:transparent;box-shadow:inset 0 0 0 2px var(--unconfirmed);opacity:.65}.status-word{font-size:14px}.status-word--working{color:var(--working)}.status-word--expired{color:var(--expired)}.status-word--unconfirmed{color:var(--unconfirmed)}.code-chip{display:inline-block;font-family:var(--font-body);font-weight:600;font-size:14px;letter-spacing:.02em;background:var(--surface-2);border:2px solid var(--edge);border-radius:8px;padding:5px 9px;color:var(--text)}.source-line{display:block;font-size:var(--step-small);color:var(--muted);max-width:34ch}.source-line a{color:var(--muted)}.btn-copy{min-height:40px;padding:0 12px;background:var(--surface-2);border:2px solid var(--edge);border-radius:var(--radius-control);color:var(--text);font-family:var(--font-body);font-size:14px;font-weight:600;cursor:pointer;transition:background-color .12s ease,color .12s ease,border-color .12s ease}.btn-copy:hover{border-color:var(--text);color:var(--accent)}.btn-copy:active{background:#17322B}.btn-copy[data-copied=true]{background:var(--working);border-color:var(--working);color:#0B211A}.btn-copy:disabled{opacity:.55;cursor:not-allowed}.empty-state{padding:22px 8px;color:var(--muted)}.empty-state button{margin-top:10px}.band{margin-top:var(--space-section)}.band img{width:100%;aspect-ratio:21/9;object-fit:cover;display:block}.figcaption,figcaption{margin-top:8px;font-size:var(--step-small);color:var(--muted)}.defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-group);margin-top:var(--space-group)}.defs h3{display:flex;align-items:center;gap:8px}.ledger{display:grid;grid-template-columns:220px minmax(0,1fr);gap:6px 20px;margin-top:var(--space-group)}.ledger dt{font-weight:600;font-size:14px;color:var(--text)}.ledger dd{margin:0 0 14px;color:var(--muted)}.watch{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-group);align-items:start}.entity-icon{width:96px;height:96px;object-fit:cover;border:2px solid var(--edge);border-radius:var(--radius-card);display:block}.faq dt{font-family:var(--font-display);font-size:17px;font-weight:600;margin-top:26px}.faq dd{margin:6px 0 0;color:var(--muted);max-width:var(--measure)}.site-footer{margin-top:var(--space-section);padding-block:28px 34px;background:#10211C}.site-footer .cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:var(--space-group)}.site-footer h2{font-size:var(--step-small);font-family:var(--font-body);font-weight:600;color:var(--muted);margin-bottom:8px}.site-footer a{display:inline-flex;align-items:center;min-height:36px;color:var(--text);text-decoration:none;font-size:15px}.site-footer a:hover{text-decoration:underline}.site-footer small{display:block;margin-top:22px;font-size:var(--step-small);color:var(--muted);max-width:80ch}.form-panel{background:var(--surface);border-radius:var(--radius-board);padding:20px}.field label{display:block;font-size:var(--step-small);color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:var(--surface-2);border:2px solid var(--edge);border-radius:var(--radius-control);color:var(--text);font-family:var(--font-body);font-size:16px;padding:12px 14px}.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}.field{max-width:560px;margin-bottom:14px}.retention{font-size:var(--step-small);color:var(--text);background:var(--surface-2);border-left:3px solid var(--accent);padding:10px 12px;margin:0 0 14px;max-width:560px}@media (max-width:900px){.nav-links{display:none}.nav-toggle{display:inline-flex}.site-header .nav-links[aria-expanded=true]{display:flex;position:absolute;left:16px;right:16px;top:56px;flex-direction:column;gap:0;background:var(--surface);border:2px solid var(--edge);border-radius:var(--radius-control);padding:8px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.35)}.site-header .nav-links[aria-expanded=true] a{min-height:44px;padding:0 12px}.stage-grid{grid-template-columns:1fr}.stage-photo{display:none}.site-header .container{position:relative}.site-footer .cols{grid-template-columns:1fr 1fr}.watch{grid-template-columns:1fr}}@media (max-width:700px){:root{--space-section:42px}.defs{grid-template-columns:1fr;gap:18px}.ledger{grid-template-columns:1fr}.ledger dd{margin:-4px 0 14px}.board{padding:14px;border-radius:var(--radius-card)}.filters{width:100%}.filters button{flex:1 1 auto;min-height:44px}.btn-primary{width:100%}.codes thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.codes,.codes tbody,.codes tr,.codes td{display:block;width:100%}.codes tr{padding:14px 0;border-bottom:1px solid var(--line)}.codes td{border:0;padding:3px 0}.codes td[data-label]:not(:empty)::before{content:attr(data-label) \" \";font-size:13px;color:var(--muted)}.code-chip{width:100%;text-align:center;padding:10px 9px;font-size:15px}.btn-copy{width:100%;min-height:44px;margin-top:6px}.band img{aspect-ratio:4/3}.site-footer .cols{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "codes-finder"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap"
+  "executableCapabilityIds": [
+    "codes-finder"
   ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;700&display=swap"],
   "ogImage": "/images/a-bizarre-run-masthead.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Codes & guides",
-      "links": [
-        {
-          "label": "Codes table",
-          "href": "/"
-        },
-        {
-          "label": "How to redeem",
-          "href": "/redeem/"
-        },
-        {
-          "label": "Why codes fail",
-          "href": "/why-codes-not-working/"
-        },
-        {
-          "label": "Items & rewards",
-          "href": "/items/"
-        }
-      ]
-    },
-    {
-      "title": "Following the game",
-      "links": [
-        {
-          "label": "Update log",
-          "href": "/updates/"
-        },
-        {
-          "label": "Discord",
-          "href": "/discord/"
-        }
-      ]
-    },
-    {
-      "title": "The site",
-      "links": [
-        {
-          "label": "About",
-          "href": "/about/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Codes Bizarre Run is an unofficial fan reference for A Bizarre Run and is not affiliated with Roblox or the game's developer. Every status comes from a dated, linked source and codes expire without notice; messages sent through the contact form are kept 90 days.",
-  "analyticsTags": {
-    "ga4": "G-MZEWYYRPGR"
+  {
+    "title": "The answer",
+    "links": [
+      {
+        "label": "Working codes",
+        "href": "/"
+      },
+      {
+        "label": "Redeem a code",
+        "href": "/redeem/"
+      },
+      {
+        "label": "Code not working",
+        "href": "/why-codes-not-working/"
+      },
+      {
+        "label": "Items and rewards",
+        "href": "/items/"
+      }
+    ]
+  },
+  {
+    "title": "Keep up",
+    "links": [
+      {
+        "label": "Update log",
+        "href": "/updates/"
+      },
+      {
+        "label": "Where codes drop",
+        "href": "/discord/"
+      }
+    ]
+  },
+  {
+    "title": "This site",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms/"
+      }
+    ]
   }
+],
+  "footerNote": "Codes Bizarre Run is an unofficial fan reference and is not affiliated with, sponsored or endorsed by Roblox or the makers of A Bizarre Run. Code statuses are checked against dated public sources and are not a guarantee."
 }

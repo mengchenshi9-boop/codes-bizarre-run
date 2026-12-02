@@ -4,16 +4,16 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
-import HomePage from "./HomePage";
-import ContactPage from "./ContactPage";
-import PrivacyPage from "./PrivacyPage";
-import TermsPage from "./TermsPage";
-import RedeemPage from "./RedeemPage";
-import WhyCodesPage from "./WhyCodesPage";
-import ItemsPage from "./ItemsPage";
-import UpdatesPage from "./UpdatesPage";
-import DiscordPage from "./DiscordPage";
-import AboutPage from "./AboutPage";
+import { HomePage } from "./HomePage";
+import { AboutPage } from "./AboutPage";
+import { ContactPage } from "./ContactPage";
+import { DiscordPage } from "./DiscordPage";
+import { ItemsPage } from "./ItemsPage";
+import { PrivacyPage } from "./PrivacyPage";
+import { RedeemPage } from "./RedeemPage";
+import { TermsPage } from "./TermsPage";
+import { UpdatesPage } from "./UpdatesPage";
+import { WhyPage } from "./WhyPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -27,14 +27,14 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
-  "/contact/": ContactPage,
-  "/privacy/": PrivacyPage,
-  "/terms/": TermsPage,
-  "/redeem/": RedeemPage,
-  "/why-codes-not-working/": WhyCodesPage,
-  "/items/": ItemsPage,
-  "/updates/": UpdatesPage,
-  "/discord/": DiscordPage,
   "/about/": AboutPage,
+  "/contact/": ContactPage,
+  "/discord/": DiscordPage,
+  "/items/": ItemsPage,
+  "/privacy/": PrivacyPage,
+  "/redeem/": RedeemPage,
+  "/terms/": TermsPage,
+  "/updates/": UpdatesPage,
+  "/why-codes-not-working/": WhyPage,
 };
 

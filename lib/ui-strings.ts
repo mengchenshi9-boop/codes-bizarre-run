@@ -12,6 +12,7 @@ export type UiStrings = {
   menuCloseLabel: string;
   brandTagline: string;
   headerAction: string;
+  tocLabel: string;
   searchLabel: string;
   searchPlaceholder: string;
   filtersLabel: string;
@@ -30,12 +31,21 @@ export type UiStrings = {
   copyAllLabel: string;
   copyAllAria: string;
   copyAllCopied: string;
+  copyShownLabel: string;
+  copyShownLabelOne: string;
+  copyNoneLabel: string;
+  copyShownAria: string;
+  copyShownCopied: string;
+  copyShownCopiedOne: string;
+  copyNothing: string;
   notWorking: string;
   reportTitle: string;
   statusWorking: string;
   statusExpired: string;
   statusUnconfirmed: string;
   rowShownAria: string;
+  closingLine: string;
+  closingCta: string;
   emptyTitle: string;
   emptyBody: string;
   emptyReset: string;
@@ -50,11 +60,17 @@ export type UiStrings = {
   emptyWorkingIntro: string;
   ledgerHeadSource: string;
   ledgerHeadClaim: string;
+  conflictCaption: string;
   galleryCaption: string;
   faqHeading: string;
   formTitle: string;
   formIntro: string;
   retention: string;
+  formReasonLabel: string;
+  formReasonCodes: string;
+  formReasonReward: string;
+  formReasonPrivacy: string;
+  formReasonOther: string;
   fieldName: string;
   fieldNameOptional: string;
   fieldEmail: string;
@@ -69,12 +85,13 @@ export type UiStrings = {
 };
 
 const en: UiStrings = {
-  skipLabel: "Skip to the codes table",
+  skipLabel: "Skip to content",
   navLabel: "Primary",
   menuLabel: "Menu",
   menuCloseLabel: "Close menu",
   brandTagline: "Working A Bizarre Run codes, checked against dated sources",
   headerAction: "Report a code",
+  tocLabel: "On this page",
   searchLabel: "Search codes",
   searchPlaceholder: "Search a code or reward, e.g. QOLUPD",
   filtersLabel: "Filter by status",
@@ -94,12 +111,22 @@ const en: UiStrings = {
   copyAllLabel: "Copy all {n} working codes",
   copyAllAria: "Copy all {n} working codes to the clipboard",
   copyAllCopied: "Copied all {n} working codes ✓",
+  copyShownLabel: "Copy {n} shown codes",
+  copyShownLabelOne: "Copy 1 shown code",
+  copyNoneLabel: "Nothing to copy here",
+  copyShownAria: "Copy the {n} codes shown in the table to the clipboard",
+  copyShownCopied: "Copied {n} shown codes ✓",
+  copyShownCopiedOne: "Copied 1 shown code ✓",
+  copyNothing: "Nothing to copy — no codes match this filter.",
   notWorking: "Not working?",
   reportTitle: "Report a code that failed",
   statusWorking: "Working",
   statusExpired: "Expired",
   statusUnconfirmed: "Unconfirmed",
   rowShownAria: "Showing {shown} of {total} rows",
+  closingLine:
+    "Codes can die overnight — the board is re-checked about every three days.",
+  closingCta: "Copy a code from the board",
   emptyTitle: "No codes match this filter",
   emptyBody: "Clear the search box or pick another status to see the full table.",
   emptyReset: "Show all codes",
@@ -110,6 +137,7 @@ const en: UiStrings = {
   jumpWhy: "Why codes fail",
   jumpUpdates: "Update log",
   watchUpdatesLink: "See what changed since the last check",
+  conflictCaption: "Each band is one list's own dated position — newest first.",
   watchDiscordLink: "Where new codes drop first",
   watchCaption:
     "New codes are announced in community channels first — the watch list below points you at where.",
@@ -123,6 +151,11 @@ const en: UiStrings = {
     "Tell the owner what you found: a new code, a code that stopped working, or a correction to a claim.",
   retention:
     "Messages are kept for 90 days, then deleted. Only the site's owner reads them.",
+  formReasonLabel: "What is this about?",
+  formReasonCodes: "A code that did not work",
+  formReasonReward: "A missing or wrong reward",
+  formReasonPrivacy: "A privacy request",
+  formReasonOther: "Anything else",
   fieldName: "Name",
   fieldNameOptional: " (optional)",
   fieldEmail: "Email",

@@ -64,7 +64,9 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [copiedRow, setCopiedRow] = useState<string | null>(null);
-  const [copiedAll, setCopiedAll] = useState(false);
+  const [copyState, setCopyState] = useState<
+    { kind: "all"; n: number } | { kind: "shown"; n: number } | { kind: "nothing" } | null
+  >(null);
   const [manualCopy, setManualCopy] = useState<string | null>(null);
   const startedRef = useRef(false);
   const chipRefs = useRef<Record<string, HTMLSpanElement | null>>({});
@@ -178,6 +180,13 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
     [table.rows],
   );
 
+  // The main action follows the current result: the codes shown when a search
+  // or status filter is active, all working codes when the full board is up.
+  const shownCodes = useMemo(() => rawRows.map((row) => row.cells[0]), [rawRows]);
+  const fullBoard = query.trim() === "" && statusFilter === "all";
+  const copyCodes = fullBoard ? workingCodes : shownCodes;
+  const copyN = copyCodes.length;
+
   const onCopyRow = useCallback(
     async (row: BoardRow) => {
       markStarted();
@@ -205,20 +214,33 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
 
   const onCopyAll = useCallback(async () => {
     markStarted();
-    if (await copyText(workingCodes.join("\n"))) {
-      setCopiedAll(true);
-      setManualCopy(null);
-      sendEvent("export", { codes: workingCodes.length });
-      timersRef.current.push(window.setTimeout(() => setCopiedAll(false), 1600));
+    if (copyCodes.length === 0) {
+      setCopyState({ kind: "nothing" });
       return;
     }
-    setManualCopy(workingCodes[0] ?? null);
-  }, [copyText, markStarted, workingCodes]);
+    if (await copyText(copyCodes.join("\n"))) {
+      setCopyState(
+        fullBoard
+          ? { kind: "all", n: workingCodes.length }
+          : { kind: "shown", n: copyCodes.length },
+      );
+      setManualCopy(null);
+      sendEvent("export", { codes: copyCodes.length });
+      return;
+    }
+    setManualCopy(copyCodes[0] ?? null);
+  }, [copyCodes, copyText, fullBoard, markStarted, workingCodes]);
 
   const resetFilters = useCallback(() => {
     setQuery("");
     setStatusFilter("all");
   }, []);
+
+  // A fresh query or filter is a new interaction: the terminal copy state
+  // (success or error) goes back to idle so a new press answers again.
+  useEffect(() => {
+    setCopyState(null);
+  }, [query, statusFilter]);
 
   const statusLabel = (status: BoardRow["status"]) =>
     status === "working"
@@ -238,11 +260,18 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
   ];
 
   return (
-    <section className="board-zone" aria-label={ui.boardLabel}>
-      <div className="board" data-capability="codes-finder" data-operation="dataset-query">
+    <section id="tool" className="board-zone" aria-label={ui.boardLabel}>
+      <div
+        className="board"
+        data-capability="codes-finder"
+        data-operation="dataset-query"
+        data-state={
+          copyState ? (copyState.kind === "nothing" ? "error" : "success") : "idle"
+        }
+      >
         <div className="board-head">
           <div className="search">
-            <label htmlFor="code-search">{ui.searchLabel}</label>
+            <label htmlFor="code-search" className="visually-hidden">{ui.searchLabel}</label>
             <input
               id="code-search"
               type="search"
@@ -258,17 +287,58 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
           <button
             type="button"
             className="btn-primary"
+            aria-disabled={copyN === 0 || undefined}
+            data-state={
+              copyState
+                ? copyState.kind === "nothing"
+                  ? "error"
+                  : "success"
+                : "idle"
+            }
             data-jtbd-action="run"
-            data-jtbd-done={copiedAll ? "true" : undefined}
-            data-copied={copiedAll || undefined}
-            aria-label={fill(ui.copyAllAria, { n: workingCodes.length })}
+            data-jtbd-done={
+              copyState && copyState.kind !== "nothing" ? "true" : undefined
+            }
+            data-copied={
+              copyState && copyState.kind !== "nothing" ? "true" : undefined
+            }
+            data-copy-error={copyState?.kind === "nothing" || undefined}
+            aria-label={
+              fullBoard
+                ? fill(ui.copyAllAria, { n: workingCodes.length })
+                : fill(ui.copyShownAria, { n: copyN })
+            }
             onClick={() => void onCopyAll()}
           >
-            {copiedAll
-              ? fill(ui.copyAllCopied, { n: workingCodes.length })
-              : fill(ui.copyAllLabel, { n: workingCodes.length })}
+            {copyN === 0
+              ? ui.copyNoneLabel
+              : fullBoard
+                ? fill(ui.copyAllLabel, { n: workingCodes.length })
+                : copyN === 1
+                  ? ui.copyShownLabelOne
+                  : fill(ui.copyShownLabel, { n: copyN })}
           </button>
         </div>
+        {copyState ? (
+          <p
+            className={
+              copyState.kind === "nothing"
+                ? "tool-output tool-output--error"
+                : "tool-output"
+            }
+            role="status"
+            aria-live="polite"
+            data-tool-output="true"
+          >
+            {copyState.kind === "nothing"
+              ? ui.copyNothing
+              : copyState.kind === "all"
+                ? fill(ui.copyAllCopied, { n: copyState.n })
+                : copyState.n === 1
+                  ? ui.copyShownCopiedOne
+                  : fill(ui.copyShownCopied, { n: copyState.n })}
+          </p>
+        ) : null}
         <div className="filters-row">
           <div className="filters" role="group" aria-label={ui.filtersLabel}>
             {filters.map(([value, label]) => (
@@ -286,10 +356,14 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
             ))}
           </div>
           <p className="status-strip" role="status">
-            <span>
-              {ui.statusStripPrefix} {rows.length} of {table.rows.length}
-            </span>
-            <span aria-hidden="true"> · </span>
+            {query !== "" || statusFilter !== "all" ? (
+              <>
+                <span>
+                  {ui.statusStripPrefix} {rows.length} of {table.rows.length}
+                </span>
+                <span aria-hidden="true">{" — "}</span>
+              </>
+            ) : null}
             <span>
               {ui.lastFullCheckLabel}{" "}
               <time dateTime={table.lastCheckedAt}>{lastChecked}</time>
@@ -298,9 +372,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
         </div>
         {isEmpty ? (
           <div className="empty-state">
-            <p className="empty-title">
-              {result.status === "empty" && result.message ? result.message : ui.emptyTitle}
-            </p>
+            <p className="empty-title">{ui.emptyTitle}</p>
             <p className="empty-body">{ui.emptyBody}</p>
             <button type="button" className="btn-quiet" onClick={resetFilters}>
               {ui.emptyReset}
@@ -315,7 +387,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
           </div>
         ) : (
           <table className="codes">
-            <caption>{table.caption}</caption>
+            <caption className="visually-hidden">{table.caption}</caption>
             <thead>
               <tr>
                 {ui.tableHead.map((head) => (
@@ -385,7 +457,6 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
             {ui.copyFailedHint}
           </p>
         ) : null}
-        <p className="board-foot">{ui.boardIntro}</p>
       </div>
     </section>
   );

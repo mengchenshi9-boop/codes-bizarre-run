@@ -1,11 +1,19 @@
 {
-  "title": "How to Redeem A Bizarre Run Codes (Step by Step)",
+  "title": "A Bizarre Run Redeem Codes: How to Redeem (Step by Step)",
   "description": "Redeem A Bizarre Run codes in under a minute: the three prerequisites to clear first, the exact in-game steps, and what to do when a code is refused.",
   "h1": "How to redeem A Bizarre Run codes",
   "heroText": "Three things to clear before the Codes button answers, then four steps inside the game. Written from the game's own interface labels, with each claim linked to its source.",
   "ctas": [
-    { "label": "Back to the working codes", "href": "/", "primary": true },
-    { "label": "Code refused? Why codes stop working", "href": "/why-codes-not-working/", "primary": false }
+    {
+      "label": "Back to the working codes",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Code refused? Why codes stop working",
+      "href": "/why-codes-not-working/",
+      "primary": false
+    }
   ],
   "sections": [
     {
@@ -53,7 +61,7 @@
     {
       "id": "when-a-code-is-refused",
       "title": "When the game refuses a code",
-      "body": "A refused code is one of three things, in this order: a casing slip in the entry box, a code this account already redeemed, or a code that expired since the table's last full check on November 27. [The troubleshooting page](/why-codes-not-working/) walks each cause and its fix, and the codes table itself is re-checked about every three days so a dead code does not sit there long.",
+      "body": "A refused code is one of three things, in this order: a casing slip in the entry box, a code this account already redeemed, or a code that expired since the table's last full check. [The troubleshooting page](/why-codes-not-working/) walks each cause and its fix, and the codes table itself is re-checked about every three days so a dead code does not sit there long.",
       "items": []
     },
     {
