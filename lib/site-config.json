@@ -1,6 +1,6 @@
 {
-  "title": "A Bizarre Run Codes — Working Codes Checked Nov 27",
-  "description": "Every A Bizarre Run code in one table: 7 working, 9 expired, each with its reward, status, source and last-checked date. Copy in one tap, free, no login.",
+  "title": "A Bizarre Run Codes — Working Codes Every Row Sourced",
+  "description": "Every A Bizarre Run code in one board: working, expired and unconfirmed rows, each dated and linked to the source that named it. Copy in one tap, free, no login.",
   "brandName": "Codes Bizarre Run",
   "domain": "codes-bizarre-run.shipsite-preview.dev",
   "language": "en",
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Codes Bizarre Run — Working Codes, Checked Nov 27",
-      "description": "Every working A Bizarre Run code as of November 27, 2026, each with its reward, status and source — plus how to redeem codes and why codes stop working.",
+      "title": "Codes Bizarre Run — Working A Bizarre Run Codes, Every Row Sourced",
+      "description": "Every A Bizarre Run code in one board: working, expired and unconfirmed rows, each dated and linked to the source that named it — plus how to redeem codes and why codes stop working.",
       "index": true,
       "canonical": "/",
       "navLabel": "Codes",

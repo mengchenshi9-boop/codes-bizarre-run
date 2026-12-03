@@ -40,6 +40,18 @@ type Props = {
 
 type StatusFilter = "all" | "working" | "expired" | "unconfirmed";
 
+/** How long the copy notice (success or failure) stays before stepping aside,
+ *  so a visitor who comes back never reads a stale count as fresh. */
+const FEEDBACK_RESET_MS = 6000;
+const FEEDBACK_RESET_ERROR_MS = 9000;
+
+/** One press, one visible answer: copied with the real count, refused with an
+ *  error, or nothing valid to copy. Never a leftover success from earlier. */
+type CopyFeedback =
+  | { kind: "success"; scope: "all" | "shown"; n: number }
+  | { kind: "failed"; n: number }
+  | { kind: "nothing" };
+
 function formatDate(iso: string): string {
   const date = new Date(`${iso}T00:00:00`);
   if (Number.isNaN(date.getTime())) return iso;
@@ -64,18 +76,35 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [copiedRow, setCopiedRow] = useState<string | null>(null);
-  const [copyState, setCopyState] = useState<
-    { kind: "all"; n: number } | { kind: "shown"; n: number } | { kind: "nothing" } | null
-  >(null);
+  const [copyState, setCopyState] = useState<CopyFeedback | null>(null);
   const [manualCopy, setManualCopy] = useState<string | null>(null);
   const startedRef = useRef(false);
   const chipRefs = useRef<Record<string, HTMLSpanElement | null>>({});
   const timersRef = useRef<number[]>([]);
+  const feedbackTimersRef = useRef<number[]>([]);
 
   useEffect(() => {
     const timers = timersRef.current;
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
+    const feedbackTimers = feedbackTimersRef.current;
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      feedbackTimers.forEach((timer) => window.clearTimeout(timer));
+    };
   }, []);
+
+  const clearFeedbackTimers = useCallback(() => {
+    for (const timer of feedbackTimersRef.current) window.clearTimeout(timer);
+    feedbackTimersRef.current = [];
+  }, []);
+
+  /** Success and failure alike answer one press and then auto-clear. */
+  const scheduleFeedbackReset = useCallback(
+    (ms: number) => {
+      clearFeedbackTimers();
+      feedbackTimersRef.current.push(window.setTimeout(() => setCopyState(null), ms));
+    },
+    [clearFeedbackTimers],
+  );
 
   const counts = useMemo(() => {
     const tally = { working: 0, expired: 0, unconfirmed: 0 };
@@ -214,22 +243,38 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
 
   const onCopyAll = useCallback(async () => {
     markStarted();
+    clearFeedbackTimers();
     if (copyCodes.length === 0) {
+      setManualCopy(null);
       setCopyState({ kind: "nothing" });
+      scheduleFeedbackReset(FEEDBACK_RESET_ERROR_MS);
       return;
     }
     if (await copyText(copyCodes.join("\n"))) {
+      setManualCopy(null);
       setCopyState(
         fullBoard
-          ? { kind: "all", n: workingCodes.length }
-          : { kind: "shown", n: copyCodes.length },
+          ? { kind: "success", scope: "all", n: workingCodes.length }
+          : { kind: "success", scope: "shown", n: copyCodes.length },
       );
-      setManualCopy(null);
+      scheduleFeedbackReset(FEEDBACK_RESET_MS);
       sendEvent("export", { codes: copyCodes.length });
       return;
     }
+    // The clipboard refused: say so where the last notice stood. A failed
+    // press never leaves an earlier success message standing over it.
     setManualCopy(copyCodes[0] ?? null);
-  }, [copyCodes, copyText, fullBoard, markStarted, workingCodes]);
+    setCopyState({ kind: "failed", n: copyCodes.length });
+    scheduleFeedbackReset(FEEDBACK_RESET_ERROR_MS);
+  }, [
+    clearFeedbackTimers,
+    copyCodes,
+    copyText,
+    fullBoard,
+    markStarted,
+    scheduleFeedbackReset,
+    workingCodes,
+  ]);
 
   const resetFilters = useCallback(() => {
     setQuery("");
@@ -240,7 +285,8 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
   // (success or error) goes back to idle so a new press answers again.
   useEffect(() => {
     setCopyState(null);
-  }, [query, statusFilter]);
+    clearFeedbackTimers();
+  }, [query, statusFilter, clearFeedbackTimers]);
 
   const statusLabel = (status: BoardRow["status"]) =>
     status === "working"
@@ -251,6 +297,12 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
 
   const lastChecked = formatDate(table.lastCheckedAt);
   const isEmpty = result.status !== "success" || rows.length === 0;
+  const boardState = !copyState
+    ? "idle"
+    : copyState.kind === "success"
+      ? "success"
+      : "error";
+  const copyError = copyState !== null && copyState.kind !== "success";
 
   const filters: [StatusFilter, string][] = [
     ["all", fill(ui.filterAll, { n: table.rows.length })],
@@ -265,9 +317,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
         className="board"
         data-capability="codes-finder"
         data-operation="dataset-query"
-        data-state={
-          copyState ? (copyState.kind === "nothing" ? "error" : "success") : "idle"
-        }
+        data-state={boardState}
       >
         <div className="board-head">
           <div className="search">
@@ -287,22 +337,12 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
           <button
             type="button"
             className="btn-primary"
-            aria-disabled={copyN === 0 || undefined}
-            data-state={
-              copyState
-                ? copyState.kind === "nothing"
-                  ? "error"
-                  : "success"
-                : "idle"
-            }
+            data-empty={copyN === 0 || undefined}
+            data-state={boardState}
             data-jtbd-action="run"
-            data-jtbd-done={
-              copyState && copyState.kind !== "nothing" ? "true" : undefined
-            }
-            data-copied={
-              copyState && copyState.kind !== "nothing" ? "true" : undefined
-            }
-            data-copy-error={copyState?.kind === "nothing" || undefined}
+            data-jtbd-done={copyState?.kind === "success" || undefined}
+            data-copied={copyState?.kind === "success" || undefined}
+            data-copy-error={copyError || undefined}
             aria-label={
               fullBoard
                 ? fill(ui.copyAllAria, { n: workingCodes.length })
@@ -322,21 +362,24 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
         {copyState ? (
           <p
             className={
-              copyState.kind === "nothing"
-                ? "tool-output tool-output--error"
-                : "tool-output"
+              copyState.kind === "success"
+                ? "tool-output"
+                : "tool-output tool-output--error"
             }
             role="status"
             aria-live="polite"
             data-tool-output="true"
+            data-copy-error={copyError || undefined}
           >
             {copyState.kind === "nothing"
               ? ui.copyNothing
-              : copyState.kind === "all"
-                ? fill(ui.copyAllCopied, { n: copyState.n })
-                : copyState.n === 1
-                  ? ui.copyShownCopiedOne
-                  : fill(ui.copyShownCopied, { n: copyState.n })}
+              : copyState.kind === "failed"
+                ? ui.copyAllFailed
+                : copyState.scope === "all"
+                  ? fill(ui.copyAllCopied, { n: copyState.n })
+                  : copyState.n === 1
+                    ? ui.copyShownCopiedOne
+                    : fill(ui.copyShownCopied, { n: copyState.n })}
           </p>
         ) : null}
         <div className="filters-row">

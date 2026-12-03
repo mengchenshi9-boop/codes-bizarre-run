@@ -1,6 +1,6 @@
 {
-  "title": "Codes Bizarre Run — Working Codes, Checked Nov 27",
-  "description": "Every working A Bizarre Run code as of November 27, 2026, each with its reward, status and source — plus how to redeem codes and why codes stop working.",
+  "title": "Codes Bizarre Run — Working A Bizarre Run Codes, Every Row Sourced",
+  "description": "Every A Bizarre Run code in one board: working, expired and unconfirmed rows, each dated and linked to the source that named it — plus how to redeem codes and why codes stop working.",
   "h1": "Codes Bizarre Run: every code that works right now",
   "heroText": "15 working, 1 expired, 1 unconfirmed right now. Reward, status and source on every row.",
   "ctas": [
@@ -308,7 +308,7 @@
     {
       "id": "how-we-decide",
       "title": "How each status is decided",
-      "body": "A row is only as good as its check. Every status on the board comes from a source, dated the day we read it.",
+      "body": "A row is only as good as its check. Every status on the board comes from a source, dated the day we read it. When two dated lists disagree, the newer list wins — the row keeps both claims linked so you can judge them yourself, and every check since November 9 sits in the update log.",
       "items": [
         {
           "title": "Working",
@@ -321,25 +321,6 @@
         {
           "title": "Unconfirmed",
           "body": "One source names it, no reward detail exists, and we have not seen a second claim. The row says so instead of guessing."
-        }
-      ]
-    },
-    {
-      "id": "when-sources-disagree",
-      "title": "When sources disagree",
-      "body": "The big code lists do not agree with each other right now, so every row carries its own dated claims instead of hiding them. Pocket Tactics' Nov 22 rewrite retires 300KLIKES, WIRED, D4C and 150KLIKES and no longer carries RELEASE, SHUTDOWNSORRY2, SHUTDOWNSORRY or SUPPLYPACKAGE, while Try Hard Guides' Nov 27 list keeps all eight as working. Each of those eight rows links both pages so you can judge it yourself, and the newer dated claim decides the status.",
-      "items": [
-        {
-          "title": "Try Hard Guides, Nov 27",
-          "body": "Lists 15 codes as working, including ones Pocket Tactics retired five days earlier."
-        },
-        {
-          "title": "Pocket Tactics, Nov 22",
-          "body": "Adds 10MINDELAY, QOLUPD, 350KLIKES and STAGE3FIX; retires 300KLIKES, WIRED, D4C and 150KLIKES."
-        },
-        {
-          "title": "Sportskeeda, Nov 9",
-          "body": "Recognizes only 100KLIKES as working: a code both newer lists have since dropped."
         }
       ]
     },
@@ -369,27 +350,23 @@
   "faq": [
     {
       "question": "How many A Bizarre Run codes work right now?",
-      "answer": "Fifteen right now: 100KINTERESTED, 350KLIKES, QOLUPD, 10MINDELAY, 200KLIKES, 250KLIKES, SCARYMONSTERS, 300KLIKES, WIRED, D4C, 150KLIKES, RELEASE, SHUTDOWNSORRY2, SHUTDOWNSORRY and SUPPLYPACKAGE. Every row links the source that lists it and shows when we last saw it there; the table above is re-checked on a 3-day target."
+      "answer": "However many the board at the top of this page marks Working — it is the live list, re-checked about every three days, with each row's source and date."
     },
     {
-      "question": "Why does this site say a code is expired when another site says it works?",
-      "answer": "Every status here is one named source's dated claim, not a consensus vote. Steps: open the disputed row, read both source links with their dates, then let the game settle it — try the code and treat the game's answer as final."
+      "question": "What do the codes give you?",
+      "answer": "Cash, Stand Arrows, Shiny Stand Arrows, Rokakaka Fruits and Spin Tickets. The rewards page explains what each item does and which dated codes granted it."
     },
     {
-      "question": "What do A Bizarre Run codes give you?",
-      "answer": "Mostly Cash, Stand Arrows (which summon a stand for the Battlegrounds mode), Rokakaka Fruits (which reset your stand so you can reroll) and occasional Shiny Arrows or Spin Tickets. The rewards page explains what each one does."
+      "question": "How do I redeem a code?",
+      "answer": "Launch the game, open the Codes button, type or paste the code, press Redeem. The redeem steps page walks through all four steps with the exact in-game labels."
     },
     {
-      "question": "Do I need an account to use this site?",
-      "answer": "No. Copy a code from the table, enter it in the game, done: no sign-up, no email, nothing to install. The site never asks for your Roblox credentials."
+      "question": "Why did a code stop working?",
+      "answer": "Codes retire when the developer replaces them or a milestone passes. The why-codes-not-working page covers the four usual causes, and the update log records every check since November 9."
     },
     {
-      "question": "Why did my code stop working?",
-      "answer": "Codes in A Bizarre Run expire without warning, often when a new update or like milestone lands. If a row here is marked working but failed for you, tell us through the contact form and we will re-test it. The why-codes-not-working page covers the usual error messages."
-    },
-    {
-      "question": "Is this the official A Bizarre Run site?",
-      "answer": "No. This is an unofficial fan reference run independently: we are not affiliated with the game's developer or Roblox. Every fact on the table is dated and linked to the source it came from."
+      "question": "Is this page official?",
+      "answer": "No — an independent, unofficial fan reference. Every status comes from a dated external source linked on its own row; the about page explains the method."
     }
   ],
   "schema": {
@@ -413,47 +390,39 @@
             "name": "How many A Bizarre Run codes work right now?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Fifteen right now: 100KINTERESTED, 350KLIKES, QOLUPD, 10MINDELAY, 200KLIKES, 250KLIKES, SCARYMONSTERS, 300KLIKES, WIRED, D4C, 150KLIKES, RELEASE, SHUTDOWNSORRY2, SHUTDOWNSORRY and SUPPLYPACKAGE."
+              "text": "However many the board at the top of this page marks Working — it is the live list, re-checked about every three days, with each row's source and date."
             }
           },
           {
             "@type": "Question",
-            "name": "Why does this site say a code is expired when another site says it works?",
+            "name": "What do the codes give you?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every status here is one named source's dated claim, not a consensus vote; open the disputed row, read both source links with their dates, and let the game's answer settle it."
+              "text": "Cash, Stand Arrows, Shiny Stand Arrows, Rokakaka Fruits and Spin Tickets. The rewards page explains what each item does and which dated codes granted it."
             }
           },
           {
             "@type": "Question",
-            "name": "What do A Bizarre Run codes give you?",
+            "name": "How do I redeem a code?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Mostly Cash, Stand Arrows, Rokakaka Fruits and occasional Shiny Arrows or Spin Tickets."
+              "text": "Launch the game, open the Codes button, type or paste the code, press Redeem. The redeem steps page walks through all four steps with the exact in-game labels."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need an account to use this site?",
+            "name": "Why did a code stop working?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No — copy a code from the table and enter it in the game. No sign-up, no credentials."
+              "text": "Codes retire when the developer replaces them or a milestone passes. The why-codes-not-working page covers the four usual causes, and the update log records every check since November 9."
             }
           },
           {
             "@type": "Question",
-            "name": "Why did my code stop working?",
+            "name": "Is this page official?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Codes expire without warning, often when an update or like milestone lands. Report failures through the contact form and we re-test the row."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is this the official A Bizarre Run site?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. This is an unofficial fan reference, not affiliated with the game's developer or Roblox."
+              "text": "No — an independent, unofficial fan reference. Every status comes from a dated external source linked on its own row; the about page explains the method."
             }
           }
         ]

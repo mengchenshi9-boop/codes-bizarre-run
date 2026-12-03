@@ -27,6 +27,7 @@ export type UiStrings = {
   copyRowAria: string;
   copied: string;
   copyFailed: string;
+  copyAllFailed: string;
   copyFailedHint: string;
   copyAllLabel: string;
   copyAllAria: string;
@@ -106,6 +107,8 @@ const en: UiStrings = {
   copyRowAria: "Copy code {code}",
   copied: "Copied ✓",
   copyFailed: "Press Ctrl+C",
+  copyAllFailed:
+    "Copy didn't go through — the browser refused the clipboard. Nothing was copied; tap a code chip, then press Ctrl+C (or ⌘C).",
   copyFailedHint:
     "Your browser refused the clipboard write. The code is selected in its chip; press Ctrl+C (or ⌘C) to copy it.",
   copyAllLabel: "Copy all {n} working codes",

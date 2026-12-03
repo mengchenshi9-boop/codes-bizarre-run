@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { imgDims } from "@/lib/image-dims";
-import { Fragment } from "react";
 import { CodeBoard } from "@/components/native/CodeBoard";
 import { InlineText } from "@/components/native/InlineText";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
@@ -15,6 +14,7 @@ const LINK_HINTS: [RegExp, string][] = [
   [/Discord page/, "/discord/"],
   [/update log/i, "/updates/"],
   [/redeem steps page/, "/redeem/"],
+  [/about page/, "/about/"],
 ];
 
 /** The approved copy carries plain sentences; the design draws the links
@@ -44,15 +44,25 @@ function HowBlock({ section }: { section: PageSection }) {
         <div className="how-grid">
           <div>
             <h2>{section.title}</h2>
-            <InlineText text={section.body} />
-            <div className="defs">
-              {section.items?.map((item) => (
-                <div key={item.title}>
-                  <h3>{item.title}</h3>
-                  <p><InlineText text={item.body} /></p>
-                </div>
-              ))}
-            </div>
+            <LinkedText text={section.body} />
+            <table className="status-table">
+              <thead>
+                <tr>
+                  <th scope="col">Status</th>
+                  <th scope="col">What the row shows</th>
+                </tr>
+              </thead>
+              <tbody>
+                {section.items?.map((item) => (
+                  <tr key={item.title}>
+                    <th scope="row">{item.title}</th>
+                    <td>
+                      <InlineText text={item.body} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
           <figure className="band">
             <img
@@ -65,27 +75,6 @@ function HowBlock({ section }: { section: PageSection }) {
             </figcaption>
           </figure>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function LedgerBlock({ section }: { section: PageSection }) {
-  return (
-    <section className="section" id={section.id}>
-      <div className="container">
-        <h2>{section.title}</h2>
-        <InlineText text={section.body} />
-        <dl className="ledger">
-          {section.items?.map((item) => (
-            <Fragment key={item.title}>
-              <dt>{item.title}</dt>
-              <dd>
-                <LinkedText text={item.body} />
-              </dd>
-            </Fragment>
-          ))}
-        </dl>
       </div>
     </section>
   );
@@ -241,9 +230,6 @@ export function HomePage({ route, content, config }: PageProps) {
           if (section.id === "how-we-decide") {
             return <HowBlock key={section.id} section={section} />;
           }
-          if (section.id === "when-sources-disagree") {
-            return <LedgerBlock key={section.id} section={section} />;
-          }
           if (section.id === "next-code-watch") {
             return <WatchBlock key={section.id} section={section} />;
           }
@@ -254,10 +240,25 @@ export function HomePage({ route, content, config }: PageProps) {
         <section className="section" id="back-to-board">
           <div className="container">
             <div className="closing-inner">
-              <p>{ui.closingLine}</p>
-              <a className="btn-primary" href="#tool">
-                {ui.closingCta}
-              </a>
+              <div className="closing-copy">
+                <p>{ui.closingLine}</p>
+                <a className="btn-primary" href="#tool">
+                  {ui.closingCta}
+                </a>
+              </div>
+              <figure className="closing-photo band">
+                <img
+                  src="/images/a-bizarre-run-gallery-6.png"
+                  alt="A flat desert landscape in A Bizarre Run stretching to distant mountains under an orange evening sky"
+                  loading="lazy"
+                  width={imgDims["/images/a-bizarre-run-gallery-6.png"]?.[0]}
+                  height={imgDims["/images/a-bizarre-run-gallery-6.png"]?.[1]}
+                />
+                <figcaption>
+                  A Bizarre Run world scene as published on Roblox, retrieved
+                  November 29, 2026.
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>
