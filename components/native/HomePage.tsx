@@ -38,31 +38,37 @@ function LinkedText({ text }: { text: string }) {
 }
 
 function HowBlock({ section }: { section: PageSection }) {
+  const dot = (title: string) => {
+    const t = title.toLowerCase();
+    if (t.includes("expired")) return "expired";
+    if (t.includes("unconfirmed")) return "unconfirmed";
+    return "working";
+  };
   return (
     <section className="section" id={section.id}>
       <div className="container">
         <div className="how-grid">
           <div>
             <h2>{section.title}</h2>
-            <LinkedText text={section.body} />
-            <table className="status-table">
-              <thead>
-                <tr>
-                  <th scope="col">Status</th>
-                  <th scope="col">What the row shows</th>
-                </tr>
-              </thead>
-              <tbody>
-                {section.items?.map((item) => (
-                  <tr key={item.title}>
-                    <th scope="row">{item.title}</th>
-                    <td>
-                      <InlineText text={item.body} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <p>
+              <LinkedText text={section.body} />
+            </p>
+            <dl className="defs-list">
+              {section.items?.map((item) => (
+                <div className="def-row" key={item.title}>
+                  <dt>
+                    <span
+                      className={`checkpoint checkpoint--${dot(item.title)}`}
+                      aria-hidden="true"
+                    />
+                    {item.title}
+                  </dt>
+                  <dd>
+                    <InlineText text={item.body} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
           <figure className="band">
             <img
@@ -70,8 +76,11 @@ function HowBlock({ section }: { section: PageSection }) {
               alt="The A Bizarre Run game icon as published on Roblox"
               loading="lazy" width={imgDims["/images/a-bizarre-run-game-icon.png"]?.[0]} height={imgDims["/images/a-bizarre-run-game-icon.png"]?.[1]} />
             <figcaption>
-              The A Bizarre Run game icon as published on Roblox, retrieved
-              November 29, 2026.
+              The A Bizarre Run game icon —{" "}
+              <a href="https://www.roblox.com/games/108055619068945/A-Bizarre-Run">
+                Roblox
+              </a>
+              , retrieved November 29, 2026.
             </figcaption>
           </figure>
         </div>
@@ -82,30 +91,31 @@ function HowBlock({ section }: { section: PageSection }) {
 
 function DisagreementBlock({ section }: { section: PageSection }) {
   return (
-    <section className="section" id={section.id}>
+    <section className="section conflict" id={section.id}>
       <div className="container">
         <h2>{section.title}</h2>
         <p>
           <LinkedText text={section.body} />
         </p>
-        <table className="status-table">
-          <thead>
-            <tr>
-              <th scope="col">Dated source</th>
-              <th scope="col">What it claims</th>
-            </tr>
-          </thead>
-          <tbody>
-            {section.items?.map((item) => (
-              <tr key={item.title}>
-                <th scope="row">{item.title}</th>
-                <td>
-                  <InlineText text={item.body} />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="ledger-stack">
+          {section.items?.map((item) => (
+            <div className="ledger-row" key={item.title}>
+              <p className="ledger-who">{item.title}</p>
+              <p className="ledger-claim">
+                <InlineText text={item.body} />
+              </p>
+            </div>
+          ))}
+        </div>
+        <figure className="conflict-figure band">
+          <img
+            src="/images/a-bizarre-run-thumbnail-2.png"
+            alt="High-angle view of a tiled A Bizarre Run stage maze with green, red and blue floor patterns"
+            loading="lazy"
+            width={imgDims["/images/a-bizarre-run-thumbnail-2.png"]?.[0]}
+            height={imgDims["/images/a-bizarre-run-thumbnail-2.png"]?.[1]}
+          />
+        </figure>
       </div>
     </section>
   );
@@ -120,7 +130,9 @@ function WatchBlock({ section }: { section: PageSection }) {
         <div className="watch-grid">
           <div>
             <h2>{section.title}</h2>
-            <InlineText text={section.body} />
+            <p>
+              <InlineText text={section.body} />
+            </p>
             {item ? (
               <div className="watch-item">
                 <img
@@ -128,6 +140,8 @@ function WatchBlock({ section }: { section: PageSection }) {
                   src="/images/a-bizarre-run-gallery-4.png"
                   alt="A hand holding a smartphone with a lit screen in a dark room"
                   loading="lazy"
+                  width={imgDims["/images/a-bizarre-run-gallery-4.png"]?.[0]}
+                  height={imgDims["/images/a-bizarre-run-gallery-4.png"]?.[1]}
                 />
                 <p>
                   <strong>{item.title}</strong> <LinkedText text={item.body} />
@@ -154,6 +168,8 @@ function WatchBlock({ section }: { section: PageSection }) {
                 src="/images/a-bizarre-run-gallery-5.png"
                 alt="Horse legs and hooves kicking up dirt on a race track"
                 loading="lazy"
+                width={imgDims["/images/a-bizarre-run-gallery-5.png"]?.[0]}
+                height={imgDims["/images/a-bizarre-run-gallery-5.png"]?.[1]}
               />
             )}
           </figure>
@@ -174,16 +190,16 @@ function FaqBlock({
     <section className="section" id={section.id}>
       <div className="container">
         <h2>{section.title}</h2>
-        <dl className="faq">
+        <div className="faq-list">
           {faq.map((qa) => (
-            <div className="faq-item" key={qa.question}>
-              <dt>{qa.question}</dt>
-              <dd>
+            <details key={qa.question}>
+              <summary>{qa.question}</summary>
+              <p>
                 <LinkedText text={qa.answer} />
-              </dd>
-            </div>
+              </p>
+            </details>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   );
@@ -213,6 +229,8 @@ export function HomePage({ route, content, config }: PageProps) {
                 <img
                   src="/images/a-bizarre-run-masthead.png"
                   alt="Hands holding a smartphone in a dark room, its glowing screen lighting them"
+                  width={imgDims["/images/a-bizarre-run-masthead.png"]?.[0]}
+                  height={imgDims["/images/a-bizarre-run-masthead.png"]?.[1]}
                 />
               </figure>
             </div>
@@ -239,19 +257,30 @@ export function HomePage({ route, content, config }: PageProps) {
                   discordHref="/discord/"
                 />
                 <div className="board-note">
-                  <h2>{boardSection.title}</h2>
-                  <p>
-                    <LinkedText text={boardSection.body} />
-                  </p>
-                  {quietCtas.length > 0 ? (
-                    <div className="cta-row">
-                      {quietCtas.map((cta) => (
-                        <Link key={cta.href} href={cta.href}>
-                          {cta.label}
-                        </Link>
-                      ))}
-                    </div>
-                  ) : null}
+                  <div className="board-note-copy">
+                    <h2>{boardSection.title}</h2>
+                    <p>
+                      <LinkedText text={boardSection.body} />
+                    </p>
+                    {quietCtas.length > 0 ? (
+                      <div className="cta-row">
+                        {quietCtas.map((cta) => (
+                          <Link key={cta.href} href={cta.href}>
+                            {cta.label}
+                          </Link>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                  <figure className="band board-note-figure">
+                    <img
+                      src="/images/a-bizarre-run-gallery-6.png"
+                      alt="A flat desert landscape in A Bizarre Run stretching to distant mountains under an orange evening sky"
+                      loading="lazy"
+                      width={imgDims["/images/a-bizarre-run-gallery-6.png"]?.[0]}
+                      height={imgDims["/images/a-bizarre-run-gallery-6.png"]?.[1]}
+                    />
+                  </figure>
                 </div>
               </>
             ) : null}
@@ -273,26 +302,11 @@ export function HomePage({ route, content, config }: PageProps) {
         })}
         <section className="section" id="back-to-board">
           <div className="container">
-            <div className="closing-inner">
-              <div className="closing-copy">
-                <p>{ui.closingLine}</p>
-                <a className="btn-primary" href="#tool">
-                  {ui.closingCta}
-                </a>
-              </div>
-              <figure className="closing-photo band">
-                <img
-                  src="/images/a-bizarre-run-gallery-6.png"
-                  alt="A flat desert landscape in A Bizarre Run stretching to distant mountains under an orange evening sky"
-                  loading="lazy"
-                  width={imgDims["/images/a-bizarre-run-gallery-6.png"]?.[0]}
-                  height={imgDims["/images/a-bizarre-run-gallery-6.png"]?.[1]}
-                />
-                <figcaption>
-                  A Bizarre Run world scene as published on Roblox, retrieved
-                  November 29, 2026.
-                </figcaption>
-              </figure>
+            <div className="closing-copy">
+              <p>{ui.closingLine}</p>
+              <a className="btn-primary" href="#working-codes">
+                {ui.closingCta}
+              </a>
             </div>
           </div>
         </section>

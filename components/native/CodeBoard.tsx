@@ -48,7 +48,8 @@ const FEEDBACK_RESET_ERROR_MS = 9000;
 /** One press, one visible answer: copied with the real count, refused with an
  *  error, or nothing valid to copy. Never a leftover success from earlier. */
 type CopyFeedback =
-  | { kind: "success"; scope: "all" | "shown"; n: number }
+  | { kind: "success"; scope: "all" | "shown"; n: number; again?: boolean }
+  | { kind: "empty"; scope: "all" | "shown"; n: number }
   | { kind: "failed"; n: number }
   | { kind: "nothing" };
 
@@ -82,6 +83,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
   const chipRefs = useRef<Record<string, HTMLSpanElement | null>>({});
   const timersRef = useRef<number[]>([]);
   const feedbackTimersRef = useRef<number[]>([]);
+  const lastSuccessAtRef = useRef(0);
 
   useEffect(() => {
     const timers = timersRef.current;
@@ -252,10 +254,19 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
     }
     if (await copyText(copyCodes.join("\n"))) {
       setManualCopy(null);
+      // An empty search box is its own state: the copy still happened, but
+      // the visitor sees that no query narrowed or widened the set.
+      const emptySearch = query.trim() === "";
+      const again = Date.now() - lastSuccessAtRef.current < 12000;
+      lastSuccessAtRef.current = Date.now();
       setCopyState(
-        fullBoard
-          ? { kind: "success", scope: "all", n: workingCodes.length }
-          : { kind: "success", scope: "shown", n: copyCodes.length },
+        emptySearch
+          ? fullBoard
+            ? { kind: "empty", scope: "all", n: workingCodes.length }
+            : { kind: "empty", scope: "shown", n: copyCodes.length }
+          : fullBoard
+            ? { kind: "success", scope: "all", n: workingCodes.length, again }
+            : { kind: "success", scope: "shown", n: copyCodes.length, again },
       );
       scheduleFeedbackReset(FEEDBACK_RESET_MS);
       sendEvent("export", { codes: copyCodes.length });
@@ -272,6 +283,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
     copyText,
     fullBoard,
     markStarted,
+    query,
     scheduleFeedbackReset,
     workingCodes,
   ]);
@@ -301,8 +313,12 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
     ? "idle"
     : copyState.kind === "success"
       ? "success"
-      : "error";
-  const copyError = copyState !== null && copyState.kind !== "success";
+      : copyState.kind === "empty"
+        ? "empty"
+        : "error";
+  const copyError =
+    copyState !== null &&
+    (copyState.kind === "failed" || copyState.kind === "nothing");
 
   const filters: [StatusFilter, string][] = [
     ["all", fill(ui.filterAll, { n: table.rows.length })],
@@ -364,22 +380,37 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
             className={
               copyState.kind === "success"
                 ? "tool-output"
-                : "tool-output tool-output--error"
+                : copyState.kind === "empty"
+                  ? "tool-output tool-output--empty"
+                  : "tool-output tool-output--error"
             }
             role="status"
             aria-live="polite"
             data-tool-output="true"
             data-copy-error={copyError || undefined}
+            data-copy-empty={copyState.kind === "empty" || undefined}
           >
             {copyState.kind === "nothing"
               ? ui.copyNothing
               : copyState.kind === "failed"
                 ? ui.copyAllFailed
-                : copyState.scope === "all"
-                  ? fill(ui.copyAllCopied, { n: copyState.n })
-                  : copyState.n === 1
-                    ? ui.copyShownCopiedOne
-                    : fill(ui.copyShownCopied, { n: copyState.n })}
+                : copyState.kind === "empty"
+                  ? copyState.scope === "all"
+                    ? fill(ui.copyEmptyAll, { n: copyState.n })
+                    : copyState.n === 1
+                      ? ui.copyEmptyOne
+                      : fill(ui.copyEmptyShown, { n: copyState.n })
+                  : copyState.scope === "all"
+                    ? copyState.again
+                      ? fill(ui.copyAllCopiedAgain, { n: copyState.n })
+                      : fill(ui.copyAllCopied, { n: copyState.n })
+                    : copyState.n === 1
+                      ? copyState.again
+                        ? ui.copyShownCopiedOneAgain
+                        : ui.copyShownCopiedOne
+                      : copyState.again
+                        ? fill(ui.copyShownCopiedAgain, { n: copyState.n })
+                        : fill(ui.copyShownCopied, { n: copyState.n })}
           </p>
         ) : null}
         <div className="filters-row">
@@ -429,6 +460,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
             ) : null}
           </div>
         ) : (
+          <div className="table-scroll">
           <table className="codes">
             <caption className="visually-hidden">{table.caption}</caption>
             <thead>
@@ -471,6 +503,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
                       <span className="source-note">
                         <InlineText text={row.cells[3]} />
                       </span>
+                      {" · "}
                       <time className="source-date" dateTime={row.observedAt}>
                         {formatDate(row.observedAt)}
                       </time>
@@ -494,6 +527,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
               })}
             </tbody>
           </table>
+          </div>
         )}
         {manualCopy ? (
           <p className="copy-fallback" role="alert">

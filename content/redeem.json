@@ -1,5 +1,5 @@
 {
-  "title": "A Bizarre Run Redeem Codes: How to Redeem (Step by Step)",
+  "title": "How to Redeem A Bizarre Run Codes (Step by Step)",
   "description": "Redeem A Bizarre Run codes in under a minute: the three prerequisites to clear first, the exact in-game steps, and what to do when a code is refused.",
   "h1": "How to redeem A Bizarre Run codes",
   "heroText": "Three things to clear before the Codes button answers, then four steps inside the game. Written from the game's own interface labels, with each claim linked to its source.",
@@ -42,7 +42,13 @@
       "steps": [
         {
           "title": "Launch A Bizarre Run in Roblox",
-          "body": "Open the game's page ([A Bizarre Run on Roblox](https://www.roblox.com/games/108055619068945/A-Bizarre-Run)) and press play. The game opens into the lobby."
+          "body": "Open the game's page ([A Bizarre Run on Roblox](https://www.roblox.com/games/108055619068945/A-Bizarre-Run)) and press play. The game opens into the lobby.",
+          "image": {
+            "src": "/images/a-bizarre-run-game-frame.png",
+            "alt": "The A Bizarre Run game page on Roblox, ready to launch into the lobby",
+            "credit": "A Bizarre Run's public game page on Roblox, retrieved November 27, 2026",
+            "sourceUrl": "https://www.roblox.com/games/108055619068945/A-Bizarre-Run"
+          }
         },
         {
           "title": "Find the Codes button at the bottom of the screen",

@@ -32,12 +32,18 @@ export type UiStrings = {
   copyAllLabel: string;
   copyAllAria: string;
   copyAllCopied: string;
+  copyAllCopiedAgain: string;
   copyShownLabel: string;
   copyShownLabelOne: string;
   copyNoneLabel: string;
   copyShownAria: string;
   copyShownCopied: string;
   copyShownCopiedOne: string;
+  copyShownCopiedOneAgain: string;
+  copyShownCopiedAgain: string;
+  copyEmptyAll: string;
+  copyEmptyShown: string;
+  copyEmptyOne: string;
   copyNothing: string;
   notWorking: string;
   reportTitle: string;
@@ -114,12 +120,18 @@ const en: UiStrings = {
   copyAllLabel: "Copy all {n} working codes",
   copyAllAria: "Copy all {n} working codes to the clipboard",
   copyAllCopied: "Copied all {n} working codes ✓",
+  copyAllCopiedAgain: "Copied all {n} working codes again ✓",
   copyShownLabel: "Copy {n} shown codes",
   copyShownLabelOne: "Copy 1 shown code",
   copyNoneLabel: "Nothing to copy here",
   copyShownAria: "Copy the {n} codes shown in the table to the clipboard",
   copyShownCopied: "Copied {n} shown codes ✓",
   copyShownCopiedOne: "Copied 1 shown code ✓",
+  copyShownCopiedOneAgain: "Copied 1 shown code again ✓",
+  copyShownCopiedAgain: "Copied {n} shown codes again ✓",
+  copyEmptyAll: "The search box is empty — copied all {n} working codes ✓",
+  copyEmptyShown: "The search box is empty — copied all {n} shown codes ✓",
+  copyEmptyOne: "The search box is empty — copied the 1 shown code ✓",
   copyNothing: "Nothing to copy — no codes match this filter.",
   notWorking: "Not working?",
   reportTitle: "Report a code that failed",
@@ -128,7 +140,7 @@ const en: UiStrings = {
   statusUnconfirmed: "Unconfirmed",
   rowShownAria: "Showing {shown} of {total} rows",
   closingLine:
-    "Codes can die overnight — the board is re-checked about every three days.",
+    "Codes can die overnight — Codes Bizarre Run re-checks the board about every three days.",
   closingCta: "Copy a code from the board",
   emptyTitle: "No codes match this filter",
   emptyBody: "Clear the search box or pick another status to see the full table.",

@@ -754,8 +754,15 @@ main .copy-error {
 
 @media (hover: hover) {
   main .board .btn-primary:hover {
-    filter: brightness(1.12);
+    background: #c98707;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    transform: translateY(-1px);
   }
+}
+
+main .board .btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
 main .board .btn-primary:focus-visible {
@@ -773,4 +780,160 @@ main .board .btn-primary:focus-visible {
 main .board {
   border: 2px solid var(--edge);
   border-radius: var(--radius-board);
+}
+
+/* ===== Pass 14 — repair round: 320px guard, visible hover, one measure,
+   ===== ledger band, board-note anchor, closing as text + CTA.           ===== */
+
+/* Any remaining status table can never push the page past the screen:
+   fixed layout, cells wrap (the recipe's nowrap dies here). */
+main .status-table {
+  table-layout: fixed;
+  width: 100%;
+  max-width: 100%;
+}
+main .status-table thead th:first-child,
+main .status-table tbody th {
+  width: 38%;
+  white-space: normal;
+}
+main .status-table th,
+main .status-table td {
+  overflow-wrap: anywhere;
+}
+
+/* The main action answers the pointer plainly: darker amber, lift, shadow. */
+main .board .btn-primary {
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+@media (hover: hover) {
+  main .board .btn-primary:hover {
+    background: #c88a14;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 16px rgba(240, 180, 41, 0.4);
+    filter: none;
+  }
+  main .board .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+}
+
+/* How-we-decide: the dot list sits a group under its lede */
+main .how-grid .defs-list {
+  margin-top: var(--space-group);
+}
+
+/* When-sources-disagree: the dated-claims band — a distinct layout between
+   the dot list above it and the accordion below it */
+main section.section.conflict {
+  background: var(--surface);
+  padding-block: 44px;
+  margin-top: var(--space-section);
+}
+main .conflict-figure img {
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+/* Board note: copy and quiet links left, the world still right — an eye
+   anchor in the screen right under the board */
+main .board-note {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+  gap: var(--space-group);
+  align-items: center;
+  margin-top: var(--space-group);
+}
+main .board-note-copy {
+  min-width: 0;
+}
+main .board-note-copy h2 {
+  margin: 0;
+}
+main .board-note-copy p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+main .board-note-figure {
+  margin: 0;
+}
+main .board-note-figure img {
+  border-radius: var(--radius-card);
+}
+@media (max-width: 700px) {
+  main .board-note {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main .board-note-figure img {
+    max-height: 150px;
+    object-fit: cover;
+  }
+}
+
+/* Closing: one line and the way back to the board */
+main .closing-copy {
+  display: grid;
+  gap: 12px;
+  max-width: min(var(--measure), 100%);
+}
+main .closing-copy p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* The closing band's two tracks sit on the same column line as the stage's. */
+@media (min-width: 901px) {
+  main .closing-copy {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 24px;
+    align-items: center;
+    max-width: 100%;
+  }
+  main .closing-copy p {
+    max-width: min(var(--measure), 100%);
+  }
+}
+main .closing-copy .btn-primary {
+  justify-self: stretch;
+  width: 100%;
+  text-align: center;
+}
+
+/* Titles break between phrases; reading text avoids a lone last word */
+main h1,
+main h2,
+main h3,
+main .lede {
+  text-wrap: balance;
+}
+main p,
+main li,
+main dd,
+main summary {
+  text-wrap: pretty;
+}
+
+/* Guides share the reading measure for their list blocks */
+main .steps,
+main .prep-panel,
+main .cause-list,
+main .source-list,
+main .callout,
+main .toc-list {
+  max-width: min(var(--measure), 100%);
+}
+
+/* ===== Pass 15 — repair round: the wide table scrolls in its own wrapper,
+   ===== never the page; anchors land below the sticky header. ===== */
+main .table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+main section[id] {
+  scroll-margin-top: 96px;
 }
