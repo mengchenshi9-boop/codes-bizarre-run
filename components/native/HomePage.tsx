@@ -80,6 +80,37 @@ function HowBlock({ section }: { section: PageSection }) {
   );
 }
 
+function DisagreementBlock({ section }: { section: PageSection }) {
+  return (
+    <section className="section" id={section.id}>
+      <div className="container">
+        <h2>{section.title}</h2>
+        <p>
+          <LinkedText text={section.body} />
+        </p>
+        <table className="status-table">
+          <thead>
+            <tr>
+              <th scope="col">Dated source</th>
+              <th scope="col">What it claims</th>
+            </tr>
+          </thead>
+          <tbody>
+            {section.items?.map((item) => (
+              <tr key={item.title}>
+                <th scope="row">{item.title}</th>
+                <td>
+                  <InlineText text={item.body} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 function WatchBlock({ section }: { section: PageSection }) {
   const item = section.items?.[0];
   const image = section.image;
@@ -229,6 +260,9 @@ export function HomePage({ route, content, config }: PageProps) {
         {below.map((section) => {
           if (section.id === "how-we-decide") {
             return <HowBlock key={section.id} section={section} />;
+          }
+          if (section.id === "when-sources-disagree") {
+            return <DisagreementBlock key={section.id} section={section} />;
           }
           if (section.id === "next-code-watch") {
             return <WatchBlock key={section.id} section={section} />;

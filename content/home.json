@@ -325,6 +325,25 @@
       ]
     },
     {
+      "id": "when-sources-disagree",
+      "title": "When sources disagree",
+      "body": "The big code lists do not agree with each other right now, so every row carries its own dated claims instead of hiding them. Pocket Tactics' Nov 22 rewrite retires 300KLIKES, WIRED, D4C and 150KLIKES and no longer carries RELEASE, SHUTDOWNSORRY2, SHUTDOWNSORRY or SUPPLYPACKAGE, while Try Hard Guides' Nov 27 list keeps all eight as working. Each of those eight rows links both pages so you can judge it yourself, and the newer dated claim decides the status.",
+      "items": [
+        {
+          "title": "Try Hard Guides, Nov 27",
+          "body": "Lists 15 codes as working, including ones Pocket Tactics retired five days earlier."
+        },
+        {
+          "title": "Pocket Tactics, Nov 22",
+          "body": "Adds 10MINDELAY, QOLUPD, 350KLIKES and STAGE3FIX; retires 300KLIKES, WIRED, D4C and 150KLIKES."
+        },
+        {
+          "title": "Sportskeeda, Nov 9",
+          "body": "Recognizes only 100KLIKES as working: a code both newer lists have since dropped."
+        }
+      ]
+    },
+    {
       "id": "next-code-watch",
       "title": "The next new code",
       "body": "The game's own listing promises \"400K LIKES FOR A NEW CODE!\" and its last update landed November 23, so a fresh code is likely close. When it drops, this table changes first and the update log records the date.",
