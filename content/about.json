@@ -1,8 +1,8 @@
 {
-  "title": "About Codes Bizarre Run",
-  "description": "Who runs Codes Bizarre Run and how the code table is checked: sources, conflict rules, the three-day recheck target, and how to report a bad code.",
-  "h1": "About Codes Bizarre Run",
-  "heroText": "An independent, unofficial fan reference for A Bizarre Run codes: what the site does, how the table is checked, and what it deliberately does not do.",
+  "title": "About Codes Bizarre Run — An A Bizarre Run Codes Site",
+  "description": "Codes Bizarre Run is an independent A Bizarre Run codes site: how the code table is checked, which dated sources it watches, and how to report a bad code.",
+  "h1": "About This A Bizarre Run Codes Site",
+  "heroText": "An independent, unofficial A Bizarre Run codes site: what it does, how the code table is checked, and what it deliberately does not do.",
   "ctas": [
     {
       "label": "See the working codes",
@@ -18,9 +18,7 @@
   "sections": [
     {
       "id": "what-this-site-is",
-      "title": "What this site is",
-      "body": "Codes Bizarre Run is an independent, unofficial fan reference for A Bizarre Run codes — not affiliated with the developer Current or with Roblox. It does one job: keep a table of every code the dated sources agree on, mark each row Working, Expired or Unconfirmed, and show where each claim came from.",
-      "items": []
+      "body": "Codes Bizarre Run is an independent, unofficial A Bizarre Run codes site — not affiliated with the developer Current or with Roblox. It does one job: keep a table of every code the dated sources agree on, mark each row Working, Expired or Unconfirmed, and show where each claim came from."
     },
     {
       "id": "how-the-table-is-checked",

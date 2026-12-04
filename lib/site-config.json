@@ -271,8 +271,8 @@
     {
       "path": "/about/",
       "contentKey": "about",
-      "title": "About Codes Bizarre Run",
-      "description": "Who runs Codes Bizarre Run and how the code table is checked: sources, conflict rules, the three-day recheck target, and how to report a bad code.",
+      "title": "About Codes Bizarre Run — An A Bizarre Run Codes Site",
+      "description": "Codes Bizarre Run is an independent A Bizarre Run codes site: how the code table is checked, which dated sources it watches, and how to report a bad code.",
       "index": true,
       "canonical": "/about/",
       "navLabel": "About",
@@ -294,7 +294,7 @@
       "copyContractRef": "copy:1fabf80d3047135b1c26e13ccd0c6445d4ab96e13e308822c26fd0e5c0530107",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-01"
+      "lastModified": "2026-12-04"
     }
   ],
   "nav": [
@@ -1390,6 +1390,7 @@
     }
   ],
   "footerNote": "Codes Bizarre Run is an unofficial fan reference and is not affiliated with, sponsored or endorsed by Roblox or the makers of A Bizarre Run. Code statuses are checked against dated public sources and are not a guarantee.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-MZEWYYRPGR"
   }
