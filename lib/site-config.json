@@ -131,7 +131,7 @@
     {
       "path": "/redeem/",
       "contentKey": "redeem",
-      "title": "How to Redeem A Bizarre Run Codes (Step by Step)",
+      "title": "A Bizarre Run Redeem Codes: How to Redeem, Step by Step",
       "description": "Redeem A Bizarre Run codes in under a minute: the three prerequisites to clear first, the exact in-game steps, and what to do when a code is refused.",
       "index": true,
       "canonical": "/redeem/",
@@ -215,7 +215,7 @@
     {
       "path": "/updates/",
       "contentKey": "updates",
-      "title": "A Bizarre Run Codes Update Log",
+      "title": "A Bizarre Run Update Log: Every Code Change, Dated & Sourced",
       "description": "Every A Bizarre Run codes check and code change since November 9, 2026, dated and linked to its source. The table is re-checked about every three days.",
       "index": true,
       "canonical": "/updates/",
