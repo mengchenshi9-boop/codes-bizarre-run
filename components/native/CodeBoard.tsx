@@ -265,7 +265,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
     clearFeedbackTimers();
     if (copyCodes.length === 0) {
       setManualCopy(null);
-      setCopyState({ kind: "nothing" });
+      setCopyState({ kind: "empty", scope: "shown", n: 0 });
       scheduleFeedbackReset(FEEDBACK_RESET_ERROR_MS);
       return;
     }
