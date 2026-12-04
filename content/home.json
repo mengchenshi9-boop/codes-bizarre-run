@@ -376,6 +376,10 @@
       "answer": "Launch the game, open the Codes button, type or paste the code, press Redeem. The redeem steps page walks through all four steps with the exact in-game labels."
     },
     {
+      "question": "Why can't I find the Codes button?",
+      "answer": "Three things have to clear before the Codes button answers: finish the tutorial races, run your first three matches so the second stage unlocks, then scroll to the bottom of the lobby on a small phone, where the button sits below the fold. The redeem steps page lists all three with what each walkthrough assumes."
+    },
+    {
       "question": "Why did a code stop working?",
       "answer": "Codes retire when the developer replaces them or a milestone passes. The why-codes-not-working page covers the four usual causes, and the update log records every check since November 9."
     },
