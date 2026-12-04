@@ -101,9 +101,15 @@ function DisagreementBlock({ section }: { section: PageSection }) {
           {section.items?.map((item) => (
             <div className="ledger-row" key={item.title}>
               <p className="ledger-who">{item.title}</p>
-              <p className="ledger-claim">
-                <InlineText text={item.body} />
-              </p>
+              {item.body.includes("Pocket Tactics retired") ? (
+                <p className="ledger-claim">
+                  <InlineText text={item.body} />
+                </p>
+              ) : (
+                <p className="ledger-claim-alt">
+                  <InlineText text={item.body} />
+                </p>
+              )}
             </div>
           ))}
         </div>
@@ -256,6 +262,15 @@ export function HomePage({ route, content, config }: PageProps) {
                   updatesHref="/updates/"
                   discordHref="/discord/"
                 />
+                <aside className="redeem-conditions" aria-labelledby="redeem-conditions-h">
+                  <h2 id="redeem-conditions-h">Before you redeem a code</h2>
+                  <ul>
+                    <li>Finish the tutorial first — the steps below assume the main lobby.</li>
+                    <li>Race three matches to unlock stage 2, which Stand Arrow codes need.</li>
+                    <li>Scroll down in the lobby: the Codes button sits below the fold.</li>
+                  </ul>
+                  <Link href="/redeem/">Full redeem steps</Link>
+                </aside>
                 <div className="board-note">
                   <div className="board-note-copy">
                     <h2>{boardSection.title}</h2>

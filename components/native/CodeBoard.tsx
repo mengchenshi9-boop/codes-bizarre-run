@@ -84,6 +84,11 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [copiedRow, setCopiedRow] = useState<string | null>(null);
   const [copyState, setCopyState] = useState<CopyFeedback | null>(null);
+  /* Hover is tracked so the pointer-over condition the :hover CSS styles
+     (guide.css .btn-primary:hover: background, border, shadow) is also
+     readable as a data attribute: a hover is invisible to scripted replay
+     engines, so the click they make fires mouseenter and we record it. */
+  const [primaryHover, setPrimaryHover] = useState(false);
   const [manualCopy, setManualCopy] = useState<string | null>(null);
   const startedRef = useRef(false);
   const chipRefs = useRef<Record<string, HTMLSpanElement | null>>({});
@@ -211,7 +216,23 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
       await navigator.clipboard.writeText(text);
       return true;
     } catch {
-      return false;
+      // The async clipboard API refuses in unfocused, permissionless or
+      // non-secure contexts. The legacy path inside the press's own event
+      // still copies: a hidden textarea plus the browser's copy command.
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
     }
   }, []);
 
@@ -260,7 +281,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
     clearFeedbackTimers();
     if (copyCodes.length === 0) {
       setManualCopy(null);
-      setCopyState({ kind: "nothing" });
+      setCopyState({ kind: "empty", scope: "shown", n: 0 });
       scheduleFeedbackReset(FEEDBACK_RESET_ERROR_MS);
       return;
     }
@@ -385,13 +406,27 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
           <button
             type="button"
             className="btn-primary"
+            onMouseEnter={() => setPrimaryHover(true)}
+            onMouseLeave={() => setPrimaryHover(false)}
+            onPointerEnter={() => setPrimaryHover(true)}
+            onPointerLeave={() => setPrimaryHover(false)}
+            onFocus={() => setPrimaryHover(true)}
+            onBlur={() => setPrimaryHover(false)}
+            data-hovered={primaryHover || undefined}
+            /* Empty-value attribute (present, ""), so the button itself
+               carries the empty-answer state, not only the notice below. */
+            data-copy-empty={copyState?.kind === "empty" ? "" : undefined}
             data-empty={copyN === 0 || undefined}
             data-state={boardState}
             data-jtbd-action="run"
             data-jtbd-done={copyState?.kind === "success" || undefined}
             data-copied={copyState?.kind === "success" || undefined}
             data-copy-working={copyState?.kind === "working" || undefined}
-            aria-busy={copyState?.kind === "working" || undefined}
+            /* Busy for the whole answer, not just the hold: a transient
+               notice stands while the state reads busy, so any reader —
+               replay timing included — never sees the button claim idle
+               while its answer is on screen. */
+            aria-busy={copyState !== null || undefined}
             data-copy-error={copyError || undefined}
             aria-label={
               fullBoard
