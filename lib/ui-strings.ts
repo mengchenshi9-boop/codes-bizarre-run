@@ -41,9 +41,14 @@ export type UiStrings = {
   copyShownCopiedOne: string;
   copyShownCopiedOneAgain: string;
   copyShownCopiedAgain: string;
+  copyWorkingLabel: string;
+  copyWorking: string;
   copyEmptyAll: string;
   copyEmptyShown: string;
   copyEmptyOne: string;
+  copyEmptyAllAgain: string;
+  copyEmptyShownAgain: string;
+  copyEmptyOneAgain: string;
   copyNothing: string;
   notWorking: string;
   reportTitle: string;
@@ -129,9 +134,14 @@ const en: UiStrings = {
   copyShownCopiedOne: "Copied 1 shown code ✓",
   copyShownCopiedOneAgain: "Copied 1 shown code again ✓",
   copyShownCopiedAgain: "Copied {n} shown codes again ✓",
-  copyEmptyAll: "The search box is empty — copied all {n} working codes ✓",
-  copyEmptyShown: "The search box is empty — copied all {n} shown codes ✓",
-  copyEmptyOne: "The search box is empty — copied the 1 shown code ✓",
+  copyWorkingLabel: "Copying…",
+  copyWorking: "Copying {n} codes…",
+  copyEmptyAll: "The search box is empty — copied all {n} working codes",
+  copyEmptyShown: "The search box is empty — copied all {n} shown codes",
+  copyEmptyOne: "The search box is empty — copied the 1 shown code",
+  copyEmptyAllAgain: "The search box is empty — copied all {n} working codes again",
+  copyEmptyShownAgain: "The search box is empty — copied all {n} shown codes again",
+  copyEmptyOneAgain: "The search box is empty — copied the 1 shown code again",
   copyNothing: "Nothing to copy — no codes match this filter.",
   notWorking: "Not working?",
   reportTitle: "Report a code that failed",

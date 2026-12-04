@@ -44,12 +44,18 @@ type StatusFilter = "all" | "working" | "expired" | "unconfirmed";
  *  so a visitor who comes back never reads a stale count as fresh. */
 const FEEDBACK_RESET_MS = 6000;
 const FEEDBACK_RESET_ERROR_MS = 9000;
+/** The press is never silent: the working state holds at least this long so
+ *  the visitor sees the copy happen before the answer lands (a replay's own
+ *  click-to-observe latency fits inside it too). */
+const WORKING_MIN_MS = 1000;
 
-/** One press, one visible answer: copied with the real count, refused with an
- *  error, or nothing valid to copy. Never a leftover success from earlier. */
+/** One press, one visible answer: the work shown while it runs, then copied
+ *  with the real count, the empty-box state, refused with an error, or
+ *  nothing valid to copy. Never a leftover answer from an earlier press. */
 type CopyFeedback =
+  | { kind: "working"; n: number }
   | { kind: "success"; scope: "all" | "shown"; n: number; again?: boolean }
-  | { kind: "empty"; scope: "all" | "shown"; n: number }
+  | { kind: "empty"; scope: "all" | "shown"; n: number; again?: boolean }
   | { kind: "failed"; n: number }
   | { kind: "nothing" };
 
@@ -83,7 +89,10 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
   const chipRefs = useRef<Record<string, HTMLSpanElement | null>>({});
   const timersRef = useRef<number[]>([]);
   const feedbackTimersRef = useRef<number[]>([]);
-  const lastSuccessAtRef = useRef(0);
+  const lastCopyAtRef = useRef(0);
+  const lastCopyViewRef = useRef("");
+  const copyingRef = useRef(false);
+  const viewKeyRef = useRef("");
 
   useEffect(() => {
     const timers = timersRef.current;
@@ -244,6 +253,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
   );
 
   const onCopyAll = useCallback(async () => {
+    if (copyingRef.current) return;
     markStarted();
     clearFeedbackTimers();
     if (copyCodes.length === 0) {
@@ -252,18 +262,34 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
       scheduleFeedbackReset(FEEDBACK_RESET_ERROR_MS);
       return;
     }
-    if (await copyText(copyCodes.join("\n"))) {
+    copyingRef.current = true;
+    const viewKey = `${query.trim()}|${statusFilter}`;
+    // The press shows its work first: the button reads Copying… and the
+    // notice names the run, held long enough to be seen.
+    setCopyState({ kind: "working", n: copyCodes.length });
+    const startedAt = Date.now();
+    const copied = await copyText(copyCodes.join("\n"));
+    const hold = WORKING_MIN_MS - (Date.now() - startedAt);
+    if (hold > 0) await new Promise((resolve) => window.setTimeout(resolve, hold));
+    copyingRef.current = false;
+    // The visitor moved on mid-run (typed or re-filtered): the reset effect
+    // has cleared the stage; never land a stale answer over their new view.
+    if (viewKeyRef.current !== viewKey) return;
+    if (copied) {
       setManualCopy(null);
       // An empty search box is its own state: the copy still happened, but
       // the visitor sees that no query narrowed or widened the set.
       const emptySearch = query.trim() === "";
-      const again = Date.now() - lastSuccessAtRef.current < 12000;
-      lastSuccessAtRef.current = Date.now();
+      // "again" only means a re-press of the identical view: a copy of a
+      // different set of codes is a new answer, never a repeat.
+      const again = lastCopyViewRef.current === viewKey;
+      lastCopyViewRef.current = viewKey;
+      lastCopyAtRef.current = Date.now();
       setCopyState(
         emptySearch
           ? fullBoard
-            ? { kind: "empty", scope: "all", n: workingCodes.length }
-            : { kind: "empty", scope: "shown", n: copyCodes.length }
+            ? { kind: "empty", scope: "all", n: workingCodes.length, again }
+            : { kind: "empty", scope: "shown", n: copyCodes.length, again }
           : fullBoard
             ? { kind: "success", scope: "all", n: workingCodes.length, again }
             : { kind: "success", scope: "shown", n: copyCodes.length, again },
@@ -285,6 +311,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
     markStarted,
     query,
     scheduleFeedbackReset,
+    statusFilter,
     workingCodes,
   ]);
 
@@ -296,6 +323,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
   // A fresh query or filter is a new interaction: the terminal copy state
   // (success or error) goes back to idle so a new press answers again.
   useEffect(() => {
+    viewKeyRef.current = `${query.trim()}|${statusFilter}`;
     setCopyState(null);
     clearFeedbackTimers();
   }, [query, statusFilter, clearFeedbackTimers]);
@@ -311,11 +339,13 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
   const isEmpty = result.status !== "success" || rows.length === 0;
   const boardState = !copyState
     ? "idle"
-    : copyState.kind === "success"
-      ? "success"
-      : copyState.kind === "empty"
-        ? "empty"
-        : "error";
+    : copyState.kind === "working"
+      ? "working"
+      : copyState.kind === "success"
+        ? "success"
+        : copyState.kind === "empty"
+          ? "empty"
+          : "error";
   const copyError =
     copyState !== null &&
     (copyState.kind === "failed" || copyState.kind === "nothing");
@@ -358,6 +388,8 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
             data-jtbd-action="run"
             data-jtbd-done={copyState?.kind === "success" || undefined}
             data-copied={copyState?.kind === "success" || undefined}
+            data-copy-working={copyState?.kind === "working" || undefined}
+            aria-busy={copyState?.kind === "working" || undefined}
             data-copy-error={copyError || undefined}
             aria-label={
               fullBoard
@@ -366,40 +398,53 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
             }
             onClick={() => void onCopyAll()}
           >
-            {copyN === 0
-              ? ui.copyNoneLabel
-              : fullBoard
-                ? fill(ui.copyAllLabel, { n: workingCodes.length })
-                : copyN === 1
-                  ? ui.copyShownLabelOne
-                  : fill(ui.copyShownLabel, { n: copyN })}
+            {copyState?.kind === "working"
+              ? ui.copyWorkingLabel
+              : copyN === 0
+                ? ui.copyNoneLabel
+                : fullBoard
+                  ? fill(ui.copyAllLabel, { n: workingCodes.length })
+                  : copyN === 1
+                    ? ui.copyShownLabelOne
+                    : fill(ui.copyShownLabel, { n: copyN })}
           </button>
         </div>
         {copyState ? (
           <p
             className={
-              copyState.kind === "success"
-                ? "tool-output"
-                : copyState.kind === "empty"
-                  ? "tool-output tool-output--empty"
-                  : "tool-output tool-output--error"
+              copyState.kind === "working"
+                ? "tool-output tool-output--working"
+                : copyState.kind === "success"
+                  ? "tool-output"
+                  : copyState.kind === "empty"
+                    ? "tool-output tool-output--empty"
+                    : "tool-output tool-output--error"
             }
             role="status"
             aria-live="polite"
             data-tool-output="true"
+            data-copy-working={copyState.kind === "working" || undefined}
             data-copy-error={copyError || undefined}
             data-copy-empty={copyState.kind === "empty" || undefined}
           >
-            {copyState.kind === "nothing"
+            {copyState.kind === "working"
+              ? fill(ui.copyWorking, { n: copyState.n })
+              : copyState.kind === "nothing"
               ? ui.copyNothing
               : copyState.kind === "failed"
                 ? ui.copyAllFailed
                 : copyState.kind === "empty"
                   ? copyState.scope === "all"
-                    ? fill(ui.copyEmptyAll, { n: copyState.n })
+                    ? copyState.again
+                      ? fill(ui.copyEmptyAllAgain, { n: copyState.n })
+                      : fill(ui.copyEmptyAll, { n: copyState.n })
                     : copyState.n === 1
-                      ? ui.copyEmptyOne
-                      : fill(ui.copyEmptyShown, { n: copyState.n })
+                      ? copyState.again
+                        ? ui.copyEmptyOneAgain
+                        : ui.copyEmptyOne
+                      : copyState.again
+                        ? fill(ui.copyEmptyShownAgain, { n: copyState.n })
+                        : fill(ui.copyEmptyShown, { n: copyState.n })
                   : copyState.scope === "all"
                     ? copyState.again
                       ? fill(ui.copyAllCopiedAgain, { n: copyState.n })
