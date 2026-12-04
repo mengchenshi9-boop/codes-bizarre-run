@@ -327,7 +327,7 @@
     {
       "id": "when-sources-disagree",
       "title": "When sources disagree",
-      "body": "The big code lists do not agree with each other right now, so every row carries its own dated claims instead of hiding them. Pocket Tactics' Nov 22 rewrite retires 300KLIKES, WIRED, D4C and 150KLIKES and no longer carries RELEASE, SHUTDOWNSORRY2, SHUTDOWNSORRY or SUPPLYPACKAGE, while Try Hard Guides' Nov 27 list keeps all eight as working. Each of those eight rows links both pages so you can judge it yourself, and the newer dated claim decides the status.",
+      "body": "The big code lists do not agree with each other right now, so every row carries its own dated claims instead of hiding them. When two sources disagree, the newer dated claim decides the status, and each disputed row links both pages so you can judge it yourself. Why codes get retired, and what to do when one fails, is on the [why codes stop working](/why-codes-not-working/) page.",
       "items": [
         {
           "title": "Try Hard Guides, Nov 27",
