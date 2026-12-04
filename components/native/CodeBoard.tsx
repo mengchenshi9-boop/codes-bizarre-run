@@ -235,7 +235,9 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
         setCopiedRow(code);
         setManualCopy(null);
         sendEvent("export", { codes: 1 });
-        timersRef.current.push(window.setTimeout(() => setCopiedRow(null), 1200));
+        // Held long enough that a visitor who glances away still reads the
+        // "Copied ✓" answer (owner orq_r1qwa7xk1s: feedback must persist).
+        timersRef.current.push(window.setTimeout(() => setCopiedRow(null), 2200));
         return;
       }
       const node = chipRefs.current[code];
@@ -400,13 +402,19 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
           >
             {copyState?.kind === "working"
               ? ui.copyWorkingLabel
-              : copyN === 0
-                ? ui.copyNoneLabel
-                : fullBoard
-                  ? fill(ui.copyAllLabel, { n: workingCodes.length })
-                  : copyN === 1
-                    ? ui.copyShownLabelOne
-                    : fill(ui.copyShownLabel, { n: copyN })}
+              : copyState?.kind === "success"
+                ? fullBoard
+                  ? fill(ui.copyAllCopied, { n: copyState.n })
+                  : copyState.n === 1
+                    ? ui.copyShownCopiedOne
+                    : fill(ui.copyShownCopied, { n: copyState.n })
+                : copyN === 0
+                  ? ui.copyNoneLabel
+                  : fullBoard
+                    ? fill(ui.copyAllLabel, { n: workingCodes.length })
+                    : copyN === 1
+                      ? ui.copyShownLabelOne
+                      : fill(ui.copyShownLabel, { n: copyN })}
           </button>
         </div>
         {copyState ? (
