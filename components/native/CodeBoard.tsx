@@ -216,7 +216,23 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
       await navigator.clipboard.writeText(text);
       return true;
     } catch {
-      return false;
+      // The async clipboard API refuses in unfocused, permissionless or
+      // non-secure contexts. The legacy path inside the press's own event
+      // still copies: a hidden textarea plus the browser's copy command.
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
     }
   }, []);
 

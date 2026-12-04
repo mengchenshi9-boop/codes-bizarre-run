@@ -867,6 +867,31 @@ main .conflict-figure img {
   border-radius: var(--radius-card);
 }
 
+/* Owner orq_r1946kdf17 follow-on: the three redemption prerequisites, visible
+   beside/under the first screen, before the board-note eye anchor. */
+main .redeem-conditions {
+  margin-top: var(--space-group);
+  padding: 14px 18px;
+  border: 1px solid var(--edge, #5c8b7c);
+  border-radius: var(--radius-card, 10px);
+  background: var(--surface, #1c3a33);
+}
+main .redeem-conditions h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+main .redeem-conditions ul {
+  margin: 8px 0 8px;
+  padding-left: 20px;
+  color: var(--muted, #b9c6bf);
+}
+main .redeem-conditions li + li {
+  margin-top: 4px;
+}
+main .redeem-conditions a {
+  color: var(--accent, #f0b429);
+}
+
 /* Board note: copy and quiet links left, the world still right — an eye
    anchor in the screen right under the board */
 main .board-note {

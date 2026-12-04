@@ -47,7 +47,9 @@ export function ItemsPage({ route, content, config }: PageProps) {
             className={section.items?.length ? "reading-block reading-block--wide" : "reading-block"}
           >
             <h2>{section.title}</h2>
-            <InlineText text={section.body} />
+            <p>
+              <InlineText text={section.body} />
+            </p>
             {section.items?.length ? <Cards items={section.items} /> : null}
           </section>
         ))}

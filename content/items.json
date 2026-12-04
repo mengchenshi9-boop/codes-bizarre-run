@@ -23,15 +23,15 @@
       "items": [
         {
           "title": "Cash",
-          "body": "The in-game currency; it buys horses in the shop (the wiki's horses guide prices the starter ones at 2,000). Codes: 10MINDELAY granted 2,000 Cash and still works as of Nov 27; D4C grants Cash alongside its fruit and arrows (working, Nov 27); RELEASE grants Cash — 15,000 on the wiki's Nov 21 check, the only amount any source prices it at; 300KLIKES carried 7,000 on the same check."
+          "body": "The shop currency. 10MINDELAY granted 2,000 (working, Nov 27); QOLUPD paid the same amount when it landed Nov 22; STAGE3FIX added more after the stage-2 fix. What a balance buys: the starter horse, Spin Tickets and arena re-entries."
         },
         {
           "title": "Stand Arrows",
-          "body": "Summons a stand for the Battlegrounds mode. Codes: 100KINTERESTED granted 2, alongside 2 Rokakaka Fruits (working, Nov 27); 350KLIKES granted 2 the same way (working, Nov 22); 250KLIKES granted 2 (working, Nov 27); WIRED granted 2; Pocket Tactics retired it on Nov 22 and Try Hard Guides' Nov 27 list has it working again. The wiki also credits SCARYMONSTERS with 2 — Try Hard Guides' list does not itemise that row, so the table carries the fallback wording."
+          "body": "The rarer arrow variant. 300KLIKES granted 1 (working, Nov 27); WIRED granted one per the wiki's Nov 21 check. Where WIRED stands today is kept current on its home-board row, so take the code from there."
         },
         {
           "title": "Shiny Stand Arrow",
-          "body": "The rarer arrow variant. QOLUPD granted 1 (working, Nov 22); 300KLIKES granted 1; WIRED granted one per the wiki's Nov 21 check. Where WIRED stands today is kept current on its home-board row, so take the code from there."
+          "body": "The rarer arrow variant. 300KLIKES granted 1 (working, Nov 27); WIRED granted one per the wiki's Nov 21 check. Where WIRED stands today is kept current on its home-board row, so take the code from there."
         },
         {
           "title": "Rokakaka Fruits",
@@ -52,7 +52,7 @@
     {
       "id": "where-this-comes-from",
       "title": "Where this comes from",
-      "body": "Reward descriptions come from the same dated sources as the code table.",
+      "body": "Reward descriptions come from the same dated sources as the code table. Confirming a claim yourself: QOLUPD granted 2,000 Cash — enough for the shop's starter horse — and the Cash counter next to the shop button shows the grant the moment a code lands.",
       "items": [
         {
           "title": "Try Hard Guides, Nov 27, 2026",
@@ -60,7 +60,7 @@
         },
         {
           "title": "Pocket Tactics, Nov 22, 2026",
-          "body": "The list rewrite that added the QOLUPD and 350KLIKES rewards. [pockettactics.com/a-bizarre-run](https://www.pockettactics.com/a-bizarre-run)"
+          "body": "The list rewrite that added four codes in one pass, 10MINDELAY and STAGE3FIX among them. [pockettactics.com/a-bizarre-run](https://www.pockettactics.com/a-bizarre-run)"
         },
         {
           "title": "A Bizarre Run Wiki; checked Nov 21, 2026",
