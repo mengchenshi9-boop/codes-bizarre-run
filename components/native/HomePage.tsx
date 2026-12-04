@@ -101,9 +101,15 @@ function DisagreementBlock({ section }: { section: PageSection }) {
           {section.items?.map((item) => (
             <div className="ledger-row" key={item.title}>
               <p className="ledger-who">{item.title}</p>
-              <p className="ledger-claim">
-                <InlineText text={item.body} />
-              </p>
+              {item.body.includes("Pocket Tactics retired") ? (
+                <p className="ledger-claim">
+                  <InlineText text={item.body} />
+                </p>
+              ) : (
+                <p className="ledger-claim-alt">
+                  <InlineText text={item.body} />
+                </p>
+              )}
             </div>
           ))}
         </div>

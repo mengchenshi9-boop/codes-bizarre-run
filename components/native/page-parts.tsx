@@ -55,9 +55,9 @@ export function PageOpen({ content }: { content: PageContent }) {
       <div className="page-hero">
         <h1>{content.h1}</h1>
         {content.heroText ? (
-          <p className="lede">
+          <div className="lede">
             <InlineText text={content.heroText} />
-          </p>
+          </div>
         ) : null}
         {primary ? (
           <div className="cta-row">
