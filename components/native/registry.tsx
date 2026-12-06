@@ -14,6 +14,7 @@ import { RedeemPage } from "./RedeemPage";
 import { TermsPage } from "./TermsPage";
 import { UpdatesPage } from "./UpdatesPage";
 import { WhyPage } from "./WhyPage";
+import { CodesSitePage } from "./CodesSitePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -36,5 +37,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/updates/": UpdatesPage,
   "/why-codes-not-working/": WhyPage,
+  "/a-bizarre-run-codes-site/": CodesSitePage,
 };
 

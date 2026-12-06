@@ -47,42 +47,35 @@ function HowBlock({ section }: { section: PageSection }) {
   return (
     <section className="section" id={section.id}>
       <div className="container">
-        <div className="how-grid">
-          <div>
-            <h2>{section.title}</h2>
+        <div className="how-copy">
+          <h2>{section.title}</h2>
             <p>
               <LinkedText text={section.body} />
             </p>
-            <dl className="defs-list">
-              {section.items?.map((item) => (
-                <div className="def-row" key={item.title}>
-                  <dt>
-                    <span
-                      className={`checkpoint checkpoint--${dot(item.title)}`}
-                      aria-hidden="true"
-                    />
-                    {item.title}
-                  </dt>
-                  <dd>
-                    <InlineText text={item.body} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <figure className="band">
-            <img
-              src="/images/a-bizarre-run-game-icon.png"
-              alt="The A Bizarre Run game icon as published on Roblox"
-              loading="lazy" width={imgDims["/images/a-bizarre-run-game-icon.png"]?.[0]} height={imgDims["/images/a-bizarre-run-game-icon.png"]?.[1]} />
-            <figcaption>
-              The A Bizarre Run game icon —{" "}
-              <a href="https://www.roblox.com/games/108055619068945/A-Bizarre-Run">
-                Roblox
-              </a>
-              , retrieved November 29, 2026.
-            </figcaption>
-          </figure>
+            <table className="rules-table">
+              <thead>
+                <tr>
+                  <th scope="col">Status</th>
+                  <th scope="col">How we mark it</th>
+                </tr>
+              </thead>
+              <tbody>
+                {section.items?.map((item) => (
+                  <tr key={item.title}>
+                    <th scope="row">
+                      <span
+                        className={`checkpoint checkpoint--${dot(item.title)}`}
+                        aria-hidden="true"
+                      />
+                      {item.title}
+                    </th>
+                    <td>
+                      <InlineText text={item.body} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
         </div>
       </div>
     </section>
@@ -93,10 +86,21 @@ function DisagreementBlock({ section }: { section: PageSection }) {
   return (
     <section className="section conflict" id={section.id}>
       <div className="container">
-        <h2>{section.title}</h2>
-        <p>
-          <LinkedText text={section.body} />
-        </p>
+        <div className="section-head">
+          <h2>{section.title}</h2>
+          <p>
+            <LinkedText text={section.body} />
+          </p>
+        </div>
+        <figure className="conflict-figure band">
+          <img
+            src="/images/a-bizarre-run-thumbnail-2.png"
+            alt="High-angle view of a tiled A Bizarre Run stage maze with green, red and blue floor patterns"
+            loading="lazy"
+            width={imgDims["/images/a-bizarre-run-thumbnail-2.png"]?.[0]}
+            height={imgDims["/images/a-bizarre-run-thumbnail-2.png"]?.[1]}
+          />
+        </figure>
         <div className="ledger-stack">
           {section.items?.map((item) => (
             <div className="ledger-row" key={item.title}>
@@ -113,15 +117,6 @@ function DisagreementBlock({ section }: { section: PageSection }) {
             </div>
           ))}
         </div>
-        <figure className="conflict-figure band">
-          <img
-            src="/images/a-bizarre-run-thumbnail-2.png"
-            alt="High-angle view of a tiled A Bizarre Run stage maze with green, red and blue floor patterns"
-            loading="lazy"
-            width={imgDims["/images/a-bizarre-run-thumbnail-2.png"]?.[0]}
-            height={imgDims["/images/a-bizarre-run-thumbnail-2.png"]?.[1]}
-          />
-        </figure>
       </div>
     </section>
   );
@@ -205,16 +200,29 @@ function FaqBlock({
   return (
     <section className="section" id={section.id}>
       <div className="container">
-        <h2>{section.title}</h2>
-        <div className="faq-list">
-          {faq.map((qa) => (
-            <details key={qa.question}>
-              <summary>{qa.question}</summary>
-              <p>
-                <LinkedText text={qa.answer} />
-              </p>
-            </details>
-          ))}
+        <div className="section-head">
+          <h2>{section.title}</h2>
+        </div>
+        <div className="faq-grid">
+          <div className="faq-list">
+            {faq.map((qa) => (
+              <details key={qa.question}>
+                <summary>{qa.question}</summary>
+                <p>
+                  <LinkedText text={qa.answer} />
+                </p>
+              </details>
+            ))}
+          </div>
+          <figure className="faq-figure">
+            <img
+              src="/images/a-bizarre-run-gallery-5.png"
+              alt="Horse legs and hooves kicking up dirt on a race track in A Bizarre Run"
+              loading="lazy"
+              width={imgDims["/images/a-bizarre-run-gallery-5.png"]?.[0]}
+              height={imgDims["/images/a-bizarre-run-gallery-5.png"]?.[1]}
+            />
+          </figure>
         </div>
       </div>
     </section>

@@ -295,12 +295,44 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/a-bizarre-run-codes-site/",
+      "contentKey": "a-bizarre-run-codes-site",
+      "title": "A Bizarre Run Codes Site: What It Does, Working List, How to Redeem",
+      "description": "What an A Bizarre Run codes site is for: the working code list as of the November 27, 2026 check, what each code grants, and how to redeem one in three steps.",
+      "index": true,
+      "canonical": "/a-bizarre-run-codes-site/",
+      "navLabel": "Codes site",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
     }
   ],
   "nav": [
     {
       "label": "Codes",
       "href": "/"
+    },
+    {
+      "label": "Codes site",
+      "href": "/a-bizarre-run-codes-site/"
     }
   ],
   "navGroups": [
@@ -1351,6 +1383,10 @@
         {
           "label": "Items and rewards",
           "href": "/items/"
+        },
+        {
+          "label": "What a codes site does",
+          "href": "/a-bizarre-run-codes-site/"
         }
       ]
     },

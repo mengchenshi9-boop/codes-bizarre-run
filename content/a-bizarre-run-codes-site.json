@@ -1,0 +1,101 @@
+{
+  "title": "A Bizarre Run Codes Site: What It Does, Working List, How to Redeem",
+  "description": "What an A Bizarre Run codes site is for: the working code list as of the November 27, 2026 check, what each code grants, and how to redeem one in three steps.",
+  "h1": "A Bizarre Run codes site, explained",
+  "heroText": "One page for the topic: what these codes are, which ones work right now, and how to redeem one — with the dated board it summarizes one click away.",
+  "ctas": [
+    {
+      "label": "Open the working codes board",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Full redeem walkthrough",
+      "href": "/redeem/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-a-codes-site-does",
+      "title": "What an A Bizarre Run codes site actually does",
+      "body": "An A Bizarre Run codes site keeps one answer current: which Roblox promo codes for the game still work today. Codes are one-off strings the game's Codes button converts into rewards, and they stop working when a milestone passes or an update retires them — so a list without dates is a list you cannot trust. The genre's real problem is provenance: the big lists disagree with each other for weeks after a change, and players copy dead codes into the game.",
+      "items": [
+        {
+          "title": "The codes",
+          "body": "Short strings like 100KINTERESTED or SUPPLYPACKAGE, typed into the game's Enter Code box: capital letters, no spaces, once per account."
+        },
+        {
+          "title": "The rewards",
+          "body": "Cash for the shop, Stand Arrows and Shiny Stand Arrows to roll a stand, Rokakaka Fruits to reset one, Spin Tickets for the spin wheel."
+        },
+        {
+          "title": "The dates",
+          "body": "Every working claim is tied to a dated source check; without a date, a code row is a guess."
+        }
+      ]
+    },
+    {
+      "id": "the-working-list",
+      "title": "The working list, right now",
+      "body": "The board's most recent full check was November 27, 2026; its working rows are mirrored just below, and each row's reward, check date and source link sits on the [working codes board](/)."
+    },
+    {
+      "id": "how-to-redeem",
+      "title": "How to redeem an A Bizarre Run code",
+      "body": "Under a minute inside the game, using its own interface labels; the [full redeem walkthrough](/redeem/) carries the screenshots and both source routes.",
+      "steps": [
+        {
+          "title": "Launch the game",
+          "body": "Open A Bizarre Run in Roblox and wait for the lobby to load."
+        },
+        {
+          "title": "Press Codes",
+          "body": "The button sits at the bottom of the lobby screen; on a phone, scroll down to find it."
+        },
+        {
+          "title": "Paste and redeem",
+          "body": "Type the code exactly — capital letters, no spaces — into the Enter Code box and press Redeem. Rewards land immediately."
+        }
+      ]
+    },
+    {
+      "id": "when-lists-disagree",
+      "title": "When two code lists disagree",
+      "body": "Milestone codes like 350KLIKES drop off the big lists at different speeds, so a code can be working on one site and gone on another the same week. The rule this site applies: the newer dated claim wins, and both claims stay linked on the row. The four failure causes behind a refused code — casing, a code already used, a retired code, or a step you skipped — are on the [why codes stop working](/why-codes-not-working/) page."
+    },
+    {
+      "id": "where-to-go-next",
+      "title": "Where to go from here",
+      "body": "This page is the topic overview; the site's own pages carry the working detail, updated with every check.",
+      "items": [
+        {
+          "title": "Working codes board",
+          "body": "Every row dated and sourced: [the home board](/)"
+        },
+        {
+          "title": "Items and rewards",
+          "body": "What each reward does: [the items page](/items/)"
+        },
+        {
+          "title": "Redeem walkthrough",
+          "body": "In-game steps with screenshots: [how to redeem](/redeem/)"
+        },
+        {
+          "title": "Update log",
+          "body": "Every check since November 9: [the update log](/updates/)"
+        },
+        {
+          "title": "Where new codes drop",
+          "body": "Milestones and update codes: [the Discord page](/discord/)"
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "A Bizarre Run Codes Site: What It Does, Working List, How to Redeem",
+    "dateModified": "2026-12-04"
+  }
+}
