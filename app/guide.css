@@ -849,9 +849,46 @@ main .board .btn-copy:active {
   box-shadow: none;
 }
 
-/* How-we-decide: the dot list sits a group under its lede */
-main .how-grid .defs-list {
+/* How-we-decide (owner orq_r1l82nc46s): the three checkpoints read as a card
+   row under a full-width lede — a different shape from the two-column
+   dated-claims band that follows it. Colours stay on the checkpoint dot; the
+   card title stays in the text colour for contrast. */
+main .how-defs {
   margin-top: var(--space-group);
+}
+main .how-defs dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text);
+}
+main .how-defs dt .checkpoint {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--edge);
+  flex: 0 0 auto;
+}
+main .how-defs .checkpoint--working {
+  border-color: var(--working);
+  background: color-mix(in srgb, var(--working) 40%, transparent);
+}
+main .how-defs .checkpoint--expired {
+  border-color: var(--expired);
+  background: color-mix(in srgb, var(--expired) 40%, transparent);
+}
+main .how-defs .checkpoint--unconfirmed {
+  border-color: var(--unconfirmed);
+  background: color-mix(in srgb, var(--unconfirmed) 40%, transparent);
+}
+main .how-defs dd {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
 }
 
 /* When-sources-disagree: the dated-claims band — a distinct layout between
@@ -988,4 +1025,55 @@ main .table-scroll {
 }
 main section[id] {
   scroll-margin-top: 96px;
+}
+
+/* Refused-code fixes (owner orq_r1o7ps03nf): the three fixes run in order, so
+   they read as numbered steps rather than a third plain card grid after
+   "Before you start" and "Where these steps come from" on the same page. */
+main #when-a-code-is-refused .defs {
+  counter-reset: refused-fix;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+main #when-a-code-is-refused .defs > div {
+  counter-increment: refused-fix;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: transparent;
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  padding: 18px;
+}
+main #when-a-code-is-refused .defs > div::before {
+  content: counter(refused-fix);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--edge);
+  background: var(--surface-2);
+  font-weight: 700;
+  font-size: 14px;
+  flex: 0 0 auto;
+}
+main #when-a-code-is-refused .defs > div h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+main #when-a-code-is-refused .defs > div p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+main #when-a-code-is-refused .defs > div p a {
+  color: var(--text);
+}
+@media (max-width: 900px) {
+  main #when-a-code-is-refused .defs {
+    grid-template-columns: 1fr;
+  }
 }

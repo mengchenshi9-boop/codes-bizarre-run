@@ -47,43 +47,30 @@ function HowBlock({ section }: { section: PageSection }) {
   return (
     <section className="section" id={section.id}>
       <div className="container">
-        <div className="how-grid">
-          <div>
-            <h2>{section.title}</h2>
-            <p>
-              <LinkedText text={section.body} />
-            </p>
-            <dl className="defs-list">
-              {section.items?.map((item) => (
-                <div className="def-row" key={item.title}>
-                  <dt>
-                    <span
-                      className={`checkpoint checkpoint--${dot(item.title)}`}
-                      aria-hidden="true"
-                    />
-                    {item.title}
-                  </dt>
-                  <dd>
-                    <InlineText text={item.body} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <figure className="band">
-            <img
-              src="/images/a-bizarre-run-game-icon.png"
-              alt="The A Bizarre Run game icon as published on Roblox"
-              loading="lazy" width={imgDims["/images/a-bizarre-run-game-icon.png"]?.[0]} height={imgDims["/images/a-bizarre-run-game-icon.png"]?.[1]} />
-            <figcaption>
-              The A Bizarre Run game icon —{" "}
-              <a href="https://www.roblox.com/games/108055619068945/A-Bizarre-Run">
-                Roblox
-              </a>
-              , retrieved November 29, 2026.
-            </figcaption>
-          </figure>
+        <div className="section-head">
+          <h2>{section.title}</h2>
         </div>
+        <p className="section-lead">
+          <LinkedText text={section.body} />
+        </p>
+        {/* A three-card checkpoint row: a deliberately different shape from the
+            dated-claims band that follows it (owner orq_r1l82nc46s). */}
+        <dl className="defs how-defs">
+          {section.items?.map((item) => (
+            <div className="def-card" key={item.title}>
+              <dt>
+                <span
+                  className={`checkpoint checkpoint--${dot(item.title)}`}
+                  aria-hidden="true"
+                />
+                {item.title}
+              </dt>
+              <dd>
+                <InlineText text={item.body} />
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
@@ -93,7 +80,9 @@ function DisagreementBlock({ section }: { section: PageSection }) {
   return (
     <section className="section conflict" id={section.id}>
       <div className="container">
-        <h2>{section.title}</h2>
+        <div className="section-head">
+          <h2>{section.title}</h2>
+        </div>
         <p>
           <LinkedText text={section.body} />
         </p>
@@ -207,7 +196,9 @@ function FaqBlock({
   return (
     <section className="section" id={section.id}>
       <div className="container">
-        <h2>{section.title}</h2>
+        <div className="section-head">
+          <h2>{section.title}</h2>
+        </div>
         <div className="faq-list">
           {faq.map((qa) => (
             <details key={qa.question}>

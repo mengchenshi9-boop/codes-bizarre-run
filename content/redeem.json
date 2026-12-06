@@ -67,8 +67,21 @@
     {
       "id": "when-a-code-is-refused",
       "title": "When the game refuses a code",
-      "body": "A refused code is one of three things, in this order: a casing slip in the entry box, a code this account already redeemed, or a code that expired since the table's last full check. [The troubleshooting page](/why-codes-not-working/) walks each cause and its fix, and the codes table itself is re-checked about every three days so a dead code does not sit there long.",
-      "items": []
+      "body": "Three fixes clear almost every refusal, in this order. [The troubleshooting page](/why-codes-not-working/) walks each cause and its fix in full.",
+      "items": [
+        {
+          "title": "Leave the game and rejoin",
+          "body": "A refused code is often a lobby sync glitch; rejoining reloads it."
+        },
+        {
+          "title": "Re-copy from the codes table",
+          "body": "Codes are case-sensitive — re-paste with capitals and no spaces."
+        },
+        {
+          "title": "Try Hard Guides' Nov 27 list",
+          "body": "Missing from that list means the code expired; this table drops dead codes within three days."
+        }
+      ]
     },
     {
       "id": "where-these-steps-come-from",
