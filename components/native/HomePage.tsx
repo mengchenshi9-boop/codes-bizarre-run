@@ -127,14 +127,20 @@ function DisagreementBlock({ section }: { section: PageSection }) {
   );
 }
 
-function WatchBlock({ section }: { section: PageSection }) {
+function WatchBlock({
+  section,
+  ui,
+}: {
+  section: PageSection;
+  ui: ReturnType<typeof uiStringsFor>;
+}) {
   const item = section.items?.[0];
   const image = section.image;
   return (
     <section className="section" id={section.id}>
       <div className="container">
         <div className="watch-grid">
-          <div>
+          <div className="watch-copy">
             <h2>{section.title}</h2>
             <p>
               <InlineText text={section.body} />
@@ -154,6 +160,10 @@ function WatchBlock({ section }: { section: PageSection }) {
                 </p>
               </div>
             ) : null}
+            <div className="jump-links">
+              <Link href="/updates/">{ui.watchUpdatesLink}</Link>
+              <Link href="/discord/">{ui.watchDiscordLink}</Link>
+            </div>
           </div>
           <figure className="band">
             {image ? (
@@ -309,7 +319,9 @@ export function HomePage({ route, content, config }: PageProps) {
             return <DisagreementBlock key={section.id} section={section} />;
           }
           if (section.id === "next-code-watch") {
-            return <WatchBlock key={section.id} section={section} />;
+            return (
+              <WatchBlock key={section.id} section={section} ui={ui} />
+            );
           }
           return (
             <FaqBlock key={section.id} section={section} faq={content.faq ?? []} />

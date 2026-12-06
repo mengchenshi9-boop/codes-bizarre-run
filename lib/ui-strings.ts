@@ -70,6 +70,8 @@ export type UiStrings = {
   watchDiscordLink: string;
   watchCaption: string;
   emptyWorkingIntro: string;
+  emptyWorkingUpdates: string;
+  emptyWorkingDiscord: string;
   ledgerHeadSource: string;
   ledgerHeadClaim: string;
   conflictCaption: string;
@@ -166,7 +168,9 @@ const en: UiStrings = {
   watchDiscordLink: "Where new codes drop first",
   watchCaption:
     "New codes are announced in community channels first — the watch list below points you at where.",
-  emptyWorkingIntro: "Nothing is marked working right now —",
+  emptyWorkingIntro: "No code is marked working right now — ",
+  emptyWorkingUpdates: "see what changed since the last check",
+  emptyWorkingDiscord: "where new codes drop first",
   ledgerHeadSource: "Source, with date",
   ledgerHeadClaim: "What its list shows",
   galleryCaption: "The sport behind the game: dirt tracks, starting gates and dusk runs. The world the codes drop into.",

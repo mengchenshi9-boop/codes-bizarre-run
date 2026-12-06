@@ -541,9 +541,10 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
             </button>
             {counts.working === 0 ? (
               <p className="empty-note">
-                {ui.emptyWorkingIntro}{" "}
-                <Link href={updatesHref}>{ui.watchUpdatesLink}</Link>{" "}
-                <Link href={discordHref}>{ui.watchDiscordLink}</Link>.
+                {ui.emptyWorkingIntro}
+                <Link href={updatesHref}>{ui.emptyWorkingUpdates}</Link>
+                {" or "}
+                <Link href={discordHref}>{ui.emptyWorkingDiscord}</Link>.
               </p>
             ) : null}
           </div>
