@@ -275,11 +275,28 @@ export function HomePage({ route, content, config }: PageProps) {
                 />
                 <aside className="redeem-conditions" aria-labelledby="redeem-conditions-h">
                   <h2 id="redeem-conditions-h">Before you redeem a code</h2>
-                  <ul>
-                    <li>Finish the tutorial first — the steps below assume the main lobby.</li>
-                    <li>Race three matches to unlock stage 2, which Stand Arrow codes need.</li>
-                    <li>Scroll down in the lobby: the Codes button sits below the fold.</li>
-                  </ul>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Prerequisite</th>
+                        <th scope="col">Why it matters</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Finish the tutorial first</th>
+                        <td>The steps below assume the main lobby.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Race three matches to unlock stage 2</th>
+                        <td>Stand Arrow codes need stage 2 unlocked.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Scroll down in the lobby</th>
+                        <td>The Codes button sits below the fold.</td>
+                      </tr>
+                    </tbody>
+                  </table>
                   <Link href="/redeem/">Full redeem steps</Link>
                 </aside>
                 <div className="board-note">
