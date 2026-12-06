@@ -54,9 +54,10 @@ const WORKING_MIN_MS = 1000;
  *  nothing valid to copy. Never a leftover answer from an earlier press. */
 type CopyFeedback =
   | { kind: "working"; n: number }
-  | { kind: "success"; scope: "all" | "shown"; n: number; again?: boolean }
-  | { kind: "empty"; scope: "all" | "shown"; n: number; again?: boolean }
+  | { kind: "success"; scope: "all" | "shown"; n: number; again?: boolean; peek?: string }
+  | { kind: "empty"; scope: "all" | "shown"; n: number; again?: boolean; peek?: string }
   | { kind: "failed"; n: number }
+  | { kind: "row"; code: string }
   | { kind: "nothing" };
 
 function formatDate(iso: string): string {
@@ -255,6 +256,10 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
       if (await copyText(code)) {
         setCopiedRow(code);
         setManualCopy(null);
+        // The notice names the exact code that went to the clipboard, so the
+        // visitor can confirm what they are about to paste into the game.
+        setCopyState({ kind: "row", code });
+        scheduleFeedbackReset(FEEDBACK_RESET_MS);
         sendEvent("export", { codes: 1 });
         // Held long enough that a visitor who glances away still reads the
         // "Copied ✓" answer (owner orq_r1qwa7xk1s: feedback must persist).
@@ -272,7 +277,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
       setCopiedRow(null);
       setManualCopy(code);
     },
-    [copyText, markStarted],
+    [copyText, markStarted, scheduleFeedbackReset],
   );
 
   const onCopyAll = useCallback(async () => {
@@ -303,6 +308,12 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
       // An empty search box is its own state: the copy still happened, but
       // the visitor sees that no query narrowed or widened the set.
       const emptySearch = query.trim() === "";
+      // Name the first codes the clipboard actually received, so "copied 15"
+      // is checkable at a glance rather than a claim to take on faith.
+      const peek =
+        copyCodes.length > 1
+          ? `${copyCodes.slice(0, 3).join(", ")}${copyCodes.length > 3 ? ` +${copyCodes.length - 3} more` : ""}`
+          : undefined;
       // "again" only means a re-press of the identical view: a copy of a
       // different set of codes is a new answer, never a repeat.
       const again = lastCopyViewRef.current === viewKey;
@@ -311,11 +322,11 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
       setCopyState(
         emptySearch
           ? fullBoard
-            ? { kind: "empty", scope: "all", n: workingCodes.length, again }
-            : { kind: "empty", scope: "shown", n: copyCodes.length, again }
+            ? { kind: "empty", scope: "all", n: workingCodes.length, again, peek }
+            : { kind: "empty", scope: "shown", n: copyCodes.length, again, peek }
           : fullBoard
-            ? { kind: "success", scope: "all", n: workingCodes.length, again }
-            : { kind: "success", scope: "shown", n: copyCodes.length, again },
+            ? { kind: "success", scope: "all", n: workingCodes.length, again, peek }
+            : { kind: "success", scope: "shown", n: copyCodes.length, again, peek },
       );
       scheduleFeedbackReset(FEEDBACK_RESET_MS);
       sendEvent("export", { codes: copyCodes.length });
@@ -364,7 +375,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
     ? "idle"
     : copyState.kind === "working"
       ? "working"
-      : copyState.kind === "success"
+      : copyState.kind === "success" || copyState.kind === "row"
         ? "success"
         : copyState.kind === "empty"
           ? "empty"
@@ -426,7 +437,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
                notice stands while the state reads busy, so any reader —
                replay timing included — never sees the button claim idle
                while its answer is on screen. */
-            aria-busy={copyState !== null || undefined}
+            aria-busy={(copyState !== null && copyState.kind !== "row") || undefined}
             data-copy-error={copyError || undefined}
             aria-label={
               fullBoard
@@ -472,6 +483,8 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
           >
             {copyState.kind === "working"
               ? fill(ui.copyWorking, { n: copyState.n })
+              : copyState.kind === "row"
+              ? fill(ui.rowCopiedLine, { code: copyState.code })
               : copyState.kind === "nothing"
               ? ui.copyNothing
               : copyState.kind === "failed"
@@ -497,8 +510,12 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
                         ? ui.copyShownCopiedOneAgain
                         : ui.copyShownCopiedOne
                       : copyState.again
-                        ? fill(ui.copyShownCopiedAgain, { n: copyState.n })
-                        : fill(ui.copyShownCopied, { n: copyState.n })}
+                          ? fill(ui.copyShownCopiedAgain, { n: copyState.n })
+                          : fill(ui.copyShownCopied, { n: copyState.n })}
+            {(copyState.kind === "success" || copyState.kind === "empty") &&
+            copyState.peek ? (
+              <span className="copy-peek"> — {copyState.peek}</span>
+            ) : null}
           </p>
         ) : null}
         <div className="filters-row">

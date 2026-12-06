@@ -97,31 +97,33 @@ function DisagreementBlock({ section }: { section: PageSection }) {
         <p>
           <LinkedText text={section.body} />
         </p>
-        <div className="ledger-stack">
-          {section.items?.map((item) => (
-            <div className="ledger-row" key={item.title}>
-              <p className="ledger-who">{item.title}</p>
-              {item.body.includes("Pocket Tactics retired") ? (
-                <p className="ledger-claim">
-                  <InlineText text={item.body} />
-                </p>
-              ) : (
-                <p className="ledger-claim-alt">
-                  <InlineText text={item.body} />
-                </p>
-              )}
-            </div>
-          ))}
+        <div className="conflict-grid">
+          <div className="ledger-stack">
+            {section.items?.map((item) => (
+              <div className="ledger-row" key={item.title}>
+                <p className="ledger-who">{item.title}</p>
+                {item.body.includes("Pocket Tactics retired") ? (
+                  <p className="ledger-claim">
+                    <InlineText text={item.body} />
+                  </p>
+                ) : (
+                  <p className="ledger-claim-alt">
+                    <InlineText text={item.body} />
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+          <figure className="conflict-figure band">
+            <img
+              src="/images/a-bizarre-run-thumbnail-2.png"
+              alt="High-angle view of a tiled A Bizarre Run stage maze with green, red and blue floor patterns"
+              loading="lazy"
+              width={imgDims["/images/a-bizarre-run-thumbnail-2.png"]?.[0]}
+              height={imgDims["/images/a-bizarre-run-thumbnail-2.png"]?.[1]}
+            />
+          </figure>
         </div>
-        <figure className="conflict-figure band">
-          <img
-            src="/images/a-bizarre-run-thumbnail-2.png"
-            alt="High-angle view of a tiled A Bizarre Run stage maze with green, red and blue floor patterns"
-            loading="lazy"
-            width={imgDims["/images/a-bizarre-run-thumbnail-2.png"]?.[0]}
-            height={imgDims["/images/a-bizarre-run-thumbnail-2.png"]?.[1]}
-          />
-        </figure>
       </div>
     </section>
   );
@@ -229,6 +231,14 @@ export function HomePage({ route, content, config }: PageProps) {
   const boardSection = content.sections.find((section) => section.table);
   const below = content.sections.filter((section) => !section.table);
   const quietCtas = (content.ctas ?? []).slice(1);
+  const boardRows = boardSection?.table?.rows ?? [];
+  const counts = {
+    working: boardRows.filter((row) => row.status === "working").length,
+    expired: boardRows.filter((row) => row.status === "expired").length,
+    unconfirmed: boardRows.filter(
+      (row) => row.status !== "working" && row.status !== "expired",
+    ).length,
+  };
   return (
     <>
       <a className="skip-link" href="#main">{ui.skipLabel}</a>
@@ -335,6 +345,25 @@ export function HomePage({ route, content, config }: PageProps) {
                 {ui.closingCta}
               </a>
             </div>
+            {boardSection?.table ? (
+              <figure className="board-legend">
+                <ul>
+                  <li>
+                    <span className="checkpoint checkpoint--working" aria-hidden="true" />
+                    <strong>{counts.working}</strong> {ui.statusWorking.toLowerCase()}
+                  </li>
+                  <li>
+                    <span className="checkpoint checkpoint--expired" aria-hidden="true" />
+                    <strong>{counts.expired}</strong> {ui.statusExpired.toLowerCase()}
+                  </li>
+                  <li>
+                    <span className="checkpoint checkpoint--unconfirmed" aria-hidden="true" />
+                    <strong>{counts.unconfirmed}</strong> {ui.statusUnconfirmed.toLowerCase()}
+                  </li>
+                </ul>
+                <figcaption>{ui.boardLegendCaption}</figcaption>
+              </figure>
+            ) : null}
           </div>
         </section>
       </main>
