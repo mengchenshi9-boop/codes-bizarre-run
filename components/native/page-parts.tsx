@@ -143,6 +143,55 @@ export function EntryList({
   );
 }
 
+/** A real data table from a section's `table`: caption, head, body cells
+ *  inline-formatted (cells carry links and dates). Shared by every page that
+ *  declares one — no page-local table copy. */
+export function DataTable({ table }: { table: NonNullable<PageSection["table"]> }) {
+  return (
+    <table className="ledger-table">
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>
+            {table.columns.map((col) => (
+              <th key={col} scope="col">{col}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, i) => (
+            <tr key={row.recordKey ?? i}>
+              {row.cells.map((cell, j) => (
+                <td key={j}>
+                  <InlineText text={cell} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+    </table>
+  );
+}
+
+/** The page's FAQ in the details/summary style the pages answer with. */
+export function FaqSection({ id, title, faq }: { id: string; title: string; faq: { question: string; answer: string }[] }) {
+  if (!faq?.length) return null;
+  return (
+    <section id={id} className="reading-block reading-block--wide">
+      <h2>{title}</h2>
+      <div className="faq-list">
+        {faq.map((qa) => (
+          <details key={qa.question}>
+            <summary>{qa.question}</summary>
+            <p>
+              <InlineText text={qa.answer} />
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /** Dated ledger rows: term column holds the label, definition the claim. */
 export function Ledger({ items }: { items: { title: string; body: string }[] }) {
   return (
@@ -185,7 +234,7 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
   return (
     <div className="container">
       {sections.map((s) => {
-        const wide = Boolean(s.items?.length || s.steps?.length || s.image);
+        const wide = Boolean(s.items?.length || s.steps?.length || s.image || s.table || s.faq?.length);
         return (
           <section
             key={s.id}
@@ -195,6 +244,19 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
             <h2>{s.title}</h2>
             <InlineText text={s.body} />
             {s.steps?.length ? <Steps steps={s.steps} /> : null}
+            {s.table ? <DataTable table={s.table} /> : null}
+            {s.faq?.length ? (
+              <div className="faq-list">
+                {s.faq.map((qa) => (
+                  <details key={qa.question}>
+                    <summary>{qa.question}</summary>
+                    <p>
+                      <InlineText text={qa.answer} />
+                    </p>
+                  </details>
+                ))}
+              </div>
+            ) : null}
             {s.items?.length ? (
               s.variant === "list" ? (
                 <EntryList items={s.items} />

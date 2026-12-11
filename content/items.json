@@ -1,7 +1,7 @@
 {
-  "title": "A Bizarre Run Items and What They Do",
-  "description": "What A Bizarre Run codes give you: Cash, Stand Arrows, Shiny Stand Arrows, Rokakaka Fruits and Spin Tickets — what each does and which dated codes granted them.",
-  "h1": "What A Bizarre Run codes give you",
+  "title": "A Bizarre Run Rewards: Code Rewards and Item Rewards, Dated",
+  "description": "A Bizarre Run rewards explained: what each code grants — Cash, Stand Arrows, Rokakaka Fruits and Spin Tickets — with amounts, source dates, both sides of every disagreement, and how to use each item.",
+  "h1": "A Bizarre Run rewards: what each item does and which code granted it",
   "heroText": "Five items, each with what it does and which dated codes granted it; no invented numbers, and where a source goes quiet, the page says so.",
   "ctas": [
     {
@@ -23,11 +23,11 @@
       "items": [
         {
           "title": "Cash",
-          "body": "The shop currency. 10MINDELAY granted 2,000 (working, Nov 27); QOLUPD paid the same amount when it landed Nov 22; STAGE3FIX added more after the stage-2 fix. What a balance buys: the starter horse, Spin Tickets and arena re-entries."
+          "body": "The shop currency. 10MINDELAY granted 2,000 (working, Nov 27, named by both current lists); STAGE3FIX is unconfirmed — one list names the code, none itemises a reward. What a balance buys: the starter horse, Spin Tickets and arena re-entries."
         },
         {
           "title": "Stand Arrows",
-          "body": "The rarer arrow variant. 300KLIKES granted 1 (working, Nov 27); WIRED granted one per the wiki's Nov 21 check. Where WIRED stands today is kept current on its home-board row, so take the code from there."
+          "body": "Use one from your inventory slot and it rolls your stand. They arrive in pairs from most milestone codes: 100KINTERESTED, 350KLIKES and 250KLIKES granted 2 each (dated on the breakdown table below). 300KLIKES granted 1 Shiny Stand Arrow (working, Nov 27); WIRED granted one per the wiki's Nov 21 check — where WIRED stands today is kept current on its home-board row, so take the code from there."
         },
         {
           "title": "Shiny Stand Arrow",
@@ -44,15 +44,193 @@
       ]
     },
     {
+      "id": "code-rewards-breakdown",
+      "title": "Code rewards breakdown: amounts and source dates",
+      "body": "A Bizarre Run rewards come almost entirely from codes, and the A Bizarre Run code rewards below come straight off the home board's dated rows: the amount, the code that granted it, and the source that named it, with the day that source was checked. Where a real figure exists it carries its date; where a source goes quiet — \"Freebies\" with no amounts — the exact wording is kept and both claims sit side by side in the disagreement table further down.",
+      "table": {
+        "caption": "Every reward figure on the board, with its source and date",
+        "columns": [
+          "Code",
+          "Reward granted",
+          "Source and date"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "100KINTERESTED",
+              "2 [Stand Arrows](/items/) + 2 [Rokakaka Fruits](/items/)",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/)"
+            ]
+          },
+          {
+            "cells": [
+              "350KLIKES",
+              "2 [Stand Arrows](/items/) + 2 [Rokakaka Fruits](/items/)",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/) and [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "250KLIKES",
+              "2 [Stand Arrows](/items/) + 2 [Rokakaka Fruits](/items/)",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/)"
+            ]
+          },
+          {
+            "cells": [
+              "QOLUPD",
+              "1 [Shiny Stand Arrow](/items/) + 1 [Rokakaka Fruit](/items/)",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/) and [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "10MINDELAY",
+              "2,000 [Cash](/items/)",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/) and [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "300KLIKES",
+              "1 [Shiny Stand Arrow](/items/) + [Cash](/items/)",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/) and [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "150KLIKES",
+              "2 [Rokakaka Fruits](/items/) + 2 [Stand Arrows](/items/) + 1 [Spin Ticket](/items/)",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/) and [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "D4C",
+              "1 [Rokakaka Fruit](/items/) + [Cash](/items/) + [Stand Arrows](/items/)",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/) and [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "RELEASE",
+              "[Cash](/items/) (amount not itemised)",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/) and [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "100KLIKES — expired",
+              "1 [Spin Ticket](/items/) + 2 [Stand Arrows](/items/) + 2 [Rokakaka Fruits](/items/), as listed when it worked",
+              "[Sportskeeda, Nov 9](https://www.sportskeeda.com/roblox/a-bizarre-run-codes) — dropped by [Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/) and [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "STAGE3FIX — unconfirmed",
+              "Reward not listed by source",
+              "[Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run), the only list naming it"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "how-rewards-are-listed",
       "title": "How rewards are listed",
-      "body": "Sources itemise differently: Try Hard Guides' Nov 27 list leaves SCARYMONSTERS's reward blank, while the wiki's Nov 21 check credits it with 2 Stand Arrows and 2 Rokakaka Fruits. Where sources disagree or go quiet, the table carries the exact wording; \"Reward not listed by source\"; rather than picking a number.",
-      "items": []
+      "body": "Sources itemise differently: Try Hard Guides' Nov 27 list leaves SCARYMONSTERS's reward blank, while the wiki's Nov 21 check credits it with 2 Stand Arrows and 2 Rokakaka Fruits. Where sources disagree or go quiet, the tables on this page carry the exact wording — or \"Reward not listed by source\" — rather than picking a number."
+    },
+    {
+      "id": "conflicting-reward-amounts",
+      "title": "Rows where sites disagree on amounts: both sources side by side",
+      "body": "Six reward rows carry two different dated claims. The newer list decides each code's status, and the older list's amounts stay on record beside it — so you can judge every figure yourself instead of trusting whichever site you landed on.",
+      "table": {
+        "caption": "Disagreement rows: the newer claim decides, both stay linked",
+        "columns": [
+          "Code",
+          "Newer dated claim",
+          "Older dated claim",
+          "The board's call"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "WIRED",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/): \"Freebies\", no amounts itemised",
+              "[Wiki, Nov 21](https://a-bizarre-run.wiki/codes/): 2 [Stand Arrows](/items/) + 2 [Rokakaka Fruits](/items/)",
+              "Working — the newer dated list decides the status; both amounts stay visible"
+            ]
+          },
+          {
+            "cells": [
+              "SCARYMONSTERS",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/): \"Freebies\", no amounts itemised",
+              "[Wiki, Nov 21](https://a-bizarre-run.wiki/codes/): 2 [Stand Arrows](/items/) + 2 [Rokakaka Fruits](/items/)",
+              "Working — same rule as WIRED"
+            ]
+          },
+          {
+            "cells": [
+              "SHUTDOWNSORRY",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/) and [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run): \"Freebies\"",
+              "[Wiki, Nov 21](https://a-bizarre-run.wiki/codes/): 1 [Stand Arrow](/items/) + 1 [Rokakaka Fruit](/items/)",
+              "Working — newer lists decide; the wiki's amounts stay on record"
+            ]
+          },
+          {
+            "cells": [
+              "SHUTDOWNSORRY2",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/) and [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run): \"Freebies\"",
+              "[Wiki, Nov 21](https://a-bizarre-run.wiki/codes/): 1 [Stand Arrow](/items/) + 1 [Rokakaka Fruit](/items/)",
+              "Working — same rule as SHUTDOWNSORRY"
+            ]
+          },
+          {
+            "cells": [
+              "200KLIKES",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/): \"Freebies\"",
+              "[Wiki, Nov 21](https://a-bizarre-run.wiki/codes/): Free Spins — a reward no media list names",
+              "Working — the newer claim wins; the wiki's reward stays on record"
+            ]
+          },
+          {
+            "cells": [
+              "SUPPLYPACKAGE",
+              "[Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/): working, \"Freebies\"",
+              "[Wiki, Nov 21](https://a-bizarre-run.wiki/codes/): expired, as 1 [Spin Ticket](/items/) + 2 [Rokakaka Fruits](/items/) + 2 [Stand Arrows](/items/)",
+              "Working — the Nov 27 list is six days on and its status wins; the wiki's amounts stay on record"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "how-items-are-used",
+      "title": "How Stand Arrows, Rokakaka Fruits and Spin Tickets are used",
+      "body": "Item rewards land in your inventory the moment a code redeems, and these A Bizarre Run item rewards are spent, not equipped — each one is used from its inventory slot when you want it.",
+      "items": [
+        {
+          "title": "Stand Arrows: roll a stand",
+          "body": "Use an arrow from your inventory slot and it rolls your stand. The Shiny Stand Arrow works on the same stand, so most players save it for a stand they plan to keep — 300KLIKES granted 1 (working, Nov 27) and QOLUPD granted 1 beside a Rokakaka Fruit (Try Hard Guides, Nov 27 and Pocket Tactics, Nov 22)."
+        },
+        {
+          "title": "The A Bizarre Run Rokakaka fruit: reset and reroll",
+          "body": "The A Bizarre Run Rokakaka fruit is the reset item: use it from your inventory and your stand resets, so you can reroll for a different one. Arrows and fruits arrive as matching pairs — 2 each from 100KINTERESTED, 350KLIKES and 250KLIKES, plus 2 more from 150KLIKES (Try Hard Guides, Nov 27). 100KLIKES granted them too, before it dropped off every list after Nov 9 ([why that code stopped working](/why-codes-not-working/))."
+        },
+        {
+          "title": "A Bizarre Run spin tickets: the unitemised reward",
+          "body": "A Bizarre Run spin tickets come from 150KLIKES: 1 ticket beside 2 arrows and 2 fruits (Try Hard Guides' Nov 27 list). 100KLIKES granted 1 when Sportskeeda listed it working on Nov 9. What the spin pool itself holds is not detailed by any dated source, so this page does not guess."
+        },
+        {
+          "title": "Cash: the shop currency",
+          "body": "What a balance buys: the starter horse, Spin Tickets and arena re-entries. The Cash counter next to the shop button shows the grant the moment a code lands."
+        }
+      ]
     },
     {
       "id": "where-this-comes-from",
       "title": "Where this comes from",
-      "body": "Reward descriptions come from the same dated sources as the code table. Confirming a claim yourself: QOLUPD granted 2,000 Cash — enough for the shop's starter horse — and the Cash counter next to the shop button shows the grant the moment a code lands.",
+      "body": "Reward descriptions come from the same dated sources as the code table. Confirming a claim yourself: redeem 10MINDELAY for 2,000 Cash — enough for the shop's starter horse — and the Cash counter next to the shop button shows the grant the moment a code lands.",
       "items": [
         {
           "title": "Try Hard Guides, Nov 27, 2026",
@@ -67,12 +245,40 @@
           "body": "Item descriptions, the horses guide and the source timeline. [a-bizarre-run.wiki/codes](https://a-bizarre-run.wiki/codes/)"
         }
       ]
+    },
+    {
+      "id": "rewards-faq",
+      "title": "Reward FAQ: questions players ask",
+      "body": "",
+      "faq": [
+        {
+          "question": "Which code grants the most items right now?",
+          "answer": "150KLIKES: 2 Rokakaka Fruits, 2 Stand Arrows and 1 Spin Ticket in one redeem, named by Try Hard Guides' Nov 27 list and Pocket Tactics' Nov 22 list alike."
+        },
+        {
+          "question": "What does \"Freebies\" mean in the breakdown table?",
+          "answer": "Try Hard Guides' Nov 27 list itemises some rows and leaves others at one word. Where the wiki's Nov 21 check names amounts the newer lists leave blank, both claims sit side by side in the disagreement table above — the newer list still decides the code's status."
+        },
+        {
+          "question": "Where do item rewards land after a redeem?",
+          "answer": "In your inventory: an arrow shows as one consumable and using it from the slot rolls the stand; the Cash counter next to the shop button shows a cash grant the moment the code lands."
+        },
+        {
+          "question": "Can I still get an item reward from an expired code?",
+          "answer": "Not from that code — once both dated lists drop it, the board marks it expired and the game refuses it; 100KLIKES is the current example. A reward the same size is usually one code over: the breakdown table above pairs each reward with the codes that still grant it."
+        }
+      ]
+    },
+    {
+      "id": "back-to-code-board",
+      "title": "Back to the code board: copy the working codes in one tap",
+      "body": "That is the whole loop this page serves: read the rewards breakdown above, then go back to [the home code board](/), filter to Working, and press the copy button — it copies the working codes in one tap for pasting into the game's Enter Code box. The [redeem guide](/redeem/) walks the five in-game steps, and the [update log](/updates/) shows how fresh each verdict is."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "A Bizarre Run Items and What They Do",
-    "dateModified": "2026-11-29"
+    "name": "A Bizarre Run Rewards: Code Rewards and Item Rewards, Dated",
+    "dateModified": "2026-12-12"
   }
 }

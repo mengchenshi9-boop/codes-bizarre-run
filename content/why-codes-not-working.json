@@ -1,8 +1,8 @@
 {
   "title": "A Bizarre Run Code Not Working? Why and How to Fix It",
-  "description": "Why an A Bizarre Run code stops working: casing slips, one-time limits, locked prerequisites and fast expiry: each cause with its fix, checked against dated sources.",
+  "description": "Why an A Bizarre Run code stops working: casing slips, one-time limits, locked prerequisites and fast expiry — each cause with its fix, expired codes explained, every verdict checked against dated sources.",
   "h1": "Why your A Bizarre Run code is not working",
-  "heroText": "Four causes, in the order to check them. The first three you can fix in a minute; the fourth is this site's job, and it is dated so you can see how fresh the verdict is.",
+  "heroText": "Start on the code table's status column — it answers most refusals in seconds — then four causes in the order to check them. The first three you can fix in a minute; the fourth is this site's job, dated so you can see how fresh the verdict is.",
   "ctas": [
     {
       "label": "Back to the working codes",
@@ -16,6 +16,50 @@
     }
   ],
   "sections": [
+    {
+      "body": "The fastest answer to an A Bizarre Run code not working is one column away: [the code board](/) stamps every row Working, Expired or Unconfirmed, with the dated source behind the verdict on the row. Read the row's status and its date before you retype anything, then filter to Working and copy from there — what those three statuses mean is spelled out just below.",
+      "id": "check-the-status-column",
+      "items": [
+        {
+          "body": "A dated source names the code working and no newer source contradicts it.",
+          "title": "Working — dated and uncontested"
+        },
+        {
+          "body": "A dated source retired the code and no newer source revives it.",
+          "title": "Expired — dated and uncontested"
+        },
+        {
+          "body": "Only one source lists the code and none has checked it since; STAGE3FIX is that row today — Pocket Tactics named it on Nov 22 and no other list has mentioned it since.",
+          "title": "Unconfirmed — named once, never corroborated"
+        }
+      ],
+      "title": "First: check the status column on the code table"
+    },
+    {
+      "body": "The table marks a row Working when a dated source names it working and no newer source contradicts it; Expired when a dated source retired it and no newer source revives it; Unconfirmed when only one source lists it and none has corroborated. STAGE3FIX is the one row in that last group today: Pocket Tactics listed it on Nov 22 and no other list has mentioned it since.",
+      "id": "what-the-statuses-mean",
+      "items": [],
+      "title": "What the table's statuses mean"
+    },
+    {
+      "body": "Expired codes keep appearing on other sites' \"working\" lists for a simple reason: those lists are copied from each other and only updated when someone remembers. A list dated Nov 9 that nobody has touched since still shows 100KLIKES as working, even though both fresher lists have dropped it. This table takes the opposite rule — the newest dated claim wins — and every verdict on it names its source and its date, so you can see how fresh each answer is instead of trusting a page with no date at all. That is also how an A Bizarre Run expired codes list survives on a competitor's page: each entry was true on the day it was written, and nothing re-checks it afterwards.",
+      "id": "why-expired-still-listed",
+      "items": [
+        {
+          "body": "A \"working\" code with no date is only as good as the day it was written.",
+          "title": "Undated lists rot silently"
+        },
+        {
+          "body": "Sites refresh the intro paragraph, not the rows; the code table freezes while the page looks current.",
+          "title": "Copied lists outlive their sources"
+        },
+        {
+          "body": "This site's verdicts each name their source and date, so staleness is visible on the row.",
+          "title": "Dates on every row"
+        }
+      ],
+      "title": "Why other sites still list expired codes as working"
+    },
     {
       "body": "Work down this list in order: a refused code is almost always one of these.",
       "id": "the-four-causes",
@@ -40,25 +84,6 @@
       "title": "The four causes"
     },
     {
-      "body": "Expired codes keep appearing on other sites' \"working\" lists for a simple reason: those lists are copied from each other and only updated when someone remembers. A list dated Nov 9 that nobody has touched since still shows 100KLIKES as working, even though both fresher lists have dropped it. This table takes the opposite rule — the newest dated claim wins — and every verdict on it names its source and its date, so you can see how fresh each answer is instead of trusting a page with no date at all.",
-      "id": "why-expired-still-listed",
-      "items": [
-        {
-          "body": "A \"working\" code with no date is only as good as the day it was written.",
-          "title": "Undated lists rot silently"
-        },
-        {
-          "body": "Sites refresh the intro paragraph, not the rows; the code table freezes while the page looks current.",
-          "title": "Copied lists outlive their sources"
-        },
-        {
-          "body": "This site's verdicts each name their source and date, so staleness is visible on the row.",
-          "title": "Dates on every row"
-        }
-      ],
-      "title": "Why other sites still list expired codes as working"
-    },
-    {
       "body": "Before you walk into the game and try a dead code, spend thirty seconds on these two checks.",
       "id": "two-step-self-check",
       "items": [
@@ -74,17 +99,22 @@
       "title": "Two-step check: dates first, then both sources"
     },
     {
-      "body": "The table marks a row Working when a dated source names it working and no newer source contradicts it; Expired when a dated source retired it and no newer source revives it; Unconfirmed when only one source lists it and none has corroborated. STAGE3FIX is the one row in that last group today: Pocket Tactics listed it on Nov 22 and no other list has mentioned it since.",
-      "id": "what-the-statuses-mean",
+      "body": "300KLIKES shows how the table handles a live disagreement: Pocket Tactics retired it on Nov 22, while Try Hard Guides' Nov 27 list keeps it working. The row shows both claims side by side and marks the code Working, because the newer dated claim wins until a newer one says otherwise.",
+      "id": "when-two-sources-disagree",
       "items": [],
-      "title": "What the table's statuses mean"
+      "title": "When two sources disagree"
+    },
+    {
+      "body": "Two of the four causes above — a paste slip and a one-time limit — are settled by how the code gets from the table into the game, and that part belongs to the [redeem guide](/redeem/): the five in-game steps, the three details that keep a paste clean (copy, never retype; capitals, no spaces; once per account) and the rejoin fix for a lobby sync glitch. The cross-links run both ways, so a refusal that survives a clean paste comes back here for the cause-by-cause diagnosis without losing the thread.",
+      "id": "copy-the-code-right",
+      "title": "The copy method lives in the redeem guide"
     },
     {
       "body": "If none of the four causes matches, the fastest paths are these.",
       "id": "what-to-do-next",
       "items": [
         {
-          "body": "Filter [the codes page](/) to Working and press a row's copy button.",
+          "body": "Filter [the codes page](/) to Working and press a row's copy button. The codes still marked valid go onto your clipboard; take them straight into the game's Enter Code box.",
           "title": "Re-copy from the table"
         },
         {
@@ -98,12 +128,6 @@
       ],
       "title": "What to do next",
       "variant": "list"
-    },
-    {
-      "body": "300KLIKES shows how the table handles a live disagreement: Pocket Tactics retired it on Nov 22, while Try Hard Guides' Nov 27 list keeps it working. The row shows both claims side by side and marks the code Working, because the newer dated claim wins until a newer one says otherwise.",
-      "id": "when-two-sources-disagree",
-      "items": [],
-      "title": "When two sources disagree"
     },
     {
       "body": "Each cause above is checked against dated, public sources rather than forum chatter.",
@@ -144,6 +168,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "A Bizarre Run Code Not Working? Why and How to Fix It",
-    "dateModified": "2026-12-07"
+    "dateModified": "2026-12-12"
   }
 }

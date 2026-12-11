@@ -1,8 +1,8 @@
 {
   "title": "A Bizarre Run Redeem Codes: How to Redeem, Step by Step",
-  "description": "Redeem A Bizarre Run codes in under a minute: the three prerequisites to clear first, the exact in-game steps, and what to do when a code is refused.",
+  "description": "How to redeem A Bizarre Run codes: where the redeem entry sits in the game, five steps from lobby to reward, three copy details that keep the paste clean, and where a refusal gets diagnosed.",
   "h1": "How to redeem A Bizarre Run codes",
-  "heroText": "Three things to clear before the Codes button answers, then four steps inside the game. Written from the game's own interface labels, with each claim linked to its source.",
+  "heroText": "The redeem entry, five steps inside the game and the three details that keep a paste clean — written from the game's own interface labels, with each claim linked to its dated source.",
   "ctas": [
     {
       "label": "Back to the working codes",
@@ -16,6 +16,25 @@
     }
   ],
   "sections": [
+    {
+      "id": "where-the-codes-entry-is",
+      "title": "Where the redeem entry sits in the game",
+      "body": "Every A Bizarre Run redeem code goes into the same text field — labelled Enter Code — which the Codes button opens from the bottom rail of the lobby. What the game expects before that button answers is the prerequisites just below; the field itself is the target of every step that follows.",
+      "items": [
+        {
+          "body": "New accounts start in the tutorial. The redeem guides' steps all begin in the main lobby, so clear the tutorial races before you hunt for the button.",
+          "title": "Finish the tutorial first"
+        },
+        {
+          "body": "The game unlocks its second stage after your first three races. Codes that grant Stand Arrows only make sense once a stand can be summoned — the walkthroughs assume you are there.",
+          "title": "Race up to the second stage"
+        },
+        {
+          "body": "The Codes button sits at the bottom of the lobby screen. On a small phone it can sit below the fold — scroll down if you do not see it.",
+          "title": "Know where the button sits"
+        }
+      ]
+    },
     {
       "body": "All three come from the same place: the sources' walkthroughs assume you are past the tutorial, in the lobby, with the second stage unlocked.",
       "id": "before-you-start",
@@ -36,8 +55,9 @@
       "title": "Before you start: the three prerequisites"
     },
     {
-      "body": "Four steps inside the game, using the interface labels the game itself shows.",
       "id": "redeem-steps",
+      "title": "Five steps to a redeemed code",
+      "body": "How to redeem A Bizarre Run codes, in five steps that use the interface labels the game itself shows.",
       "steps": [
         {
           "body": "Open the game's page ([A Bizarre Run on Roblox](https://www.roblox.com/games/108055619068945/A-Bizarre-Run)) and press play. The game opens into the lobby.",
@@ -58,11 +78,33 @@
           "title": "Press Codes to open the entry box"
         },
         {
-          "body": "Type it exactly: capital letters, no spaces. Codes are case-sensitive and work once per account ([A Bizarre Run Wiki, checked Nov 21](https://a-bizarre-run.wiki/codes/)). Rewards land immediately.",
-          "title": "Paste a code and press Redeem"
+          "body": "Open [the home code board](/), filter to Working, and press a row's copy button — or the copy-all button above the table — to put the exact string on your clipboard. Every code there is dated and sourced, so what you paste is a verdict, not a guess.",
+          "title": "Copy a working code from the home code board"
+        },
+        {
+          "body": "Paste into the Enter Code field and press Redeem. Rewards land immediately — the Cash counter ticks up beside the shop button and items appear in your inventory.",
+          "title": "Paste the code and press Redeem"
         }
-      ],
-      "title": "Redeeming a code, step by step"
+      ]
+    },
+    {
+      "id": "copy-without-mistakes",
+      "title": "Three details that keep the paste from failing",
+      "body": "Most refusals that look like dead codes are paste slips. Three details prevent them — and if the paste is clean and the code still refuses, [the failure guide](/why-codes-not-working/) takes the diagnosis from there.",
+      "items": [
+        {
+          "body": "The board's copy buttons put the exact string on the clipboard; retyping invites a trailing space or a swapped letter that fails silently.",
+          "title": "Copy the code, never retype it"
+        },
+        {
+          "body": "Codes are case-sensitive — capital letters with no spaces ([A Bizarre Run Wiki, checked Nov 21](https://a-bizarre-run.wiki/codes/)). The Enter Code field does not trim or lower-case for you.",
+          "title": "Match the box: capitals, no spaces"
+        },
+        {
+          "body": "A code your account has redeemed before refuses a second time however perfectly it is pasted; take a fresh one from [the board's](/) Working rows instead.",
+          "title": "Remember each code redeems once per account"
+        }
+      ]
     },
     {
       "body": "Three fixes clear almost every refusal, in this order. [The troubleshooting page](/why-codes-not-working/) walks each cause and its fix in full.",
@@ -82,6 +124,11 @@
         }
       ],
       "title": "When the game refuses a code"
+    },
+    {
+      "id": "if-the-code-is-still-refused",
+      "title": "Still refused? The failure guide takes over from here",
+      "body": "The refusal fixes above stay on this page because they belong to the redeem moment. Everything past them — expiry windows, dated lists, competitor pages that still show retired codes — is diagnosed in [the failure guide](/why-codes-not-working/), cause by cause with its fix. When the diagnosis is done, [the code board](/) hands back the codes confirmed still working: filter to Working, press a row's copy button, and paste into the Enter Code box above."
     },
     {
       "body": "Most sites' \"is it working?\" votes only count once you sign in to Roblox or Discord, so their vote columns sit empty for everyone else. Here you do not need an account to judge a code yourself: every row on [the codes page](/) carries both of its dated sources as links — for example, if one list retired 300KLIKES on Nov 22 and another still lists it working on Nov 27, both links are on the row with their dates. Open the two links, compare the dates, and you have checked the code exactly the way this table does. If what you see in the game disagrees, [tell us which code and what the game answered](/contact/) — no sign-in needed there either.",
@@ -120,12 +167,35 @@
         }
       ],
       "title": "Where these steps come from"
+    },
+    {
+      "id": "redeem-faq",
+      "title": "FAQ: questions people ask about redeeming",
+      "body": "",
+      "faq": [
+        {
+          "question": "Why is there no Redeem button where the guide I read says it should be?",
+          "answer": "Two dated routes exist: Destructoid's walkthrough reaches the Codes button on the lobby's bottom rail, while Fandom's guide routes through the shop. Both end at the same Enter Code field — try the other route before assuming the game changed on you."
+        },
+        {
+          "question": "The code works on another site's list but the game refuses it — now what?",
+          "answer": "First the rejoin fix: leave the game and rejoin, then paste again — a lobby sync glitch refuses codes the table still calls working. If it still refuses, open both dated sources on [the board's](/) row for that code: the newer date decides, and if the newer list has dropped the code, it has expired. The full walk-through is on [the failure guide](/why-codes-not-working/)."
+        },
+        {
+          "question": "How long does a redeem take?",
+          "answer": "Under a minute once the prerequisites are cleared: launch, Codes, paste from [the home board](/)'s copy button, Redeem. The tutorial and the first three races are the slow part, and they are one-time costs."
+        },
+        {
+          "question": "Where do rewards go after the Redeem press?",
+          "answer": "Straight onto the account: the Cash counter beside the shop button ticks up for cash grants, and item rewards — Stand Arrows, Rokakaka Fruits, Spin Tickets — land in your inventory, each used from its own slot ([how each item works](/items/))."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "A Bizarre Run Redeem Codes: How to Redeem, Step by Step",
-    "dateModified": "2026-11-29"
+    "dateModified": "2026-12-12"
   }
 }

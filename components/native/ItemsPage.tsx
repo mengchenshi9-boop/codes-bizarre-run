@@ -1,5 +1,5 @@
 import {
-  Cards,
+  ContentSections,
   Figure,
   InlineText,
   PageOpen,
@@ -40,26 +40,8 @@ export function ItemsPage({ route, content, config }: PageProps) {
             <Figure image={GAME_FRAME} />
           </aside>
         </div>
-        {rest.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            className={section.items?.length ? "reading-block reading-block--wide" : "reading-block"}
-          >
-            <h2>{section.title}</h2>
-            {section.id === "where-this-comes-from" ? (
-              <p>
-                <InlineText text={section.body} />
-              </p>
-            ) : (
-              <div className="section-body">
-                <InlineText text={section.body} />
-              </div>
-            )}
-            {section.items?.length ? <Cards items={section.items} /> : null}
-          </section>
-        ))}
       </div>
+      <ContentSections sections={rest} />
     </PageShell>
   );
 }
