@@ -36,23 +36,9 @@
       ]
     },
     {
-      "body": "All three come from the same place: the sources' walkthroughs assume you are past the tutorial, in the lobby, with the second stage unlocked.",
+      "body": "The prerequisites come from the sources' walkthroughs, which all assume the same starting point — past the tutorial, in the lobby, with the second stage unlocked. They are one-time costs, so clear them once and every later code goes straight to the Enter Code field.",
       "id": "before-you-start",
-      "items": [
-        {
-          "body": "New accounts start in the tutorial. The redeem guides' steps all begin in the main lobby, so clear the tutorial races before you hunt for the button.",
-          "title": "Finish the tutorial first"
-        },
-        {
-          "body": "The game unlocks its second stage after your first three races. Codes that grant Stand Arrows only make sense once a stand can be summoned — the walkthroughs assume you are there.",
-          "title": "Race up to the second stage"
-        },
-        {
-          "body": "The Codes button sits at the bottom of the lobby screen. On a small phone it can sit below the fold — scroll down if you do not see it.",
-          "title": "Know where the button sits"
-        }
-      ],
-      "title": "Before you start: the three prerequisites"
+      "title": "Before you start: what the walkthroughs assume"
     },
     {
       "id": "redeem-steps",
