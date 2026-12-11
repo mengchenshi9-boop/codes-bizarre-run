@@ -26,6 +26,7 @@ export type UiStrings = {
   copyRow: string;
   copyRowAria: string;
   copied: string;
+  rowCopiedLine: string;
   copyFailed: string;
   copyAllFailed: string;
   copyFailedHint: string;
@@ -70,9 +71,12 @@ export type UiStrings = {
   watchDiscordLink: string;
   watchCaption: string;
   emptyWorkingIntro: string;
+  emptyWorkingUpdates: string;
+  emptyWorkingDiscord: string;
   ledgerHeadSource: string;
   ledgerHeadClaim: string;
   conflictCaption: string;
+  boardLegendCaption: string;
   galleryCaption: string;
   faqHeading: string;
   formTitle: string;
@@ -117,6 +121,7 @@ const en: UiStrings = {
   copyRow: "Copy",
   copyRowAria: "Copy code {code}",
   copied: "Copied ✓",
+  rowCopiedLine: "Copied {code} — paste it into the game's Enter Code box.",
   copyFailed: "Press Ctrl+C",
   copyAllFailed:
     "Copy didn't go through — the browser refused the clipboard. Nothing was copied; tap a code chip, then press Ctrl+C (or ⌘C).",
@@ -163,10 +168,13 @@ const en: UiStrings = {
   jumpUpdates: "Update log",
   watchUpdatesLink: "See what changed since the last check",
   conflictCaption: "Each band is one list's own dated position — newest first.",
+  boardLegendCaption: "The row colors the codes board uses.",
   watchDiscordLink: "Where new codes drop first",
   watchCaption:
     "New codes are announced in community channels first — the watch list below points you at where.",
-  emptyWorkingIntro: "Nothing is marked working right now —",
+  emptyWorkingIntro: "No code is marked working right now — ",
+  emptyWorkingUpdates: "see what changed since the last check",
+  emptyWorkingDiscord: "where new codes drop first",
   ledgerHeadSource: "Source, with date",
   ledgerHeadClaim: "What its list shows",
   galleryCaption: "The sport behind the game: dirt tracks, starting gates and dusk runs. The world the codes drop into.",

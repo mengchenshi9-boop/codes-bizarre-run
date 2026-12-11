@@ -92,10 +92,24 @@
       "variant": "list"
     }
   ],
+  "faq": [
+    {
+      "question": "Do A Bizarre Run codes expire?",
+      "answer": "Yes. Milestone and event codes rotate without warning: 100KLIKES was listed working by Sportskeeda on Nov 9, and both newer lists have since dropped it, so the table marks it expired. The [update log](/updates/) records every retirement with its date."
+    },
+    {
+      "question": "Why does my code say invalid even though I copied it exactly?",
+      "answer": "Two different causes look identical. One is an entry slip: a trailing space or a lowercase letter fails silently, so re-copy from the table instead of retyping. The other is a code you have already redeemed — codes work once per account, and a redeemed code refuses a second time however perfectly you type it."
+    },
+    {
+      "question": "Can I redeem a code on a new account?",
+      "answer": "Yes, if the code still works and this account has never used it: the once-per-account limit counts redemptions, so a fresh account can redeem a code your old one never did. The prerequisites still apply, though — finish the tutorial and unlock the second stage first, or the game refuses the code even on a new account."
+    }
+  ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "A Bizarre Run Code Not Working? Why and How to Fix It",
-    "dateModified": "2026-11-29"
+    "dateModified": "2026-12-07"
   }
 }
