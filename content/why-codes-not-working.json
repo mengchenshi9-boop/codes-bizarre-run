@@ -17,78 +17,112 @@
   ],
   "sections": [
     {
-      "id": "the-four-causes",
-      "title": "The four causes",
       "body": "Work down this list in order: a refused code is almost always one of these.",
+      "id": "the-four-causes",
       "items": [
         {
-          "title": "Typo or casing",
-          "body": "The entry box is exact: codes are capital letters with no spaces ([A Bizarre Run Wiki](https://a-bizarre-run.wiki/codes/)). Re-copy from the table instead of retyping; a trailing space or a lowercase letter fails silently."
+          "body": "The entry box is exact: codes are capital letters with no spaces ([A Bizarre Run Wiki](https://a-bizarre-run.wiki/codes/)). Re-copy from the table instead of retyping; a trailing space or a lowercase letter fails silently.",
+          "title": "Typo or casing"
         },
         {
-          "title": "Already redeemed on this account",
-          "body": "Codes work once per account. A code that worked for you before will refuse a second time, and there is no way to redeem it again."
+          "body": "Codes work once per account. A code that worked for you before will refuse a second time, and there is no way to redeem it again.",
+          "title": "Already redeemed on this account"
         },
         {
-          "title": "Prerequisites not cleared",
-          "body": "The walkthroughs' redeem steps assume you finished the tutorial and unlocked the second stage; the [redeem guide](/redeem/) lists exactly what to clear first."
+          "body": "The walkthroughs' redeem steps assume you finished the tutorial and unlocked the second stage; the [redeem guide](/redeem/) lists exactly what to clear first.",
+          "title": "Prerequisites not cleared"
         },
         {
-          "title": "The code expired",
-          "body": "Milestone and event codes rotate without warning. 100KLIKES was listed working by Sportskeeda on Nov 9; both newer lists have since dropped it, so the table marks it expired. The [update log](/updates/) records every retirement with its date."
-        }
-      ]
-    },
-    {
-      "id": "what-the-statuses-mean",
-      "title": "What the table's statuses mean",
-      "body": "The table marks a row Working when a dated source names it working and no newer source contradicts it; Expired when a dated source retired it and no newer source revives it; Unconfirmed when only one source lists it and none has corroborated. STAGE3FIX is the one row in that last group today: Pocket Tactics listed it on Nov 22 and no other list has mentioned it since.",
-      "items": []
-    },
-    {
-      "id": "what-to-do-next",
-      "title": "What to do next",
-      "body": "If none of the four causes matches, the fastest paths are these.",
-      "items": [
-        {
-          "title": "Re-copy from the table",
-          "body": "Filter [the codes page](/) to Working and press a row's copy button."
-        },
-        {
-          "title": "Check the update log",
-          "body": "The [update log](/updates/) records every change since November 9 with dates."
-        },
-        {
-          "title": "Report the code",
-          "body": "Still refused? [Tell us](/contact/) the code and what the game answered."
+          "body": "Milestone and event codes rotate without warning. 100KLIKES was listed working by Sportskeeda on Nov 9; both newer lists have since dropped it, so the table marks it expired. The [update log](/updates/) records every retirement with its date.",
+          "title": "The code expired"
         }
       ],
+      "title": "The four causes"
+    },
+    {
+      "body": "Expired codes keep appearing on other sites' \"working\" lists for a simple reason: those lists are copied from each other and only updated when someone remembers. A list dated Nov 9 that nobody has touched since still shows 100KLIKES as working, even though both fresher lists have dropped it. This table takes the opposite rule — the newest dated claim wins — and every verdict on it names its source and its date, so you can see how fresh each answer is instead of trusting a page with no date at all.",
+      "id": "why-expired-still-listed",
+      "items": [
+        {
+          "body": "A \"working\" code with no date is only as good as the day it was written.",
+          "title": "Undated lists rot silently"
+        },
+        {
+          "body": "Sites refresh the intro paragraph, not the rows; the code table freezes while the page looks current.",
+          "title": "Copied lists outlive their sources"
+        },
+        {
+          "body": "This site's verdicts each name their source and date, so staleness is visible on the row.",
+          "title": "Dates on every row"
+        }
+      ],
+      "title": "Why other sites still list expired codes as working"
+    },
+    {
+      "body": "Before you walk into the game and try a dead code, spend thirty seconds on these two checks.",
+      "id": "two-step-self-check",
+      "items": [
+        {
+          "body": "First, look at the date on whichever list you are reading. A list with no date, or one older than the newest list you can find, is working from stale information — assume its verdicts are behind. The [codes page](/) shows a date next to every source it cites.",
+          "title": "Step 1: check the date first"
+        },
+        {
+          "body": "Second, open both dated sources behind the row and read what each says. When they agree, the verdict is solid; when they disagree — as with 300KLIKES, retired by Pocket Tactics on Nov 22 but still listed by Try Hard Guides on Nov 27 — the newer date wins until something newer still says otherwise. That is the same rule this table applies, so checking it yourself takes the site out of the equation entirely.",
+          "title": "Step 2: compare both sources"
+        }
+      ],
+      "title": "Two-step check: dates first, then both sources"
+    },
+    {
+      "body": "The table marks a row Working when a dated source names it working and no newer source contradicts it; Expired when a dated source retired it and no newer source revives it; Unconfirmed when only one source lists it and none has corroborated. STAGE3FIX is the one row in that last group today: Pocket Tactics listed it on Nov 22 and no other list has mentioned it since.",
+      "id": "what-the-statuses-mean",
+      "items": [],
+      "title": "What the table's statuses mean"
+    },
+    {
+      "body": "If none of the four causes matches, the fastest paths are these.",
+      "id": "what-to-do-next",
+      "items": [
+        {
+          "body": "Filter [the codes page](/) to Working and press a row's copy button.",
+          "title": "Re-copy from the table"
+        },
+        {
+          "body": "The [update log](/updates/) records every change since November 9 with dates.",
+          "title": "Check the update log"
+        },
+        {
+          "body": "Still refused? [Tell us](/contact/) the code and what the game answered.",
+          "title": "Report the code"
+        }
+      ],
+      "title": "What to do next",
       "variant": "list"
     },
     {
-      "id": "when-two-sources-disagree",
-      "title": "When two sources disagree",
       "body": "300KLIKES shows how the table handles a live disagreement: Pocket Tactics retired it on Nov 22, while Try Hard Guides' Nov 27 list keeps it working. The row shows both claims side by side and marks the code Working, because the newer dated claim wins until a newer one says otherwise.",
-      "items": []
+      "id": "when-two-sources-disagree",
+      "items": [],
+      "title": "When two sources disagree"
     },
     {
-      "id": "sources",
-      "title": "Where these causes come from",
       "body": "Each cause above is checked against dated, public sources rather than forum chatter.",
+      "id": "sources",
       "items": [
         {
-          "title": "Try Hard Guides — Nov 27, 2026",
-          "body": "The freshest full list, including its redeem notes. [tryhardguides.com/a-bizarre-run-codes](https://tryhardguides.com/a-bizarre-run-codes/)"
+          "body": "The freshest full list, including its redeem notes. [tryhardguides.com/a-bizarre-run-codes](https://tryhardguides.com/a-bizarre-run-codes/)",
+          "title": "Try Hard Guides — Nov 27, 2026"
         },
         {
-          "title": "Pocket Tactics — Nov 22, 2026",
-          "body": "The list rewrite and its expiry calls. [pockettactics.com/a-bizarre-run](https://www.pockettactics.com/a-bizarre-run)"
+          "body": "The list rewrite and its expiry calls. [pockettactics.com/a-bizarre-run](https://www.pockettactics.com/a-bizarre-run)",
+          "title": "Pocket Tactics — Nov 22, 2026"
         },
         {
-          "title": "A Bizarre Run Wiki — checked Nov 21, 2026",
-          "body": "Casing rules, one-use-per-account and the source timeline. [a-bizarre-run.wiki/codes](https://a-bizarre-run.wiki/codes/)"
+          "body": "Casing rules, one-use-per-account and the source timeline. [a-bizarre-run.wiki/codes](https://a-bizarre-run.wiki/codes/)",
+          "title": "A Bizarre Run Wiki — checked Nov 21, 2026"
         }
       ],
+      "title": "Where these causes come from",
       "variant": "list"
     }
   ],

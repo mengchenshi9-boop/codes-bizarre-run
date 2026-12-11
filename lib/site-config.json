@@ -154,7 +154,7 @@
       "copyContractRef": "copy:3ee482b37db3d4a9c658d665e83953507f436373ba1f1b7a762ecd5bcafa07b1",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-01"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/why-codes-not-working/",
@@ -182,7 +182,7 @@
       "copyContractRef": "copy:c5714af2a9078ddb063b8d92ec6bb15567f55691d7875133668600a3065ef0f5",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-01"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/items/",
