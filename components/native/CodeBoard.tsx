@@ -597,7 +597,7 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
                       </span>
                     </td>
                     <td className="c-reward" data-label={ui.tableHead[1]}>
-                      {row.cells[1]}
+                      <InlineText text={row.cells[1]} />
                     </td>
                     <td className="c-status" data-label={ui.tableHead[2]}>
                       <span className={`checkpoint checkpoint--${row.status}`} aria-hidden="true" />
