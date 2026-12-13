@@ -148,6 +148,7 @@ export function EntryList({
  *  declares one — no page-local table copy. */
 export function DataTable({ table }: { table: NonNullable<PageSection["table"]> }) {
   return (
+    <div className="ss-scroll">
     <table className="ledger-table">
         {table.caption ? <caption>{table.caption}</caption> : null}
         <thead>
@@ -169,6 +170,7 @@ export function DataTable({ table }: { table: NonNullable<PageSection["table"]> 
           ))}
         </tbody>
     </table>
+    </div>
   );
 }
 

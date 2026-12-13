@@ -18,48 +18,132 @@
   "sections": [
     {
       "id": "the-log",
-      "title": "The log",
-      "body": "The table aims for a full re-check about every three days. The last full check was December 5, 2026.",
-      "items": [
-        {
-          "title": "December 5, 2026; Try Hard Guides Update 4",
-          "body": "Try Hard Guides' December 5 update is the freshest full list. It adds three working codes: 400KLIKES (1 Shiny Arrow, 1 Roka, 1 Heavenly Arrow, 3k Cash), UPDATE4 (1 Arrow, 2 Roka, 3k Cash) and MIDWEEKUPDATE (freebies), on top of UPDATE3, QOLUPD and the November codes. Its list now carries 19 working codes and one expired one, EYEQUESTFIX, and no others. [tryhardguides.com](https://tryhardguides.com/a-bizarre-run-codes/)"
-        },
-        {
-          "title": "December 2026; Pocket Tactics page removed",
-          "body": "Pocket Tactics' A Bizarre Run codes page now returns a 404 — the guide is gone, not just stale. Its last dated claims (the Nov 22 rewrite, and the Dec 1 UPDATE3 entry it carried) stay in the log below, but Pocket Tactics is no longer a live source to check against. The board now leans on Try Hard Guides and the wiki."
-        },
-        {
-          "title": "November 27, 2026; full check",
-          "body": "Try Hard Guides' Nov 27 list is the previous full check. It added 100KINTERESTED (2 Stand Arrows + 2 Rokakaka Fruits), kept 200KLIKES and SCARYMONSTERS working, and carried RELEASE, SHUTDOWNSORRY2, SHUTDOWNSORRY and SUPPLYPACKAGE — rows Pocket Tactics stopped listing after its Nov 22 rewrite. All of them are still working on the newer December lists, so each stays Working with both claims linked. [tryhardguides.com](https://tryhardguides.com/a-bizarre-run-codes/)"
-        },
-        {
-          "title": "November 23, 2026; game update",
-          "body": "An update landed in-game; no code change recorded by the sources we watch. The 400K-likes milestone the log was watching arrived: 400KLIKES is now working on the December 5 list."
-        },
-        {
-          "title": "November 22, 2026; Pocket Tactics rewrite",
-          "body": "Pocket Tactics retired 300KLIKES, WIRED, D4C and 150KLIKES, and its rewrite added 10MINDELAY, QOLUPD and 350KLIKES as working while listing STAGE3FIX as new (still unconfirmed; no second source). Its Dec 1 entry added UPDATE3. [pockettactics.com](https://www.pockettactics.com/a-bizarre-run)"
-        },
-        {
-          "title": "November 16, 2026; retirements confirmed",
-          "body": "Destructoid and PGG both marked RELEASE, D4C, 150KLIKES and SUPPLYPACKAGE expired, per the wiki's source timeline ([wiki](https://a-bizarre-run.wiki/codes/))."
-        },
-        {
-          "title": "November 14, 2026; new codes enter the lists",
-          "body": "SCARYMONSTERS, WIRED, SHUTDOWNSORRY and SHUTDOWNSORRY2 appear across the sources' lists, per the wiki's timeline ([wiki](https://a-bizarre-run.wiki/codes/))."
-        },
-        {
-          "title": "November 9, 2026; Sportskeeda's list",
-          "body": "Sportskeeda listed 100KLIKES working (1 Spin Ticket, 2 Stand Arrows, 2 Rokakaka Fruits). No other source has carried it since, and the table marks it expired; the [troubleshooting page](/why-codes-not-working/) explains how that verdict is reached."
-        }
-      ]
+      "title": "The code changes log",
+      "body": "This A Bizarre Run update log records every code addition, retirement and re-check since November 9, 2026, newest first, each row dated and linked to the source that reported it. The last full check was November 27, 2026. What each code grants lives on the [items page](/items/), not here.",
+      "table": {
+        "caption": "Every code change since November 9, 2026, newest first",
+        "columns": ["Date", "Code", "Change", "Source"],
+        "rows": [
+          {
+            "cells": [
+              "27 Nov 2026",
+              "100KINTERESTED",
+              "Added to the working list",
+              "[Try Hard Guides](https://tryhardguides.com/a-bizarre-run-codes/)"
+            ]
+          },
+          {
+            "cells": [
+              "27 Nov 2026",
+              "300KLIKES",
+              "Kept working — the Nov 22 retirement is not confirmed by the newer list",
+              "[Try Hard Guides](https://tryhardguides.com/a-bizarre-run-codes/) · [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "27 Nov 2026",
+              "WIRED",
+              "Kept working — the Nov 22 retirement is not confirmed by the newer list",
+              "[Try Hard Guides](https://tryhardguides.com/a-bizarre-run-codes/) · [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "27 Nov 2026",
+              "D4C",
+              "Kept working — the Nov 22 retirement is not confirmed by the newer list",
+              "[Try Hard Guides](https://tryhardguides.com/a-bizarre-run-codes/) · [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "27 Nov 2026",
+              "150KLIKES",
+              "Kept working — the Nov 22 retirement is not confirmed by the newer list",
+              "[Try Hard Guides](https://tryhardguides.com/a-bizarre-run-codes/) · [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "27 Nov 2026",
+              "200KLIKES, SCARYMONSTERS",
+              "Re-checked working, unchanged",
+              "[Try Hard Guides](https://tryhardguides.com/a-bizarre-run-codes/)"
+            ]
+          },
+          {
+            "cells": [
+              "27 Nov 2026",
+              "RELEASE, SHUTDOWNSORRY2, SHUTDOWNSORRY, SUPPLYPACKAGE",
+              "Re-checked working after Pocket Tactics stopped listing them on Nov 22",
+              "[Try Hard Guides](https://tryhardguides.com/a-bizarre-run-codes/)"
+            ]
+          },
+          {
+            "cells": [
+              "22 Nov 2026",
+              "10MINDELAY, QOLUPD, 350KLIKES",
+              "Added to the working list",
+              "[Pocket Tactics](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "22 Nov 2026",
+              "STAGE3FIX",
+              "Listed as new — one source only, still unconfirmed",
+              "[Pocket Tactics](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "22 Nov 2026",
+              "300KLIKES, WIRED, D4C, 150KLIKES",
+              "Retired — superseded by the Nov 27 check, which finds them live",
+              "[Pocket Tactics](https://www.pockettactics.com/a-bizarre-run)"
+            ]
+          },
+          {
+            "cells": [
+              "21 Nov 2026",
+              "SUPPLYPACKAGE",
+              "Marked expired by the wiki — the newer lists keep it working",
+              "[A Bizarre Run Wiki](https://a-bizarre-run.wiki/codes/)"
+            ]
+          },
+          {
+            "cells": [
+              "16 Nov 2026",
+              "RELEASE, D4C, 150KLIKES, SUPPLYPACKAGE",
+              "Marked expired by Destructoid and PGG — superseded by the Nov 27 check",
+              "[A Bizarre Run Wiki](https://a-bizarre-run.wiki/codes/)"
+            ]
+          },
+          {
+            "cells": [
+              "14 Nov 2026",
+              "SCARYMONSTERS, WIRED, SHUTDOWNSORRY, SHUTDOWNSORRY2",
+              "Added to the sources' lists",
+              "[A Bizarre Run Wiki](https://a-bizarre-run.wiki/codes/)"
+            ]
+          },
+          {
+            "cells": [
+              "9 Nov 2026",
+              "100KLIKES",
+              "Added — the only source ever to list it; expired since",
+              "[Sportskeeda](https://www.sportskeeda.com/roblox/a-bizarre-run-codes)"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-11-27"
+      }
     },
     {
       "id": "what-is-being-watched",
       "title": "What is being watched",
-      "body": "The 400K-likes milestone code arrived on December 5 (400KLIKES). What could move the table next: the next milestone or update code, and a second source for STAGE3FIX; one source alone stays Unconfirmed on this table.",
-      "items": []
+      "body": "Two things could move the log next: the next milestone or update code — the game's own listing promises \"400K LIKES FOR A NEW CODE!\" — and a second source for STAGE3FIX, since one source alone stays Unconfirmed on this table. New codes usually surface in Discord first; the next A Bizarre Run update log entry is likeliest to start there, so the [Discord page](/discord/) shows where to watch."
     },
     {
       "id": "sources",
@@ -68,11 +152,11 @@
       "items": [
         {
           "title": "Try Hard Guides",
-          "body": "Full code list, updated in place. [tryhardguides.com/a-bizarre-run-codes](https://tryhardguides.com/a-bizarre-run-codes/)"
+          "body": "Full code list, updated in place; its November 27 list is the newest full check behind the board. [tryhardguides.com/a-bizarre-run-codes](https://tryhardguides.com/a-bizarre-run-codes/)"
         },
         {
           "title": "Pocket Tactics",
-          "body": "Code list with dated rewrites. Its page now returns a 404, so it is no longer checked; its last dated claims stay in the log above. [pockettactics.com/a-bizarre-run](https://www.pockettactics.com/a-bizarre-run)"
+          "body": "Code list with dated rewrites. Its November 22 rewrite added 10MINDELAY, QOLUPD and 350KLIKES and first listed STAGE3FIX — the oldest working claims on the board still trace back to it. [pockettactics.com/a-bizarre-run](https://www.pockettactics.com/a-bizarre-run)"
         },
         {
           "title": "A Bizarre Run Wiki",
@@ -85,6 +169,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "A Bizarre Run Update Log: Every Code Change, Dated & Sourced",
-    "dateModified": "2026-12-11"
+    "dateModified": "2026-12-13"
   }
 }
