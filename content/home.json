@@ -368,21 +368,7 @@
     {
       "id": "how-we-decide",
       "title": "How each status is decided",
-      "body": "A row is only as good as its check. Every status on the board comes from a source, dated the day we read it. When two dated lists disagree, the newer list wins — the row keeps both claims linked so you can judge them yourself, and every check since November 9 sits in the update log.",
-      "items": [
-        {
-          "title": "Working",
-          "body": "A recently updated source names it working, and no newer source contradicts it: the row shows that source and its date."
-        },
-        {
-          "title": "Expired",
-          "body": "A newer source dropped it from its working list, or it vanished from every list — dated and linked either way."
-        },
-        {
-          "title": "Unconfirmed",
-          "body": "One source names it, no reward detail exists, and we have not seen a second claim. The row says so instead of guessing."
-        }
-      ]
+      "body": "A row is only as good as its check. Every status on the board comes from a source, dated the day we read it. When two dated lists disagree, the newer list wins — the row keeps both claims linked so you can judge them yourself, and every check since November 9 sits in the [update log](/updates/). What Working, Expired and Unconfirmed each require, and the three-day re-check behind them, is on the [about page](/about/)."
     },
     {
       "id": "when-sources-disagree",
@@ -390,27 +376,15 @@
       "body": "The big code lists do not agree with each other right now, so every row carries its own dated claims instead of hiding them. When two sources disagree, the newer dated claim decides the status, and each disputed row links both pages so you can judge it yourself. Why codes get retired, and what to do when one fails, is on the [why codes stop working](/why-codes-not-working/) page.",
       "items": [
         {
-          "title": "Try Hard Guides, Nov 27",
-          "body": "Lists 15 codes as working — the dated list behind the Nov 27 rows still marked working on the board. [tryhardguides.com/a-bizarre-run-codes](https://tryhardguides.com/a-bizarre-run-codes/) Judged against [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run), the older list it displaces."
-        },
-        {
-          "title": "Pocket Tactics, Nov 22",
-          "body": "Pocket Tactics retired it on Nov 22 for 300KLIKES, WIRED, D4C and 150KLIKES, then added 10MINDELAY, QOLUPD, 350KLIKES and STAGE3FIX in the same rewrite — the oldest working claims on the board still trace back to this list. [pockettactics.com/a-bizarre-run](https://www.pockettactics.com/a-bizarre-run) The board keeps those four codes working because the newer [Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/) list, dated five days on, still finds them live."
-        },
-        {
-          "title": "A Bizarre Run Wiki, Nov 21",
-          "body": "Details the freebie rows the media lists leave at one word: SCARYMONSTERS and WIRED as 2 [Stand Arrows](/items/) + 2 [Rokakaka Fruits](/items/), SHUTDOWNSORRY and SHUTDOWNSORRY2 as 1 [Stand Arrow](/items/) + 1 [Rokakaka Fruit](/items/) where the newer lists say only \"Freebies\", and 200KLIKES as Free Spins — a reward no media list names. It already shows SUPPLYPACKAGE expired there, listed as 1 [Spin Ticket](/items/) + 2 [Rokakaka Fruits](/items/) + 2 [Stand Arrows](/items/). [a-bizarre-run.wiki/codes](https://a-bizarre-run.wiki/codes/) The board keeps the Nov 27 statuses: the wiki was checked six days earlier, and the newer lists still find those codes live."
-        },
-        {
-          "title": "Sportskeeda, Nov 9",
-          "body": "Recognizes only 100KLIKES as working: a code both newer lists have since dropped. [sportskeeda.com/roblox/a-bizarre-run-codes](https://www.sportskeeda.com/roblox/a-bizarre-run-codes) The board follows the newer lists — [Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/) and [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run), which both drop it — so it shows expired."
+          "title": "Pocket Tactics, Nov 22 — the oldest list the board still keeps",
+          "body": "Pocket Tactics retired it on Nov 22 for 300KLIKES, WIRED, D4C and 150KLIKES, then added 10MINDELAY, QOLUPD, 350KLIKES and STAGE3FIX in the same rewrite — the oldest working claims on the board still trace back to this list. [pockettactics.com/a-bizarre-run](https://www.pockettactics.com/a-bizarre-run) The board keeps those four codes working because the newer [Try Hard Guides, Nov 27](https://tryhardguides.com/a-bizarre-run-codes/) list, dated five days on, still finds them live. The wiki's Nov 21 reward detail and Sportskeeda's Nov 9 drop are dated and linked on their own rows above, and every full check sits in the update log."
         }
       ]
     },
     {
       "id": "next-code-watch",
       "title": "The next new code",
-      "body": "The game's own \"400K LIKES FOR A NEW CODE!\" promise has landed: 400KLIKES joined the board with the December 5, 2026 check, alongside UPDATE4, MIDWEEKUPDATE and UPDATE3. The next nodes to watch are the developer's next update push and the 450KLIKES milestone — the game's own listing is where each promise appears first. When one drops, this table changes first and the update log records the date.",
+      "body": "The game's own \"400K LIKES FOR A NEW CODE!\" promise has landed: 400KLIKES joined the board with the December 5, 2026 check, alongside UPDATE4, MIDWEEKUPDATE and UPDATE3. The next nodes to watch are the developer's next update push and the 450KLIKES milestone — when one drops, this table changes first and the update log records the date.",
       "items": [
         {
           "title": "Where codes appear first",
