@@ -240,7 +240,6 @@ export function HomePage({ route, content, config }: PageProps) {
             <div className="stage-grid">
               <div>
                 <h1>{content.h1}</h1>
-                <p className="lede"><InlineText text={content.heroText} /></p>
               </div>
               <figure className="stage-photo">
                 <img
@@ -269,10 +268,12 @@ export function HomePage({ route, content, config }: PageProps) {
                   }}
                   ui={ui}
                   contactHref="/contact/"
-                  whyHref="/why-codes-not-working/"
                   updatesHref="/updates/"
                   discordHref="/discord/"
                 />
+                <p className="lede lede-under">
+                  <InlineText text={content.heroText} />
+                </p>
                 <aside className="redeem-conditions" aria-labelledby="redeem-conditions-h">
                   <h2 id="redeem-conditions-h">Before you redeem a code</h2>
                   <table>
