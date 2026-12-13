@@ -36,10 +36,10 @@
       "title": "First: check the status column on the code table"
     },
     {
-      "body": "The table marks a row Working when a dated source names it working and no newer source contradicts it; Expired when a dated source retired it and no newer source revives it; Unconfirmed when only one source lists it and none has corroborated. STAGE3FIX is the one row in that last group today: Pocket Tactics listed it on Nov 22 and no other list has mentioned it since.",
+      "body": "A status is a snapshot, not a verdict for good: rows move as the dated lists move. The [code changes log](/updates/) records every one of those moves with its date, newest first — an addition, a retirement or a re-check, each traced to the source that reported it.",
       "id": "what-the-statuses-mean",
       "items": [],
-      "title": "What the table's statuses mean"
+      "title": "How a row's status changes"
     },
     {
       "body": "Expired codes keep appearing on other sites' \"working\" lists for a simple reason: those lists are copied from each other and only updated when someone remembers. A list dated Nov 9 that nobody has touched since still shows 100KLIKES as working, even though both fresher lists have dropped it. This table takes the opposite rule — the newest dated claim wins — and every verdict on it names its source and its date, so you can see how fresh each answer is instead of trusting a page with no date at all. That is also how an A Bizarre Run expired codes list survives on a competitor's page: each entry was true on the day it was written, and nothing re-checks it afterwards.",

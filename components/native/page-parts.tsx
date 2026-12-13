@@ -244,6 +244,9 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
             className={wide ? "reading-block reading-block--wide" : "reading-block"}
           >
             <h2>{s.title}</h2>
+            {s.aliases?.map((a) => (
+              <span key={a} id={a} />
+            ))}
             <InlineText text={s.body} />
             {s.steps?.length ? <Steps steps={s.steps} /> : null}
             {s.table ? <DataTable table={s.table} /> : null}

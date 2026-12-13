@@ -18,6 +18,7 @@
   "sections": [
     {
       "id": "find-the-official-discord",
+      "aliases": ["the-public-servers", "the-official-places"],
       "title": "How to find the official A Bizarre Run Discord",
       "body": "Start from the game itself, not from a search result. The official A Bizarre Run Discord invite, where the developer publishes one, sits behind the game's Roblox page and its community — those two places carry the developer's own word, and everything else is a fan server until it proves otherwise.",
       "items": [
@@ -37,6 +38,7 @@
     },
     {
       "id": "which-server-to-trust",
+      "aliases": ["how-this-site-uses-discord"],
       "title": "Which server to trust: a checklist",
       "body": "Work the list in order; a server that fails the first two steps is a fan server no matter what its banner says.",
       "steps": [
@@ -64,6 +66,7 @@
     },
     {
       "id": "what-discord-is-good-for",
+      "aliases": ["where-codes-surface-first"],
       "title": "What the A Bizarre Run Discord is useful for",
       "body": "Used with the checklist above, the A Bizarre Run Discord is the fastest of the three things it is genuinely good for.",
       "items": [

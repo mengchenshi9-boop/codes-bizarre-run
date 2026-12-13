@@ -1,5 +1,5 @@
 {
-  "title": "A Bizarre Run Rewards: Code Rewards and Item Rewards, Dated",
+  "title": "A Bizarre Run Items: Code Rewards and Item Rewards, Dated",
   "description": "A Bizarre Run rewards explained: what each code grants — Cash, Stand Arrows, Rokakaka Fruits and Spin Tickets — with amounts, source dates, both sides of every disagreement, and how to use each item.",
   "h1": "A Bizarre Run rewards: what each item does and which code granted it",
   "heroText": "Five items, each with what it does and which dated codes granted it; no invented numbers, and where a source goes quiet, the page says so.",
@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "Cash",
-          "body": "The shop currency. 10MINDELAY granted 2,000 (working, Nov 27, named by both current lists); STAGE3FIX is unconfirmed — one list names the code, none itemises a reward. What a balance buys: the starter horse, Spin Tickets and arena re-entries."
+          "body": "The shop currency. 10MINDELAY granted 2,000 (working, Nov 27, named by both current lists); STAGE3FIX is unconfirmed — one list names the code, none itemises a reward. 300KLIKES, D4C and RELEASE also grant it, and no dated source totals those amounts — the breakdown table keeps their wording rather than a figure."
         },
         {
           "title": "Stand Arrows",
@@ -215,7 +215,7 @@
         },
         {
           "title": "The A Bizarre Run Rokakaka fruit: reset and reroll",
-          "body": "The A Bizarre Run Rokakaka fruit is the reset item: use it from your inventory and your stand resets, so you can reroll for a different one. Arrows and fruits arrive as matching pairs — 2 each from 100KINTERESTED, 350KLIKES and 250KLIKES, plus 2 more from 150KLIKES (Try Hard Guides, Nov 27). 100KLIKES granted them too, before it dropped off every list after Nov 9 ([why that code stopped working](/why-codes-not-working/))."
+          "body": "The A Bizarre Run Rokakaka fruit is the reset item: use it from your inventory and your stand resets, so you can reroll for a different one. Arrows and fruits arrive as matching pairs — 2 each from 100KINTERESTED, 350KLIKES and 250KLIKES, plus 2 more from 150KLIKES (Try Hard Guides, Nov 27). Because the fruits arrive beside the arrows, one milestone redeem covers both moves: use an arrow for the fresh roll, and spend a fruit only if the stand it rolled still is not the one you want."
         },
         {
           "title": "A Bizarre Run spin tickets: the unitemised reward",
@@ -278,7 +278,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "A Bizarre Run Rewards: Code Rewards and Item Rewards, Dated",
+    "name": "A Bizarre Run Items: Code Rewards and Item Rewards, Dated",
     "dateModified": "2026-12-12"
   }
 }

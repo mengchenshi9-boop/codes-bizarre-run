@@ -63,6 +63,7 @@ export type PageSection = {
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
+  aliases?: string[];
   steps?: { title: string; body: string; image?: PageImage }[];
   faq?: { question: string; answer: string }[];
 };
