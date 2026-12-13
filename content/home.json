@@ -1,11 +1,11 @@
 {
-  "title": "Codes Bizarre Run — Working Codes, Checked Nov 27",
-  "description": "Every working A Bizarre Run code as of November 27, 2026, each with its reward, status and source — plus how to redeem codes and why codes stop working.",
+  "title": "Codes Bizarre Run — Working Codes, Checked Dec 5, 2026",
+  "description": "Every working A Bizarre Run code as of December 5, 2026, each with its reward, status and source — plus how to redeem codes and why codes stop working.",
   "h1": "Codes Bizarre Run: every code that works right now",
-  "heroText": "15 working codes right now, each dated and sourced.",
+  "heroText": "19 working codes right now, each dated and sourced.",
   "ctas": [
     {
-      "label": "Copy all 15 working codes",
+      "label": "Copy all 19 working codes",
       "href": "/",
       "primary": true
     },
@@ -39,6 +39,66 @@
           "Source"
         ],
         "rows": [
+          {
+            "cells": [
+              "400KLIKES",
+              "1 [Shiny Stand Arrow](/items/) + 1 [Rokakaka Fruit](/items/) + 1 Heavenly Arrow + 3K [Cash](/items/)",
+              "working",
+              "[Try Hard Guides, Dec 5](https://tryhardguides.com/a-bizarre-run-codes/)"
+            ],
+            "status": "working",
+            "recordKey": "code-400klikes",
+            "evidenceRefs": [
+              "ev_034"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://tryhardguides.com/a-bizarre-run-codes/"
+          },
+          {
+            "cells": [
+              "UPDATE4",
+              "1 [Stand Arrow](/items/) + 2 [Rokakaka Fruits](/items/) + 3K [Cash](/items/)",
+              "working",
+              "[Try Hard Guides, Dec 5](https://tryhardguides.com/a-bizarre-run-codes/)"
+            ],
+            "status": "working",
+            "recordKey": "code-update4",
+            "evidenceRefs": [
+              "ev_034"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://tryhardguides.com/a-bizarre-run-codes/"
+          },
+          {
+            "cells": [
+              "MIDWEEKUPDATE",
+              "Freebies",
+              "working",
+              "[Try Hard Guides, Dec 5](https://tryhardguides.com/a-bizarre-run-codes/)"
+            ],
+            "status": "working",
+            "recordKey": "code-midweekupdate",
+            "evidenceRefs": [
+              "ev_034"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://tryhardguides.com/a-bizarre-run-codes/"
+          },
+          {
+            "cells": [
+              "UPDATE3",
+              "Freebies",
+              "working",
+              "[Try Hard Guides, Dec 5](https://tryhardguides.com/a-bizarre-run-codes/)"
+            ],
+            "status": "working",
+            "recordKey": "code-update3",
+            "evidenceRefs": [
+              "ev_034"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://tryhardguides.com/a-bizarre-run-codes/"
+          },
           {
             "cells": [
               "100KINTERESTED",
@@ -302,7 +362,7 @@
             "sourceUrl": "https://www.pockettactics.com/a-bizarre-run"
           }
         ],
-        "lastCheckedAt": "2026-11-27"
+        "lastCheckedAt": "2026-12-05"
       }
     },
     {
@@ -331,7 +391,7 @@
       "items": [
         {
           "title": "Try Hard Guides, Nov 27",
-          "body": "Lists 15 codes as working — the dated list behind every row marked working on the board today. [tryhardguides.com/a-bizarre-run-codes](https://tryhardguides.com/a-bizarre-run-codes/) Judged against [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run), the older list it displaces."
+          "body": "Lists 15 codes as working — the dated list behind the Nov 27 rows still marked working on the board. [tryhardguides.com/a-bizarre-run-codes](https://tryhardguides.com/a-bizarre-run-codes/) Judged against [Pocket Tactics, Nov 22](https://www.pockettactics.com/a-bizarre-run), the older list it displaces."
         },
         {
           "title": "Pocket Tactics, Nov 22",
@@ -350,7 +410,7 @@
     {
       "id": "next-code-watch",
       "title": "The next new code",
-      "body": "The game's own listing promises \"400K LIKES FOR A NEW CODE!\" and its last update landed November 23, so a fresh code is likely close. When it drops, this table changes first and the update log records the date.",
+      "body": "The game's own \"400K LIKES FOR A NEW CODE!\" promise has landed: 400KLIKES joined the board with the December 5, 2026 check, alongside UPDATE4, MIDWEEKUPDATE and UPDATE3. The next nodes to watch are the developer's next update push and the 450KLIKES milestone — the game's own listing is where each promise appears first. When one drops, this table changes first and the update log records the date.",
       "items": [
         {
           "title": "Where codes appear first",
@@ -385,7 +445,7 @@
     },
     {
       "question": "Why did a code stop working?",
-      "answer": "Codes retire when the developer replaces them or a milestone passes. The why-codes-not-working page covers the four usual causes, and the update log records every check since November 9."
+      "answer": "Codes retire when the developer replaces them or a milestone passes — 100KLIKES went that way. The board was last fully checked December 5, 2026: 19 codes work right now, including the new 400KLIKES, UPDATE4, MIDWEEKUPDATE and UPDATE3. The why-codes-not-working page covers the four usual causes, and the update log records every check since November 9."
     },
     {
       "question": "Is this page official?",
@@ -403,7 +463,7 @@
           "name": "Codes Bizarre Run"
         },
         "datePublished": "2026-11-27",
-        "dateModified": "2026-11-29"
+        "dateModified": "2026-12-05"
       },
       {
         "@type": "FAQPage",
@@ -429,7 +489,7 @@
             "name": "Why did a code stop working?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Codes retire when the developer replaces them or a milestone passes. The why-codes-not-working page covers the four usual causes, and the update log records every check since November 9."
+              "text": "Codes retire when the developer replaces them or a milestone passes — 100KLIKES went that way. The board was last fully checked December 5, 2026: 19 codes work right now, including the new 400KLIKES, UPDATE4, MIDWEEKUPDATE and UPDATE3. The why-codes-not-working page covers the four usual causes, and the update log records every check since November 9."
             }
           },
           {
