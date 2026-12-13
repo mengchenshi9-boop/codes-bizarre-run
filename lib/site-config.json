@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Codes Bizarre Run — Working A Bizarre Run Codes, Every Row Sourced",
-      "description": "Every A Bizarre Run code in one board: working, expired and unconfirmed rows, each dated and linked to the source that named it — plus how to redeem codes and why codes stop working.",
+      "title": "Codes Bizarre Run — Working Codes, Checked Dec 5, 2026",
+      "description": "Every working A Bizarre Run code as of December 5, 2026, each with its reward, status and source — plus how to redeem codes and why codes stop working.",
       "index": true,
       "canonical": "/",
       "navLabel": "Codes",
@@ -238,7 +238,7 @@
       "copyContractRef": "copy:9e6afea6ab36ddbc5609b94913fddf9c718a63b5bffb5ef53878009a6f141384",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-01"
+      "lastModified": "2026-12-13"
     },
     {
       "path": "/discord/",
@@ -266,7 +266,7 @@
       "copyContractRef": "copy:7cc7788ae64317e8c780ce0d8a9595811547f0b1aefb25e4e4c7a3326b0776d0",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-01"
+      "lastModified": "2026-12-13"
     },
     {
       "path": "/about/",

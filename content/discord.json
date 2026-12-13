@@ -1,8 +1,8 @@
 {
   "title": "A Bizarre Run Discord: Where Codes Drop",
-  "description": "Where new A Bizarre Run codes drop first: the public Discord servers, the official Roblox places, and how this site confirms a code before marking it working.",
+  "description": "Where new A Bizarre Run codes drop first: how to find the game's official Discord, which servers to trust, and what the Discord is useful for.",
   "h1": "Where new A Bizarre Run codes drop first",
-  "heroText": "Codes surface in Discord servers hours before media lists update — but neither public server is confirmed official, so this page shows both, the official places, and how the table stays honest.",
+  "heroText": "Codes surface in Discord servers hours before media lists update — here is how to reach the game's own places, how to tell a server worth trusting, and what Discord is actually good for.",
   "ctas": [
     {
       "label": "Back to the working codes",
@@ -17,56 +17,94 @@
   ],
   "sections": [
     {
-      "id": "where-codes-surface-first",
-      "title": "Where codes surface first",
-      "body": "New A Bizarre Run codes appear in Discord servers hours before the media lists catch up. The game's Roblox page links its community out but names neither server as official, and the wiki that tracks the game says outright it cannot tell which public server the developer runs. Judge a server by its pinned rules and announcement channels before trusting its codes.",
-      "items": []
-    },
-    {
-      "id": "the-public-servers",
-      "title": "The public servers",
-      "body": "Two large public servers carry the game's name. Both invites were live at the wiki's November 21 check.",
-      "items": [
-        {
-          "title": "A Bizarre Run (invite: abizarrerun)",
-          "body": "About 278,000 members. Linked from Destructoid's coverage as the game's community hub. [discord.com/invite/abizarrerun](https://discord.com/invite/abizarrerun)"
-        },
-        {
-          "title": "A Bizarre Run Official (invite: bizarrerun)",
-          "body": "About 45,000 members. Surfaces in search alongside the game's name. [discord.com/invite/bizarrerun](https://discord.com/invite/bizarrerun)"
-        },
-        {
-          "title": "Neither is confirmed official",
-          "body": "The game's Roblox page and the wiki's links page name neither server as the developer's own. If a server's codes channel disagrees with the dated media lists, the [table](/) sides with the lists until a second source corroborates."
-        }
-      ]
-    },
-    {
-      "id": "the-official-places",
-      "title": "The official places",
-      "body": "Two places carry the developer's own word: the game page and its community.",
+      "id": "find-the-official-discord",
+      "title": "How to find the official A Bizarre Run Discord",
+      "body": "Start from the game itself, not from a search result. The official A Bizarre Run Discord invite, where the developer publishes one, sits behind the game's Roblox page and its community — those two places carry the developer's own word, and everything else is a fan server until it proves otherwise.",
       "items": [
         {
           "title": "A Bizarre Run on Roblox",
-          "body": "The game's page, its update notices and its social links. [roblox.com/games/108055619068945](https://www.roblox.com/games/108055619068945/A-Bizarre-Run)"
+          "body": "The game's page: its description, its update notices and its social links. [roblox.com/games/108055619068945](https://www.roblox.com/games/108055619068945/A-Bizarre-Run)"
         },
         {
           "title": "A Bizarre Run By Current",
-          "body": "The developer's Roblox community, around 520,000 members. [roblox.com/communities/103629467](https://www.roblox.com/communities/103629467/A-Bizarre-Run-By-Current)"
+          "body": "The developer's Roblox community, around 520,000 members — its links are the developer's own. [roblox.com/communities/103629467](https://www.roblox.com/communities/103629467/A-Bizarre-Run-By-Current)"
+        },
+        {
+          "title": "The two large public servers",
+          "body": "abizarrerun (about 278,000 members, linked from Destructoid's coverage as the community hub — [discord.com/invite/abizarrerun](https://discord.com/invite/abizarrerun)) and bizarrerun (about 45,000 members, surfaced by search — [discord.com/invite/bizarrerun](https://discord.com/invite/bizarrerun)). Neither is named official by the game page or the wiki, as of the wiki's November 21 check."
         }
       ]
     },
     {
-      "id": "how-this-site-uses-discord",
-      "title": "How this site uses Discord",
-      "body": "A code that appears only in a Discord post stays Unconfirmed on this table until a dated media list corroborates it — that is why STAGE3FIX is still marked so. The working side of [the codes table](/) only carries codes a dated source has published, and the [update log](/updates/) records each new arrival with its date and source.",
-      "items": []
+      "id": "which-server-to-trust",
+      "title": "Which server to trust: a checklist",
+      "body": "Work the list in order; a server that fails the first two steps is a fan server no matter what its banner says.",
+      "steps": [
+        {
+          "title": "Open the invite from the game's Roblox page",
+          "body": "An invite reached from the game page or the developer's community carries the developer's own word. One found through search, a video comment or a stranger's message is a fan server until it proves otherwise."
+        },
+        {
+          "title": "Read the pinned rules and announcement channels",
+          "body": "A well-run server pins its rules and posts code drops in one dedicated announcements channel. No pinned rules, or codes scattered across random channels, tells you nothing about what is current."
+        },
+        {
+          "title": "Spot scam code channels and fake giveaways",
+          "body": "A channel that asks you to \"verify\" an account to claim a code, links to a \"code generator\", or gates a giveaway behind a click to an outside site is a scam. Real codes are typed in-game on the Codes screen — nothing to download, nothing to claim elsewhere."
+        },
+        {
+          "title": "Never enter your account credentials",
+          "body": "No code, giveaway or staff member ever needs your Roblox password or a login on any page. Anyone who asks is after the account, not the code."
+        },
+        {
+          "title": "Cross-check a Discord code against a dated list",
+          "body": "A code that appears only in a Discord post stays unconfirmed until a dated media list corroborates it. That is why STAGE3FIX stays Unconfirmed on the [codes table](/), and why the [update log](/updates/) records every change with its source."
+        }
+      ]
+    },
+    {
+      "id": "what-discord-is-good-for",
+      "title": "What the A Bizarre Run Discord is useful for",
+      "body": "Used with the checklist above, the A Bizarre Run Discord is the fastest of the three things it is genuinely good for.",
+      "items": [
+        {
+          "title": "Code drops",
+          "body": "New codes appear in Discord hours before the media lists catch up. Watch the announcements channel, then wait for a dated list to corroborate before trusting it — the [update log](/updates/) shows how each code's claim was dated."
+        },
+        {
+          "title": "Patch news",
+          "body": "The game's Roblox page posts the update notice; the Discord announcement channels repeat it, and players confirm within minutes what an update actually changed in the game."
+        },
+        {
+          "title": "Community",
+          "body": "Milestone chatter, loadout questions and retirement talk happen in the large public servers. Weigh what players report against the checklist above and the dated [codes table](/)."
+        }
+      ]
+    },
+    {
+      "id": "discord-faq",
+      "title": "Discord questions players ask",
+      "body": "",
+      "faq": [
+        {
+          "question": "Which server is the official A Bizarre Run Discord?",
+          "answer": "The only places carrying the developer's own word are the game's Roblox page and its community — follow their links. Neither large public server (abizarrerun, bizarrerun) is named official by either, as of the wiki's November 21 check, so judge them by the [checklist above](#which-server-to-trust)."
+        },
+        {
+          "question": "Can a Discord code get my account banned?",
+          "answer": "No — codes are an official feature, and redeeming one in-game is safe. What takes accounts is the scam around them: fake \"generators\" and giveaway pages that ask for a login. Never enter account credentials for a code."
+        },
+        {
+          "question": "Why does a code work for players in Discord but not for me?",
+          "answer": "Milestone codes arrive in waves and retire quietly; a screenshot proves nothing about today. Check the dated [update log](/updates/) for the code's last recorded change, and the [troubleshooting page](/why-codes-not-working/) for the usual causes."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "A Bizarre Run Discord: Where Codes Drop",
-    "dateModified": "2026-11-29"
+    "dateModified": "2026-12-13"
   }
 }
