@@ -77,38 +77,40 @@
       "id": "copy-without-mistakes",
       "title": "Three details that keep the paste from failing",
       "body": "Most refusals that look like dead codes are paste slips. Three details prevent them — and if the paste is clean and the code still refuses, [the failure guide](/why-codes-not-working/) takes the diagnosis from there.",
-      "items": [
-        {
-          "body": "The board's copy buttons put the exact string on the clipboard; retyping invites a trailing space or a swapped letter that fails silently.",
-          "title": "Copy the code, never retype it"
-        },
-        {
-          "body": "Codes are case-sensitive — capital letters with no spaces ([A Bizarre Run Wiki, checked Nov 21](https://a-bizarre-run.wiki/codes/)). The Enter Code field does not trim or lower-case for you.",
-          "title": "Match the box: capitals, no spaces"
-        },
-        {
-          "body": "A code your account has redeemed before refuses a second time however perfectly it is pasted; take a fresh one from [the board's](/) Working rows instead.",
-          "title": "Remember each code redeems once per account"
-        }
-      ]
+      "table": {
+        "caption": "The three paste details and what each one prevents",
+        "columns": ["Paste detail", "Why it matters"],
+        "rows": [
+          {
+            "cells": ["Copy the code, never retype it", "The board's copy buttons put the exact string on the clipboard; retyping invites a trailing space or a swapped letter that fails silently."]
+          },
+          {
+            "cells": ["Match the box: capitals, no spaces", "Codes are case-sensitive — capital letters with no spaces ([A Bizarre Run Wiki, checked Nov 21](https://a-bizarre-run.wiki/codes/)). The Enter Code field does not trim or lower-case for you."]
+          },
+          {
+            "cells": ["Remember each code redeems once per account", "A code your account has redeemed before refuses a second time however perfectly it is pasted; take a fresh one from [the board's](/) Working rows instead."]
+          }
+        ]
+      }
     },
     {
       "body": "Three fixes clear almost every refusal, in this order. [The troubleshooting page](/why-codes-not-working/) walks each cause and its fix in full.",
       "id": "when-a-code-is-refused",
-      "items": [
-        {
-          "body": "A refused code is often a lobby sync glitch; rejoining reloads it.",
-          "title": "Leave the game and rejoin"
-        },
-        {
-          "body": "Codes are case-sensitive — re-paste with capitals and no spaces.",
-          "title": "Re-copy from the codes table"
-        },
-        {
-          "body": "Missing from that list means the code expired; this table drops dead codes within three days.",
-          "title": "Try Hard Guides' Nov 27 list"
-        }
-      ],
+      "table": {
+        "caption": "Three fixes, in the order to try them",
+        "columns": ["Fix", "What it does"],
+        "rows": [
+          {
+            "cells": ["Leave the game and rejoin", "A refused code is often a lobby sync glitch; rejoining reloads it."]
+          },
+          {
+            "cells": ["Re-copy from the codes table", "Codes are case-sensitive — re-paste with capitals and no spaces."]
+          },
+          {
+            "cells": ["Try Hard Guides' Nov 27 list", "Missing from that list means the code expired; this table drops dead codes within three days."]
+          }
+        ]
+      },
       "title": "When the game refuses a code"
     },
     {

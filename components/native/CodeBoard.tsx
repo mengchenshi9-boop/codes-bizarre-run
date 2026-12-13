@@ -33,7 +33,6 @@ type Props = {
   table: BoardTable;
   ui: UiStrings;
   contactHref: string;
-  whyHref: string;
   updatesHref: string;
   discordHref: string;
 };
@@ -80,7 +79,7 @@ function sendEvent(name: string, props: Record<string, number | string>) {
   }
 }
 
-export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Props) {
+export function CodeBoard({ table, ui, updatesHref, discordHref }: Props) {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [copiedRow, setCopiedRow] = useState<string | null>(null);
@@ -624,9 +623,6 @@ export function CodeBoard({ table, ui, whyHref, updatesHref, discordHref }: Prop
                       >
                         {copiedRow === code ? ui.copied : ui.copyRow}
                       </button>
-                      <Link className="not-working" href={whyHref}>
-                        {ui.notWorking}
-                      </Link>
                     </td>
                   </tr>
                 );
