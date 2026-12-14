@@ -1,6 +1,6 @@
 {
   "title": "A Bizarre Run Redeem Codes: How to Redeem, Step by Step",
-  "description": "How to redeem A Bizarre Run codes: where the redeem entry sits in the game, five steps from lobby to reward, three copy details that keep the paste clean, and where a refusal gets diagnosed.",
+  "description": "How to redeem A Bizarre Run codes: where the redeem entry sits in the game, five steps from lobby to reward, the Enter Code typing rules, three paste details, where redeemed rewards land, and where a refusal gets diagnosed.",
   "h1": "How to redeem A Bizarre Run codes",
   "heroText": "The redeem entry, five steps inside the game and the three details that keep a paste clean — written from the game's own interface labels, with each claim linked to its dated source.",
   "ctas": [
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "body": "The prerequisites come from the sources' walkthroughs, which all assume the same starting point — past the tutorial, in the lobby, with the second stage unlocked. They are one-time costs, so clear them once and every later code goes straight to the Enter Code field.",
+      "body": "The prerequisites come from the sources' walkthroughs, which all assume the same starting point — past the tutorial, in the lobby, with the second stage unlocked (Try Hard Guides, Nov 27; Pocket Tactics, Nov 22). They are one-time costs, so clear them once and every later code goes straight to the Enter Code field.",
       "id": "before-you-start",
       "title": "Before you start: what the walkthroughs assume"
     },
@@ -94,6 +94,30 @@
       }
     },
     {
+      "id": "enter-code-typing",
+      "title": "Typing the code into the Enter Code field",
+      "body": "Every A Bizarre Run how-to-redeem route ends at the same place: the Enter Code field, and the game reads what lands in it literally. A Bizarre Run Enter Code pastes are judged one string at a time — three typing rules cover almost every redeem that fails here rather than at the door.",
+      "items": [
+        {
+          "body": "The field compares the string exactly as given: a capital stays a capital, and a lower-case letter in its place fails the match. Copy from the board rather than retype, so the casing comes from the source, not from memory.",
+          "title": "Codes are case-sensitive"
+        },
+        {
+          "body": "A space before or after the code is part of the string the field checks, and the field does not trim it away for you. The board's copy buttons never carry one; a manual retype might.",
+          "title": "Strip leading and trailing spaces"
+        },
+        {
+          "body": "The field takes a single code at a time. Paste the first code, press Redeem, let the reward land, then clear the box and paste the next — two codes in the box together redeem neither.",
+          "title": "One box, one paste, one Redeem"
+        }
+      ]
+    },
+    {
+      "id": "where-rewards-land",
+      "title": "Where redeemed rewards land",
+      "body": "A Bizarre Run redeem codes pay out the moment the Redeem press lands, in two places on screen. Cash goes to the counter beside the shop button — watch it tick up when a code grants cash. Item rewards — Stand Arrows, Rokakaka Fruits, Spin Tickets — go straight into your inventory or backpack, ready to use from their own slots. How much each code grants and what each item does once used is [the items page](/items/)'s job, dated and sourced per reward; this page stops at where the reward arrives."
+    },
+    {
       "body": "Three fixes clear almost every refusal, in this order. [The troubleshooting page](/why-codes-not-working/) walks each cause and its fix in full.",
       "id": "when-a-code-is-refused",
       "table": {
@@ -119,51 +143,13 @@
       "body": "The refusal fixes above stay on this page because they belong to the redeem moment. Everything past them — expiry windows, dated lists, competitor pages that still show retired codes — is diagnosed in [the failure guide](/why-codes-not-working/), cause by cause with its fix. When the diagnosis is done, [the code board](/) hands back the codes confirmed still working: filter to Working, press a row's copy button, and paste into the Enter Code box above."
     },
     {
-      "body": "Most sites' \"is it working?\" votes only count once you sign in to Roblox or Discord, so their vote columns sit empty for everyone else. Here you do not need an account to judge a code yourself: every row on [the codes page](/) carries both of its dated sources as links — for example, if one list retired 300KLIKES on Nov 22 and another still lists it working on Nov 27, both links are on the row with their dates. Open the two links, compare the dates, and you have checked the code exactly the way this table does. If what you see in the game disagrees, [tell us which code and what the game answered](/contact/) — no sign-in needed there either.",
-      "id": "verify-without-signing-in",
-      "items": [
-        {
-          "body": "Both lists behind the row, each with its own date, one tap away.",
-          "title": "Every row shows its dated sources"
-        },
-        {
-          "body": "Newer dated claim wins — the same rule the table applies, applied by you.",
-          "title": "Newest date wins"
-        },
-        {
-          "body": "No Roblox or Discord login; the report form takes the code and the game's answer.",
-          "title": "Report without an account"
-        }
-      ],
-      "title": "Check a code yourself without signing in"
-    },
-    {
-      "body": "Every step above is attributable to a dated, public source. Where two sources route differently — the lobby button against the shop — both are named rather than averaged.",
-      "id": "where-these-steps-come-from",
-      "items": [
-        {
-          "body": "The freshest full code list and redeem walkthrough. [tryhardguides.com/a-bizarre-run-codes](https://tryhardguides.com/a-bizarre-run-codes/)",
-          "title": "Try Hard Guides — Nov 27, 2026"
-        },
-        {
-          "body": "Code list rewrite and its redeem route. [pockettactics.com/a-bizarre-run](https://www.pockettactics.com/a-bizarre-run)",
-          "title": "Pocket Tactics — Nov 22, 2026"
-        },
-        {
-          "body": "Game facts, the source timeline and both redeem routes on record. [a-bizarre-run.wiki/codes](https://a-bizarre-run.wiki/codes/)",
-          "title": "A Bizarre Run Wiki — checked Nov 21, 2026"
-        }
-      ],
-      "title": "Where these steps come from"
-    },
-    {
       "id": "redeem-faq",
       "title": "FAQ: questions people ask about redeeming",
       "body": "",
       "faq": [
         {
           "question": "Why is there no Redeem button where the guide I read says it should be?",
-          "answer": "Two dated routes exist: Destructoid's walkthrough reaches the Codes button on the lobby's bottom rail, and Fandom's guide routes through the shop — passing through the shop screen, not spending anything there. The two disagree on the way in, not on whether the Codes button exists; each names its check date on [the sources list](#where-these-steps-come-from) above."
+          "answer": "Two dated routes exist: Destructoid's walkthrough reaches the Codes button on the lobby's bottom rail, and Fandom's guide routes through the shop — passing through the shop screen, not spending anything there. The two disagree on the way in, not on whether the Codes button exists — try one route, then the other, before assuming the game changed."
         },
         {
           "question": "The code works on another site's list but the game refuses it — now what?",
@@ -184,6 +170,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "A Bizarre Run Redeem Codes: How to Redeem, Step by Step",
-    "dateModified": "2026-12-12"
+    "dateModified": "2026-12-14"
   }
 }
