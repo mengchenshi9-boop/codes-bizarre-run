@@ -2,7 +2,7 @@
   "title": "A Bizarre Run Redeem Codes: How to Redeem, Step by Step",
   "description": "How to redeem A Bizarre Run codes: where the redeem entry sits in the game, five steps from lobby to reward, the Enter Code typing rules, three paste details, where redeemed rewards land, and where a refusal gets diagnosed.",
   "h1": "How to redeem A Bizarre Run codes",
-  "heroText": "The redeem entry, five steps inside the game and the three details that keep a paste clean — written from the game's own interface labels, with each claim linked to its dated source.",
+  "heroText": "The redeem entry, five steps inside the game and the three details that keep a paste clean, written from the game's own interface labels, with each claim linked to its dated source.",
   "ctas": [
     {
       "label": "Back to the working codes",
@@ -19,24 +19,24 @@
     {
       "id": "where-the-codes-entry-is",
       "title": "Where the redeem entry sits in the game",
-      "body": "Every A Bizarre Run redeem code goes into the same text field — labelled Enter Code — which the Codes button opens from the bottom rail of the lobby. What the game expects before that button answers is the prerequisites just below; the field itself is the target of every step that follows.",
+      "body": "Every A Bizarre Run redeem code goes into the same text field, labelled Enter Code, which the Codes button opens from the bottom rail of the lobby. What the game expects before that button answers is the prerequisites just below; the field itself is the target of every step that follows.",
       "items": [
         {
-          "body": "New accounts start in the tutorial. The redeem guides' steps all begin in the main lobby, so clear the tutorial races before you hunt for the button.",
+          "body": "New accounts start in the game's short tutorial. The redeem guides' steps all begin in the main lobby, so clear the tutorial races before you hunt for the button.",
           "title": "Finish the tutorial first"
         },
         {
-          "body": "The game unlocks its second stage after your first three races. Codes that grant Stand Arrows only make sense once a stand can be summoned — the walkthroughs assume you are there.",
+          "body": "The game unlocks stage two after your first three races. Codes that grant Stand Arrows only make sense once a stand can be summoned, and the walkthroughs assume you are there.",
           "title": "Race up to the second stage"
         },
         {
-          "body": "The Codes button sits at the bottom of the lobby screen. On a small phone it can sit below the fold — scroll down if you do not see it.",
+          "body": "The Codes button sits at the bottom of the lobby screen. On a small phone it can sit below the fold: scroll down if you do not see it.",
           "title": "Know where the button sits"
         }
       ]
     },
     {
-      "body": "The prerequisites come from the sources' walkthroughs, which all assume the same starting point — past the tutorial, in the lobby, with the second stage unlocked (Try Hard Guides, Nov 27; Pocket Tactics, Nov 22). They are one-time costs, so clear them once and every later code goes straight to the Enter Code field.",
+      "body": "The prerequisites come from the sources' walkthroughs, which all assume the same starting point: past the tutorial, in the lobby, with the second stage unlocked (Try Hard Guides, Nov 27; Pocket Tactics, Nov 22). They are one-time costs, so clear them once and every later code goes straight to the Enter Code field.",
       "id": "before-you-start",
       "title": "Before you start: what the walkthroughs assume"
     },
@@ -60,15 +60,15 @@
           "title": "Find the Codes button at the bottom of the screen"
         },
         {
-          "body": "A text field labelled Enter Code opens above the rail.",
+          "body": "Pressing Codes opens the game's codes menu, and a text field labelled Enter Code opens above the rail.",
           "title": "Press Codes to open the entry box"
         },
         {
-          "body": "Open [the home code board](/), filter to Working, and press a row's copy button — or the copy-all button above the table — to put the exact string on your clipboard. Every code there is dated and sourced, so what you paste is a verdict, not a guess.",
+          "body": "Open [the home code board](/), filter to Working, and press a row's copy button, or the copy-all button above the table, to put the exact string on your clipboard. Every code there is dated and sourced, so what you paste is a verdict, not a guess.",
           "title": "Copy a working code from the home code board"
         },
         {
-          "body": "Paste into the Enter Code field and press Redeem. Rewards land immediately — the Cash counter ticks up beside the shop button and items appear in your inventory.",
+          "body": "Paste into the Enter Code field and press Redeem. Rewards land immediately: the Cash counter ticks up beside the shop button and items appear in your inventory.",
           "title": "Paste the code and press Redeem"
         }
       ]
@@ -76,7 +76,7 @@
     {
       "id": "copy-without-mistakes",
       "title": "Three details that keep the paste from failing",
-      "body": "Most refusals that look like dead codes are paste slips. Three details prevent them — and if the paste is clean and the code still refuses, [the failure guide](/why-codes-not-working/) takes the diagnosis from there.",
+      "body": "Most refusals that look like dead codes are paste slips. Three details prevent them, and if the paste is clean and the code still refuses, [the failure guide](/why-codes-not-working/) takes the diagnosis from there.",
       "table": {
         "caption": "The three paste details and what each one prevents",
         "columns": ["Paste detail", "Why it matters"],
@@ -85,7 +85,7 @@
             "cells": ["Copy the code, never retype it", "The board's copy buttons put the exact string on the clipboard; retyping invites a trailing space or a swapped letter that fails silently."]
           },
           {
-            "cells": ["Match the box: capitals, no spaces", "Codes are case-sensitive — capital letters with no spaces ([A Bizarre Run Wiki, checked Nov 21](https://a-bizarre-run.wiki/codes/)). The Enter Code field does not trim or lower-case for you."]
+            "cells": ["Match the box: capitals, no spaces", "Codes are case-sensitive: capital letters with no spaces ([A Bizarre Run Wiki, checked Nov 21](https://a-bizarre-run.wiki/codes/)). The Enter Code field does not trim or lower-case for you."]
           },
           {
             "cells": ["Remember each code redeems once per account", "A code your account has redeemed before refuses a second time however perfectly it is pasted; take a fresh one from [the board's](/) Working rows instead."]
@@ -96,7 +96,7 @@
     {
       "id": "enter-code-typing",
       "title": "Typing the code into the Enter Code field",
-      "body": "Every A Bizarre Run how-to-redeem route ends at the same place: the Enter Code field, and the game reads what lands in it literally. A Bizarre Run Enter Code pastes are judged one string at a time — three typing rules cover almost every redeem that fails here rather than at the door.",
+      "body": "Every A Bizarre Run how-to-redeem route ends at the same place: the Enter Code field, and the game reads what lands in it literally. A Bizarre Run Enter Code pastes are judged one string at a time: three typing rules cover almost every redeem that fails here rather than at the door.",
       "items": [
         {
           "body": "The field compares the string exactly as given: a capital stays a capital, and a lower-case letter in its place fails the match. Copy from the board rather than retype, so the casing comes from the source, not from memory.",
@@ -107,7 +107,7 @@
           "title": "Strip leading and trailing spaces"
         },
         {
-          "body": "The field takes a single code at a time. Paste the first code, press Redeem, let the reward land, then clear the box and paste the next — two codes in the box together redeem neither.",
+          "body": "The field takes a single code at a time. Paste the first code, press Redeem, let the reward land, then clear the box and paste the next; two codes in the box together redeem neither.",
           "title": "One box, one paste, one Redeem"
         }
       ]
@@ -115,7 +115,7 @@
     {
       "id": "where-rewards-land",
       "title": "Where redeemed rewards land",
-      "body": "A Bizarre Run redeem codes pay out the moment the Redeem press lands, in two places on screen. Cash goes to the counter beside the shop button — watch it tick up when a code grants cash. Item rewards — Stand Arrows, Rokakaka Fruits, Spin Tickets — go straight into your inventory or backpack, ready to use from their own slots. How much each code grants and what each item does once used is [the items page](/items/)'s job, dated and sourced per reward; this page stops at where the reward arrives."
+      "body": "A Bizarre Run redeem codes pay out the moment the Redeem press lands, in two places on screen. Cash goes to the counter beside the shop button: watch it tick up when a code grants cash. Item rewards (Stand Arrows, Rokakaka Fruits, Spin Tickets) go straight into your inventory or backpack, ready to use from their own slots. How much each code grants and what each item does once used is [the items page](/items/)'s job, dated and sourced per reward; this page stops at where the reward arrives."
     },
     {
       "body": "Three fixes clear almost every refusal, in this order. [The troubleshooting page](/why-codes-not-working/) walks each cause and its fix in full.",
@@ -128,7 +128,7 @@
             "cells": ["Leave the game and rejoin", "A refused code is often a lobby sync glitch; rejoining reloads it."]
           },
           {
-            "cells": ["Re-copy from the codes table", "Codes are case-sensitive — re-paste with capitals and no spaces."]
+            "cells": ["Re-copy from the codes table", "Codes are case-sensitive: re-paste with capitals and no spaces."]
           },
           {
             "cells": ["Try Hard Guides' Nov 27 list", "Missing from that list means the code expired; this table drops dead codes within three days."]
@@ -140,7 +140,26 @@
     {
       "id": "if-the-code-is-still-refused",
       "title": "Still refused? The failure guide takes over from here",
-      "body": "The refusal fixes above stay on this page because they belong to the redeem moment. Everything past them — expiry windows, dated lists, competitor pages that still show retired codes — is diagnosed in [the failure guide](/why-codes-not-working/), cause by cause with its fix. When the diagnosis is done, [the code board](/) hands back the codes confirmed still working: filter to Working, press a row's copy button, and paste into the Enter Code box above."
+      "body": "The refusal fixes above stay on this page because they belong to the redeem moment. Everything past them (expiry windows, dated lists, competitor pages that still show retired codes) is diagnosed in [the failure guide](/why-codes-not-working/), cause by cause with its fix. When the diagnosis is done, [the code board](/) hands back the codes confirmed still working: filter to Working, press a row's copy button, and paste into the Enter Code box above."
+    },
+    {
+      "id": "where-these-steps-come-from",
+      "title": "Where these steps come from",
+      "body": "Every step above is attributable to a dated, public source. Where two sources route differently (the lobby button against the shop), both are named rather than averaged.",
+      "items": [
+        {
+          "title": "Try Hard Guides, Nov 27, 2026",
+          "body": "The freshest full code list and its redeem walkthrough. [tryhardguides.com/a-bizarre-run-codes](https://tryhardguides.com/a-bizarre-run-codes/)"
+        },
+        {
+          "title": "Pocket Tactics, Nov 22, 2026",
+          "body": "The list rewrite that added four codes in one pass, and its redeem route. [pockettactics.com/a-bizarre-run](https://www.pockettactics.com/a-bizarre-run)"
+        },
+        {
+          "title": "A Bizarre Run Wiki, checked Nov 21, 2026",
+          "body": "Game facts, the source timeline and both redeem routes on record. [a-bizarre-run.wiki/codes](https://a-bizarre-run.wiki/codes/)"
+        }
+      ]
     },
     {
       "id": "redeem-faq",
@@ -149,11 +168,11 @@
       "faq": [
         {
           "question": "Why is there no Redeem button where the guide I read says it should be?",
-          "answer": "Two dated routes exist: Destructoid's walkthrough reaches the Codes button on the lobby's bottom rail, and Fandom's guide routes through the shop — passing through the shop screen, not spending anything there. The two disagree on the way in, not on whether the Codes button exists — try one route, then the other, before assuming the game changed."
+          "answer": "Two dated routes exist: Destructoid's walkthrough reaches the Codes button on the lobby's bottom rail, and Fandom's guide routes through the shop, passing through the shop screen, not spending anything there. The two disagree on the way in, not on whether the Codes button exists: try one route, then the other, before assuming the game changed."
         },
         {
-          "question": "The code works on another site's list but the game refuses it — now what?",
-          "answer": "First the rejoin fix: leave the game and rejoin, then paste again — a lobby sync glitch refuses codes the table still calls working. If it still refuses, open both dated sources on [the board's](/) row for that code: the newer date decides, and if the newer list has dropped the code, it has expired. The full walk-through is on [the failure guide](/why-codes-not-working/)."
+          "question": "The code works on another site's list but the game refuses it: now what?",
+          "answer": "First the rejoin fix: leave the game and rejoin, then paste again; a lobby sync glitch refuses codes the table still calls working. If it still refuses, open both dated sources on [the board's](/) row for that code: the newer date decides, and if the newer list has dropped the code, it has expired. The full walk-through is on [the failure guide](/why-codes-not-working/)."
         },
         {
           "question": "How long does a redeem take?",
@@ -161,7 +180,7 @@
         },
         {
           "question": "Where do rewards go after the Redeem press?",
-          "answer": "Straight onto the account: the Cash counter beside the shop button ticks up for cash grants, and item rewards — Stand Arrows, Rokakaka Fruits, Spin Tickets — land in your inventory, each used from its own slot ([how each item works](/items/))."
+          "answer": "Straight onto the account: the Cash counter beside the shop button ticks up for cash grants, and item rewards (Stand Arrows, Rokakaka Fruits, Spin Tickets) land in your inventory, each used from its own slot ([how each item works](/items/))."
         }
       ]
     }

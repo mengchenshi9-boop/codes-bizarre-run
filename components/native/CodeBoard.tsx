@@ -541,7 +541,7 @@ export function CodeBoard({ table, ui, updatesHref, discordHref }: Props) {
                           : fill(ui.copyShownCopied, { n: copyState.n })}
             {(copyState.kind === "success" || copyState.kind === "empty") &&
             copyState.peek ? (
-              <span className="copy-peek"> — {copyState.peek}</span>
+              <span className="copy-peek">: {copyState.peek}</span>
             ) : null}
           </p>
         ) : null}
@@ -567,7 +567,7 @@ export function CodeBoard({ table, ui, updatesHref, discordHref }: Props) {
                 <span>
                   {ui.statusStripPrefix} {rows.length} of {table.rows.length}
                 </span>
-                <span aria-hidden="true">{" — "}</span>
+                <span aria-hidden="true">{", "}</span>
               </>
             ) : null}
             <span>

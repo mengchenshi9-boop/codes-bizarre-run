@@ -35,7 +35,7 @@
         },
         {
           "title": "Anything else",
-          "body": "A bug, a feature idea, or a question about how the table is checked — write it plainly; there is no template to follow."
+          "body": "A bug, a feature idea, or a question about how the table is checked: write it plainly; there is no template to follow."
         }
       ],
       "image": {
@@ -48,7 +48,7 @@
     {
       "id": "limits",
       "title": "What this site cannot help with",
-      "body": "Account recovery for Roblox, lost in-game items and bans are Roblox and developer matters — this site holds no accounts and no game data about you, so there is nothing on our side to restore."
+      "body": "Account recovery for Roblox, lost in-game items and bans are Roblox and developer matters: this site holds no accounts and no game data about you, so there is nothing on our side to restore."
     }
   ],
   "schema": {

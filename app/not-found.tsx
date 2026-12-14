@@ -19,8 +19,8 @@ export default function NotFound() {
           <div className="container page-hero">
             <h1>That page does not exist</h1>
             <p className="lede">
-              The address has no page behind it. The codes table — every
-              working A Bizarre Run code with its reward, status and source —
+              The address has no page behind it. The codes table, with every
+              working A Bizarre Run code and its reward, status and source,
               is on the home page, and the guides cover redeeming, refused
               codes, items, the update log and Discord.
             </p>

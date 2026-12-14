@@ -1,8 +1,8 @@
 {
   "title": "A Bizarre Run Code Not Working? Why and How to Fix It",
-  "description": "Why an A Bizarre Run code stops working: casing slips, one-time limits, locked prerequisites and fast expiry — each cause with its fix, expired codes explained, every verdict checked against dated sources.",
+  "description": "Why an A Bizarre Run code stops working: casing slips, one-time limits, locked prerequisites and fast expiry, each cause with its fix, expired codes explained, every verdict checked against dated sources.",
   "h1": "Why your A Bizarre Run code is not working",
-  "heroText": "Start on the code table's status column — it answers most refusals in seconds — then four causes in the order to check them. The first three you can fix in a minute; the fourth is this site's job, dated so you can see how fresh the verdict is.",
+  "heroText": "Start on the code table's status column, which answers most refusals in seconds, then four causes in the order to check them. The first three you can fix in a minute; the fourth is this site's job, dated so you can see how fresh the verdict is.",
   "ctas": [
     {
       "label": "Back to the working codes",
@@ -17,32 +17,32 @@
   ],
   "sections": [
     {
-      "body": "The fastest answer to an A Bizarre Run code not working is one column away: [the code board](/) stamps every row Working, Expired or Unconfirmed, with the dated source behind the verdict on the row. Read the row's status and its date before you retype anything, then filter to Working and copy from there — what those three statuses mean is spelled out just below.",
+      "body": "The fastest answer to an A Bizarre Run code not working is one column away: [the code board](/) stamps every row Working, Expired or Unconfirmed, with the dated source behind the verdict on the row. Read the row's status and its date before you retype anything, then filter to Working and copy from there; what those three statuses mean is spelled out just below.",
       "id": "check-the-status-column",
       "items": [
         {
           "body": "A dated source names the code working and no newer source contradicts it.",
-          "title": "Working — dated and uncontested"
+          "title": "Working: dated and uncontested"
         },
         {
           "body": "A dated source retired the code and no newer source revives it.",
-          "title": "Expired — dated and uncontested"
+          "title": "Expired: dated and uncontested"
         },
         {
-          "body": "Only one source lists the code and none has checked it since; STAGE3FIX is that row today — Pocket Tactics named it on Nov 22 and no other list has mentioned it since.",
-          "title": "Unconfirmed — named once, never corroborated"
+          "body": "Only one source lists the code and none has checked it since; STAGE3FIX is that row today: Pocket Tactics named it on Nov 22 and no other list has mentioned it since.",
+          "title": "Unconfirmed: named once, never corroborated"
         }
       ],
       "title": "First: check the status column on the code table"
     },
     {
-      "body": "A status is a snapshot, not a verdict for good: rows move as the dated lists move. The [code changes log](/updates/) records every one of those moves with its date, newest first — an addition, a retirement or a re-check, each traced to the source that reported it.",
+      "body": "A status is a snapshot, not a verdict for good: rows move as the dated lists move. The [code changes log](/updates/) records every one of those moves with its date, newest first: an addition, a retirement or a re-check, each traced to the source that reported it.",
       "id": "what-the-statuses-mean",
       "items": [],
       "title": "How a row's status changes"
     },
     {
-      "body": "Expired codes keep appearing on other sites' \"working\" lists for a simple reason: those lists are copied from each other and only updated when someone remembers. A list dated Nov 9 that nobody has touched since still shows 100KLIKES as working, even though both fresher lists have dropped it. This table takes the opposite rule — the newest dated claim wins — and every verdict on it names its source and its date, so you can see how fresh each answer is instead of trusting a page with no date at all. That is also how an A Bizarre Run expired codes list survives on a competitor's page: each entry was true on the day it was written, and nothing re-checks it afterwards.",
+      "body": "Expired codes keep appearing on other sites' \"working\" lists for a simple reason: those lists are copied from each other and only updated when someone remembers. A list dated Nov 9 that nobody has touched since still shows 100KLIKES as working, even though both fresher lists have dropped it. This table takes the opposite rule, the newest dated claim wins, and every verdict on it names its source and its date, so you can see how fresh each answer is instead of trusting a page with no date at all. That is also how an A Bizarre Run expired codes list survives on a competitor's page: each entry was true on the day it was written, and nothing re-checks it afterwards.",
       "id": "why-expired-still-listed",
       "items": [
         {
@@ -77,7 +77,7 @@
           "title": "Prerequisites not cleared"
         },
         {
-          "body": "Milestone and event codes rotate without warning. 100KLIKES was listed working by Sportskeeda on Nov 9; both newer lists have since dropped it, so the table marks it expired — under a fortnight from working to gone. If you play irregularly, redeem a working code the day you find it rather than saving it for later.",
+          "body": "Milestone and event codes rotate without warning. 100KLIKES was listed working by Sportskeeda on Nov 9; both newer lists have since dropped it, so the table marks it expired: under a fortnight from working to gone. If you play irregularly, redeem a working code the day you find it rather than saving it for later.",
           "title": "The code expired"
         }
       ],
@@ -88,11 +88,11 @@
       "id": "two-step-self-check",
       "items": [
         {
-          "body": "First, look at the date on whichever list you are reading. A list with no date, or one older than the newest list you can find, is working from stale information — assume its verdicts are behind. The [codes page](/) shows a date next to every source it cites.",
+          "body": "First, look at the date on whichever list you are reading. A list with no date, or one older than the newest list you can find, is working from stale information; assume its verdicts are behind. The [codes page](/) shows a date next to every source it cites.",
           "title": "Step 1: check the date first"
         },
         {
-          "body": "Second, open both dated sources behind the row and read what each says. When they agree, the verdict is solid; when they disagree — as with 300KLIKES, retired by Pocket Tactics on Nov 22 but still listed by Try Hard Guides on Nov 27 — the newer date wins until something newer still says otherwise. That is the same rule this table applies, so checking it yourself takes the site out of the equation entirely.",
+          "body": "Second, open both dated sources behind the row and read what each says. When they agree, the verdict is solid; when they disagree (as with 300KLIKES, retired by Pocket Tactics on Nov 22 but still listed by Try Hard Guides on Nov 27), the newer date wins until something newer still says otherwise. That is the same rule this table applies, so checking it yourself takes the site out of the equation entirely.",
           "title": "Step 2: compare both sources"
         }
       ],
@@ -105,7 +105,7 @@
       "title": "When two sources disagree"
     },
     {
-      "body": "Two of the four causes above — a paste slip and a one-time limit — are settled by how the code gets from the table into the game, and that part belongs to the [redeem guide](/redeem/): the five in-game steps, the three details that keep a paste clean (copy, never retype; capitals, no spaces; once per account) and the rejoin fix for a lobby sync glitch. The cross-links run both ways, so a refusal that survives a clean paste comes back here for the cause-by-cause diagnosis without losing the thread.",
+      "body": "Two of the four causes above (a paste slip and a one-time limit) are settled by how the code gets from the table into the game, and that part belongs to the [redeem guide](/redeem/): the five in-game steps, the three details that keep a paste clean (copy, never retype; capitals, no spaces; once per account) and the rejoin fix for a lobby sync glitch. The cross-links run both ways, so a refusal that survives a clean paste comes back here for the cause-by-cause diagnosis without losing the thread.",
       "id": "copy-the-code-right",
       "title": "The copy method lives in the redeem guide"
     },
@@ -135,15 +135,15 @@
       "items": [
         {
           "body": "The freshest full list, including its redeem notes. [tryhardguides.com/a-bizarre-run-codes](https://tryhardguides.com/a-bizarre-run-codes/)",
-          "title": "Try Hard Guides — Nov 27, 2026"
+          "title": "Try Hard Guides, Nov 27, 2026"
         },
         {
           "body": "The list rewrite and its expiry calls. [pockettactics.com/a-bizarre-run](https://www.pockettactics.com/a-bizarre-run)",
-          "title": "Pocket Tactics — Nov 22, 2026"
+          "title": "Pocket Tactics, Nov 22, 2026"
         },
         {
           "body": "Casing rules, one-use-per-account and the source timeline. [a-bizarre-run.wiki/codes](https://a-bizarre-run.wiki/codes/)",
-          "title": "A Bizarre Run Wiki — checked Nov 21, 2026"
+          "title": "A Bizarre Run Wiki, checked Nov 21, 2026"
         }
       ],
       "title": "Where these causes come from",
@@ -157,11 +157,11 @@
     },
     {
       "question": "Why does my code say invalid even though I copied it exactly?",
-      "answer": "Two different causes look identical. One is an entry slip: a trailing space or a lowercase letter fails silently, so re-copy from the table instead of retyping. The other is a code you have already redeemed — codes work once per account, and a redeemed code refuses a second time however perfectly you type it."
+      "answer": "Two different causes look identical. One is an entry slip: a trailing space or a lowercase letter fails silently, so re-copy from the table instead of retyping. The other is a code you have already redeemed: codes work once per account, and a redeemed code refuses a second time however perfectly you type it."
     },
     {
       "question": "Can I redeem a code on a new account?",
-      "answer": "Yes, if the code still works and this account has never used it: the once-per-account limit counts redemptions, so a fresh account can redeem a code your old one never did. The prerequisites still apply, though — finish the tutorial and unlock the second stage first, or the game refuses the code even on a new account."
+      "answer": "Yes, if the code still works and this account has never used it: the once-per-account limit counts redemptions, so a fresh account can redeem a code your old one never did. The prerequisites still apply, though: finish the tutorial and unlock the second stage first, or the game refuses the code even on a new account."
     }
   ],
   "schema": {

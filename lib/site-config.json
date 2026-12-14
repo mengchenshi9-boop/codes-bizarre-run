@@ -1,5 +1,5 @@
 {
-  "title": "A Bizarre Run Codes — Working Codes Every Row Sourced",
+  "title": "A Bizarre Run Codes: Working Codes Every Row Sourced",
   "description": "Every A Bizarre Run code in one board: working, expired and unconfirmed rows, each dated and linked to the source that named it. Copy in one tap, free, no login.",
   "brandName": "Codes Bizarre Run",
   "domain": "codes-bizarre-run.shipsite-preview.dev",
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Codes Bizarre Run — Working Codes, Checked Dec 5, 2026",
-      "description": "Every working A Bizarre Run code as of December 5, 2026, each with its reward, status and source — plus how to redeem codes and why codes stop working.",
+      "title": "Codes Bizarre Run: Working Codes, Checked Dec 5, 2026",
+      "description": "Every working A Bizarre Run code as of December 5, 2026, each with its reward, status and source, plus how to redeem codes and why codes stop working.",
       "index": true,
       "canonical": "/",
       "navLabel": "Codes",
@@ -75,7 +75,7 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy Policy — Codes Bizarre Run",
+      "title": "Privacy Policy: Codes Bizarre Run",
       "description": "Privacy Policy for Codes Bizarre Run: data practices, commitments, and how to reach the operator.",
       "index": false,
       "canonical": "/privacy/",
@@ -103,7 +103,7 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms of Service — Codes Bizarre Run",
+      "title": "Terms of Service: Codes Bizarre Run",
       "description": "Terms of Service for Codes Bizarre Run: data practices, commitments, and how to reach the operator.",
       "index": false,
       "canonical": "/terms/",
@@ -188,7 +188,7 @@
       "path": "/items/",
       "contentKey": "items",
       "title": "A Bizarre Run Items and What They Do",
-      "description": "What A Bizarre Run codes give you: Cash, Stand Arrows, Shiny Stand Arrows, Rokakaka Fruits and Spin Tickets — what each does and which dated codes granted them.",
+      "description": "What A Bizarre Run codes give you: Cash, Stand Arrows, Shiny Stand Arrows, Rokakaka Fruits and Spin Tickets, what each does and which dated codes granted them.",
       "index": true,
       "canonical": "/items/",
       "navLabel": "Items",
@@ -271,7 +271,7 @@
     {
       "path": "/about/",
       "contentKey": "about",
-      "title": "About Codes Bizarre Run — An A Bizarre Run Codes Site",
+      "title": "About Codes Bizarre Run: An A Bizarre Run Codes Site",
       "description": "Codes Bizarre Run is an independent A Bizarre Run codes site: how the code table is checked, which dated sources it watches, and how to report a bad code.",
       "index": true,
       "canonical": "/about/",
@@ -402,7 +402,7 @@
     "firstScreenBrief": "",
     "brandVoice": {
       "headline": "Fifteen codes still work.",
-      "lede": "Every A Bizarre Run code in one checked table — copy a working code in one tap, free, no login."
+      "lede": "Every A Bizarre Run code in one checked table: copy a working code in one tap, free, no login."
     },
     "signatureObject": "",
     "subjectInventory": []
