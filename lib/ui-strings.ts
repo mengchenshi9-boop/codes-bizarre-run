@@ -1,7 +1,7 @@
 // The site's chrome and tool words, by key, in the site's language.
 // Pages call uiStringsFor(config.language) and pass the result to client
 // components as props; a client component never imports site-config.
-// Every value is plain serializable data — strings only. Counts are
+// Every value is plain serializable data: strings only. Counts are
 // composed at the call site with fill(): a function value in this object
 // would fail the server→client prop serialization at prerender.
 
@@ -121,10 +121,10 @@ const en: UiStrings = {
   copyRow: "Copy",
   copyRowAria: "Copy code {code}",
   copied: "Copied ✓",
-  rowCopiedLine: "Copied {code} — paste it into the game's Enter Code box.",
+  rowCopiedLine: "Copied {code}; paste it into the game's Enter Code box.",
   copyFailed: "Press Ctrl+C",
   copyAllFailed:
-    "Copy didn't go through — the browser refused the clipboard. Nothing was copied; tap a code chip, then press Ctrl+C (or ⌘C).",
+    "Copy didn't go through: the browser refused the clipboard. Nothing was copied; tap a code chip, then press Ctrl+C (or ⌘C).",
   copyFailedHint:
     "Your browser refused the clipboard write. The code is selected in its chip; press Ctrl+C (or ⌘C) to copy it.",
   copyAllLabel: "Copy all {n} working codes",
@@ -141,13 +141,13 @@ const en: UiStrings = {
   copyShownCopiedAgain: "Copied {n} shown codes again ✓",
   copyWorkingLabel: "Copying…",
   copyWorking: "Copying {n} codes…",
-  copyEmptyAll: "The search box is empty — copied all {n} working codes",
-  copyEmptyShown: "The search box is empty — copied all {n} shown codes",
-  copyEmptyOne: "The search box is empty — copied the 1 shown code",
-  copyEmptyAllAgain: "The search box is empty — copied all {n} working codes again",
-  copyEmptyShownAgain: "The search box is empty — copied all {n} shown codes again",
-  copyEmptyOneAgain: "The search box is empty — copied the 1 shown code again",
-  copyNothing: "Nothing to copy — no codes match this filter.",
+  copyEmptyAll: "The search box is empty: copied all {n} working codes",
+  copyEmptyShown: "The search box is empty: copied all {n} shown codes",
+  copyEmptyOne: "The search box is empty: copied the 1 shown code",
+  copyEmptyAllAgain: "The search box is empty: copied all {n} working codes again",
+  copyEmptyShownAgain: "The search box is empty: copied all {n} shown codes again",
+  copyEmptyOneAgain: "The search box is empty: copied the 1 shown code again",
+  copyNothing: "Nothing to copy: no codes match this filter.",
   notWorking: "Not working?",
   reportTitle: "Report a code that failed",
   statusWorking: "Working",
@@ -155,7 +155,7 @@ const en: UiStrings = {
   statusUnconfirmed: "Unconfirmed",
   rowShownAria: "Showing {shown} of {total} rows",
   closingLine:
-    "Codes can die overnight — Codes Bizarre Run re-checks the board about every three days.",
+    "Codes can die overnight; Codes Bizarre Run re-checks the board about every three days.",
   closingCta: "Copy a code from the board",
   emptyTitle: "No codes match this filter",
   emptyBody: "Clear the search box or pick another status to see the full table.",
@@ -167,12 +167,12 @@ const en: UiStrings = {
   jumpWhy: "Why codes fail",
   jumpUpdates: "Update log",
   watchUpdatesLink: "See what changed since the last check",
-  conflictCaption: "Each band is one list's own dated position — newest first.",
+  conflictCaption: "Each band is one list's own dated position, newest first.",
   boardLegendCaption: "The row colors the codes board uses.",
   watchDiscordLink: "Where new codes drop first",
   watchCaption:
-    "New codes are announced in community channels first — the watch list below points you at where.",
-  emptyWorkingIntro: "No code is marked working right now — ",
+    "New codes are announced in community channels first; the watch list below points you at where.",
+  emptyWorkingIntro: "No code is marked working right now: ",
   emptyWorkingUpdates: "see what changed since the last check",
   emptyWorkingDiscord: "where new codes drop first",
   ledgerHeadSource: "Source, with date",
@@ -192,7 +192,7 @@ const en: UiStrings = {
   fieldName: "Name",
   fieldNameOptional: " (optional)",
   fieldEmail: "Email",
-  fieldEmailNote: "Required — replies go here.",
+  fieldEmailNote: "Required; replies go here.",
   fieldMessage: "Message",
   messagePlaceholder: "Which code, what the game said, and when you tried it",
   formSubmit: "Send message",
