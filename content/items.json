@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "Cash",
-          "body": "The shop currency. 10MINDELAY granted 2,000 (working, Nov 27, named by both current lists); STAGE3FIX is unconfirmed: one list names the code, none itemises a reward. 300KLIKES, D4C and RELEASE also grant it, and no dated source totals those amounts, so the breakdown table keeps their wording rather than a figure. Every grant arrives as free cash: the code pays it, not your Robux."
+          "body": "The shop currency. 10MINDELAY granted 2,000 (working, Nov 27, named by both current lists); STAGE3FIX is unconfirmed: one list names the code, none itemises a reward. 300KLIKES, D4C and RELEASE also grant it, and no dated source totals those amounts, so the breakdown table keeps their wording rather than a figure. Every grant arrives as free cash: the code pays it, not your Robux. Of the three reward kinds on this page, cash is the only one the game tracks as a number you can watch grow, which is what makes the a bizarre run items table worth rechecking after each dated update."
         },
         {
           "title": "Stand Arrows",
@@ -211,7 +211,7 @@
       "items": [
         {
           "title": "Stand Arrows: roll a stand",
-          "body": "What to keep and what to spend: arrows arrive two at a time beside the fruits, so a milestone redeem leaves a stockpile. Spend a plain arrow on the next roll; the shiny arrow is the spend you think about first, and 300KLIKES granted 1 (working, Nov 27), QOLUPD granted 1 beside a Rokakaka Fruit (Try Hard Guides, Nov 27 and Pocket Tactics, Nov 22)."
+          "body": "What to keep and what to spend: arrows arrive two at a time beside the fruits, so a milestone redeem leaves a stockpile. Spend a plain arrow on the next roll; the shiny arrow is the spend you think about first, and 300KLIKES granted 1 (working, Nov 27), QOLUPD granted 1 beside a Rokakaka Fruit (Try Hard Guides, Nov 27 and Pocket Tactics, Nov 22). A few older write-ups word the reward as strange arrows instead of naming the type; both current lists itemise plain and Shiny Stand Arrows, so each row keeps its source's wording."
         },
         {
           "title": "The A Bizarre Run Rokakaka fruit: reset and reroll",
@@ -253,7 +253,7 @@
       "faq": [
         {
           "question": "Which code grants the most items right now?",
-          "answer": "150KLIKES: 2 Rokakaka Fruits, 2 Stand Arrows and 1 Spin Ticket in one redeem, named by Try Hard Guides' Nov 27 list and Pocket Tactics' Nov 22 list alike."
+          "answer": "150KLIKES: 2 Rokakaka Fruits, 2 Stand Arrows and 1 Spin Ticket in one redeem, named by Try Hard Guides' Nov 27 list and Pocket Tactics' Nov 22 list alike. Few other codes hand over that many A Bizarre Run items in one redeem, which is what makes that row the first check after every dated update."
         },
         {
           "question": "What does \"Freebies\" mean in the breakdown table?",
@@ -272,7 +272,7 @@
     {
       "id": "back-to-code-board",
       "title": "Back to the code board: copy the working codes in one tap",
-      "body": "That is the whole loop this page serves: read the rewards breakdown above, then go back to [the home code board](/), filter to Working, and press the copy button, which copies the working codes in one tap for pasting into the game's Enter Code box. The [redeem guide](/redeem/) walks the five in-game steps, and the [update log](/updates/) shows how fresh each verdict is."
+      "body": "That is the whole loop this page serves: read the rewards breakdown above, then go back to [the home code board](/), filter to Working, and press the copy button, which copies the working codes in one tap for pasting into the game's Enter Code box. When a bizarre run items list changes a grant, the dated check on the home board is what confirms it before an amount here moves. The [redeem guide](/redeem/) walks the five in-game steps, and the [update log](/updates/) shows how fresh each verdict is."
     }
   ],
   "schema": {
