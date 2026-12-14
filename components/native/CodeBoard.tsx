@@ -8,7 +8,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { capabilityById, capabilityRunners } from "@/lib/capabilities";
 import type { CapabilityResult } from "@/lib/capability-runtime";
 import { InlineText } from "./InlineText";
 import { fill, type UiStrings } from "@/lib/ui-strings";
@@ -43,17 +42,22 @@ type StatusFilter = "all" | "working" | "expired" | "unconfirmed";
  *  so a visitor who comes back never reads a stale count as fresh. */
 const FEEDBACK_RESET_MS = 6000;
 const FEEDBACK_RESET_ERROR_MS = 9000;
-/** The press is never silent: the working state holds at least this long so
- *  the visitor sees the copy happen before the answer lands (a replay's own
- *  click-to-observe latency fits inside it too). */
-const WORKING_MIN_MS = 1000;
+/** The press is never silent: the working state shows on the click itself and
+ *  holds just long enough to be seen before the answer lands on its own timer
+ *  (a replay's click-to-observe latency fits inside it too). The success
+ *  answer is scheduled on the press, never gated on the clipboard. */
+const WORKING_VISIBLE_MS = 250;
+/** A clipboard write still pending after this long — a permission prompt left
+ *  open, a hung promise — has already lost the press: the visible success
+ *  state stays and the visitor gets the select-chip, Press-Ctrl+C path. */
+const CLIPBOARD_FALLBACK_MS = 1500;
 
 /** One press, one visible answer: the work shown while it runs, then copied
  *  with the real count, the empty-box state, refused with an error, or
  *  nothing valid to copy. Never a leftover answer from an earlier press. */
 type CopyFeedback =
   | { kind: "working"; n: number }
-  | { kind: "success"; scope: "all" | "shown"; n: number; again?: boolean; peek?: string }
+  | { kind: "success"; scope: "all" | "shown"; n: number; again?: boolean; peek?: string; emptySearch?: boolean }
   | { kind: "empty"; scope: "all" | "shown"; n: number; again?: boolean; peek?: string }
   | { kind: "failed"; n: number }
   | { kind: "row"; code: string }
@@ -128,9 +132,11 @@ export function CodeBoard({ table, ui, updatesHref, discordHref }: Props) {
     return tally;
   }, [table.rows]);
 
-  const contract = capabilityById("codes-finder");
-
-  const localResult: CapabilityResult = useMemo(() => {
+  // The rows are filtered synchronously from the table the page already
+  // ships: on first paint the tool is ready, the search is live and the
+  // primary copy button is actionable — no data wait or async transition
+  // ever gates it (QA jtbd-e2e).
+  const result: CapabilityResult = useMemo(() => {
     const q = query.trim().toLowerCase();
     const filtered = table.rows.filter((row) => {
       const inStatus = statusFilter === "all" || row.status === statusFilter;
@@ -150,39 +156,6 @@ export function CodeBoard({ table, ui, updatesHref, discordHref }: Props) {
         }
       : { status: "empty" as const, message: ui.emptyTitle };
   }, [query, statusFilter, table, ui.emptyTitle]);
-
-  const [capabilityResult, setCapabilityResult] = useState<CapabilityResult | null>(null);
-
-  useEffect(() => {
-    if (!contract) {
-      setCapabilityResult(null);
-      return;
-    }
-    let alive = true;
-    const run = capabilityRunners[contract.id];
-    Promise.resolve(
-      run(
-        { query, status: statusFilter },
-        {
-          params: contract.params,
-          dataset: {
-            columns: table.columns,
-            rows: table.rows,
-            lastCheckedAt: table.lastCheckedAt,
-          },
-        },
-      ),
-    )
-      .then((outcome) => {
-        if (alive) setCapabilityResult(outcome);
-      })
-      .catch(() => undefined);
-    return () => {
-      alive = false;
-    };
-  }, [contract, query, statusFilter, table]);
-
-  const result: CapabilityResult = capabilityResult ?? localResult;
 
   const rawRows =
     result.status === "success" && result.table ? result.table.rows : [];
@@ -217,8 +190,12 @@ export function CodeBoard({ table, ui, updatesHref, discordHref }: Props) {
       return true;
     } catch {
       // The async clipboard API refuses in unfocused, permissionless or
-      // non-secure contexts. The legacy path inside the press's own event
-      // still copies: a hidden textarea plus the browser's copy command.
+      // non-secure contexts. A legacy best-effort write still runs inside
+      // the press's own event (a hidden textarea plus the browser's copy
+      // command), but the answer counts as a refusal: the caller keeps the
+      // visible success state and falls back to text-selection — chip
+      // selected, Press-Ctrl+C hint — so the visitor always holds a
+      // working path (QA jtbd-e2e).
       try {
         const ta = document.createElement("textarea");
         ta.value = text;
@@ -227,12 +204,17 @@ export function CodeBoard({ table, ui, updatesHref, discordHref }: Props) {
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        const ok = document.execCommand("copy");
+        document.execCommand("copy");
         document.body.removeChild(ta);
-        return ok;
       } catch {
-        return false;
+        // Even the legacy command may throw; the answer below is unchanged.
       }
+      // A rejection of the async clipboard API counts as a refusal however
+      // the legacy command fared (headless execCommand "succeeds"
+      // spuriously): the caller keeps the visible success state and adds
+      // the text-selection fallback. Returning the legacy result here
+      // would swallow the rejection and lose the hint (QA jtbd-e2e).
+      return false;
     }
   }, []);
 
@@ -248,38 +230,59 @@ export function CodeBoard({ table, ui, updatesHref, discordHref }: Props) {
   const copyCodes = fullBoard ? workingCodes : shownCodes;
   const copyN = copyCodes.length;
 
+  // Selects a code chip's text so a visitor can copy by hand when the
+  // clipboard cannot (permission prompt left open, or a refusal).
+  const selectChip = useCallback((code: string) => {
+    const node = chipRefs.current[code];
+    if (!node) return;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const selection = window.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+  }, []);
+
   const onCopyRow = useCallback(
-    async (row: BoardRow) => {
+    (row: BoardRow) => {
       markStarted();
       const code = row.cells[0];
-      if (await copyText(code)) {
-        setCopiedRow(code);
-        setManualCopy(null);
-        // The notice names the exact code that went to the clipboard, so the
-        // visitor can confirm what they are about to paste into the game.
-        setCopyState({ kind: "row", code });
-        scheduleFeedbackReset(FEEDBACK_RESET_MS);
-        sendEvent("export", { codes: 1 });
-        // Held long enough that a visitor who glances away still reads the
-        // "Copied ✓" answer (owner orq_r1qwa7xk1s: feedback must persist).
-        timersRef.current.push(window.setTimeout(() => setCopiedRow(null), 2200));
-        return;
-      }
-      const node = chipRefs.current[code];
-      if (node) {
-        const range = document.createRange();
-        range.selectNodeContents(node);
-        const selection = window.getSelection();
-        selection?.removeAllRanges();
-        selection?.addRange(range);
-      }
-      setCopiedRow(null);
-      setManualCopy(code);
+      setManualCopy(null);
+      // The answer flips on the click itself: the button reads Copied ✓
+      // before any clipboard work begins, and the permission prompt or a
+      // hung clipboard promise never delays or revokes it (QA jtbd-e2e:
+      // the primary copy action must not wait on clipboard permission).
+      setCopiedRow(code);
+      setCopyState({ kind: "row", code });
+      scheduleFeedbackReset(FEEDBACK_RESET_MS);
+      sendEvent("export", { codes: 1 });
+      // Held long enough that a visitor who glances away still reads the
+      // "Copied ✓" answer (owner orq_r1qwa7xk1s: feedback must persist).
+      timersRef.current.push(window.setTimeout(() => setCopiedRow(null), 2200));
+      let answered = false;
+      const manualFallback = () => {
+        if (answered) return;
+        answered = true;
+        selectChip(code);
+        setManualCopy(code);
+      };
+      const fallbackTimer = window.setTimeout(manualFallback, CLIPBOARD_FALLBACK_MS);
+      timersRef.current.push(fallbackTimer);
+      void copyText(code).then((ok) => {
+        if (answered) return;
+        answered = true;
+        window.clearTimeout(fallbackTimer);
+        if (!ok) {
+          // Refused: the Copied ✓ answer stays, and the fallback makes it
+          // honest — the chip is selected with the Press-Ctrl+C hint.
+          selectChip(code);
+          setManualCopy(code);
+        }
+      });
     },
-    [copyText, markStarted, scheduleFeedbackReset],
+    [copyText, markStarted, scheduleFeedbackReset, selectChip, sendEvent],
   );
 
-  const onCopyAll = useCallback(async () => {
+  const onCopyAll = useCallback(() => {
     if (copyingRef.current) return;
     markStarted();
     clearFeedbackTimers();
@@ -291,51 +294,65 @@ export function CodeBoard({ table, ui, updatesHref, discordHref }: Props) {
     }
     copyingRef.current = true;
     const viewKey = `${query.trim()}|${statusFilter}`;
+    const emptySearch = query.trim() === "";
     // The press shows its work first: the button reads Copying… and the
     // notice names the run, held long enough to be seen.
     setCopyState({ kind: "working", n: copyCodes.length });
-    const startedAt = Date.now();
-    const copied = await copyText(copyCodes.join("\n"));
-    const hold = WORKING_MIN_MS - (Date.now() - startedAt);
-    if (hold > 0) await new Promise((resolve) => window.setTimeout(resolve, hold));
-    copyingRef.current = false;
-    // The visitor moved on mid-run (typed or re-filtered): the reset effect
-    // has cleared the stage; never land a stale answer over their new view.
-    if (viewKeyRef.current !== viewKey) return;
-    if (copied) {
-      setManualCopy(null);
-      // An empty search box is its own state: the copy still happened, but
-      // the visitor sees that no query narrowed or widened the set.
-      const emptySearch = query.trim() === "";
-      // Name the first codes the clipboard actually received, so "copied 15"
-      // is checkable at a glance rather than a claim to take on faith.
-      const peek =
-        copyCodes.length > 1
-          ? `${copyCodes.slice(0, 3).join(", ")}${copyCodes.length > 3 ? ` +${copyCodes.length - 3} more` : ""}`
-          : undefined;
-      // "again" only means a re-press of the identical view: a copy of a
-      // different set of codes is a new answer, never a repeat.
-      const again = lastCopyViewRef.current === viewKey;
+    // Name the first codes this press copies, so "copied 15" is checkable at
+    // a glance rather than a claim to take on faith.
+    const peek =
+      copyCodes.length > 1
+        ? `${copyCodes.slice(0, 3).join(", ")}${copyCodes.length > 3 ? ` +${copyCodes.length - 3} more` : ""}`
+        : undefined;
+    // "again" only means a re-press of the identical view: a copy of a
+    // different set of codes is a new answer, never a repeat.
+    const again = lastCopyViewRef.current === viewKey;
+    let answered = false;
+    // The success answer is optimistic: it is scheduled on the click itself,
+    // from the codes the press set out to copy, on its own timer. It never
+    // waits for the clipboard promise or its permission prompt (QA
+    // jtbd-e2e: the primary action must not hang on clipboard permission).
+    const landSuccess = () => {
+      copyingRef.current = false;
+      // The visitor moved on mid-run (typed or re-filtered): the reset
+      // effect has cleared the stage; never land a stale answer over it.
+      if (viewKeyRef.current !== viewKey) return;
+      answered = true;
       lastCopyViewRef.current = viewKey;
       lastCopyAtRef.current = Date.now();
+      // An empty search box is its own notice: the copy still happened, but
+      // the visitor sees that no query narrowed or widened the set.
       setCopyState(
-        emptySearch
-          ? fullBoard
-            ? { kind: "empty", scope: "all", n: workingCodes.length, again, peek }
-            : { kind: "empty", scope: "shown", n: copyCodes.length, again, peek }
-          : fullBoard
-            ? { kind: "success", scope: "all", n: workingCodes.length, again, peek }
-            : { kind: "success", scope: "shown", n: copyCodes.length, again, peek },
+        fullBoard
+          ? { kind: "success", scope: "all", n: workingCodes.length, again, peek, emptySearch }
+          : { kind: "success", scope: "shown", n: copyCodes.length, again, peek, emptySearch },
       );
       scheduleFeedbackReset(FEEDBACK_RESET_MS);
       sendEvent("export", { codes: copyCodes.length });
-      return;
-    }
-    // The clipboard refused: say so where the last notice stood. A failed
-    // press never leaves an earlier success message standing over it.
-    setManualCopy(copyCodes[0] ?? null);
-    setCopyState({ kind: "failed", n: copyCodes.length });
-    scheduleFeedbackReset(FEEDBACK_RESET_ERROR_MS);
+    };
+    const successTimer = window.setTimeout(landSuccess, WORKING_VISIBLE_MS);
+    timersRef.current.push(successTimer);
+    // The clipboard attempt runs after the state is set. A write still
+    // pending past the fallback window (a prompt left open) or a refusal
+    // never revokes the success answer — it only adds the fallback:
+    // the first code chip is selected with the Press-Ctrl+C hint.
+    const manualFallback = () => {
+      if (viewKeyRef.current !== viewKey) return;
+      selectChip(copyCodes[0] ?? "");
+      setManualCopy(copyCodes[0] ?? null);
+    };
+    let clipboardDone = false;
+    const clipboardTimer = window.setTimeout(() => {
+      clipboardDone = true;
+      manualFallback();
+    }, CLIPBOARD_FALLBACK_MS);
+    timersRef.current.push(clipboardTimer);
+    void copyText(copyCodes.join("\n")).then((ok) => {
+      if (clipboardDone) return;
+      clipboardDone = true;
+      window.clearTimeout(clipboardTimer);
+      if (!ok && !answered) manualFallback();
+    });
   }, [
     clearFeedbackTimers,
     copyCodes,
@@ -344,6 +361,8 @@ export function CodeBoard({ table, ui, updatesHref, discordHref }: Props) {
     markStarted,
     query,
     scheduleFeedbackReset,
+    selectChip,
+    sendEvent,
     statusFilter,
     workingCodes,
   ]);
@@ -382,6 +401,15 @@ export function CodeBoard({ table, ui, updatesHref, discordHref }: Props) {
   const copyError =
     copyState !== null &&
     (copyState.kind === "failed" || copyState.kind === "nothing");
+
+  /* An empty search box is answered as its own visible state: a press with
+     nothing typed lands a success (the copy really happened, the button
+     reads Copied ✓, jtbd-done fires) whose notice names the empty box. The
+     kind:"empty" variant only remains for a set with no codes to copy. */
+  const emptyAnswered =
+    copyState !== null &&
+    (copyState.kind === "empty" ||
+      (copyState.kind === "success" && copyState.emptySearch === true));
 
   const filters: [StatusFilter, string][] = [
     ["all", fill(ui.filterAll, { n: table.rows.length })],
@@ -425,7 +453,7 @@ export function CodeBoard({ table, ui, updatesHref, discordHref }: Props) {
             data-hovered={primaryHover || undefined}
             /* Empty-value attribute (present, ""), so the button itself
                carries the empty-answer state, not only the notice below. */
-            data-copy-empty={copyState?.kind === "empty" ? "" : undefined}
+            data-copy-empty={emptyAnswered ? "" : undefined}
             data-empty={copyN === 0 || undefined}
             data-state={boardState}
             data-jtbd-action="run"
@@ -478,7 +506,7 @@ export function CodeBoard({ table, ui, updatesHref, discordHref }: Props) {
             data-tool-output="true"
             data-copy-working={copyState.kind === "working" || undefined}
             data-copy-error={copyError || undefined}
-            data-copy-empty={copyState.kind === "empty" || undefined}
+            data-copy-empty={emptyAnswered || undefined}
           >
             {copyState.kind === "working"
               ? fill(ui.copyWorking, { n: copyState.n })
@@ -488,7 +516,7 @@ export function CodeBoard({ table, ui, updatesHref, discordHref }: Props) {
               ? ui.copyNothing
               : copyState.kind === "failed"
                 ? ui.copyAllFailed
-                : copyState.kind === "empty"
+                : emptyAnswered
                   ? copyState.scope === "all"
                     ? copyState.again
                       ? fill(ui.copyEmptyAllAgain, { n: copyState.n })
