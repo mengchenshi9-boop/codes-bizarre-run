@@ -223,14 +223,14 @@
         },
         {
           "title": "Cash: the shop currency",
-          "body": "What a balance buys: the starter horse, Spin Tickets and arena re-entries. The Cash counter next to the shop button shows the grant the moment a code lands."
+          "body": "What a balance buys: the starter horse, Spin Tickets and arena re-entries. The [redeem guide](/redeem/) covers where a balance comes from: type a working code in, no Robux needed."
         }
       ]
     },
     {
       "id": "where-this-comes-from",
       "title": "Where this comes from",
-      "body": "Reward descriptions come from the same dated sources as the code table. Confirming a claim yourself: redeem 10MINDELAY for 2,000 Cash (enough for the shop's starter horse) and the Cash counter next to the shop button shows the grant the moment a code lands.",
+      "body": "Reward descriptions come from the same dated sources as the code table. Confirming a claim yourself: redeem 10MINDELAY for 2,000 Cash (enough for the shop's starter horse) and check the amount against its row in the breakdown table above.",
       "items": [
         {
           "title": "Try Hard Guides, Nov 27, 2026",
