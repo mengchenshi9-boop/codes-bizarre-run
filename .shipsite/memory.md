@@ -28,7 +28,7 @@ _(none yet)_
 - 2026-11-27 · SVG label contrast on this dark site: the build checker measures svg <text> as the CSS color (inherited cream) over a raster average of the tiny text box, so thin gold glyphs on dark read as a gold-dark blend (#887a32) a — why: color-contrast-measured phone-390 flagged text[x=412] at 3.75:1; solid badge + dark ink passes under fill-based (9.3:1) and raster-average (≥5:1) models; the root cause was the .split squeeze, fixed the same round. (from run_53bc17a7-467)
 
 ## Open issues
-_(none yet)_
+- 2026-12-16 · 2026-12-16 03:16 UTC：新页「a bizarre run codes site」的建页运行因「线上源码与本轮基准不一致、无法确认会保留最新修改」停止，/a-bizarre-run-codes-site/ 线上仍 404；重试额度已用完，最早 2026-12-16 04:16 UTC 后可再试，业主回复「继续」即重新建页。线上首页完好（19 个码、核查日期 12 月 5 日），无内容丢失。 — why: 避免下轮直接重试覆盖最新线上版本，也避免误报页面已上线。 (from dijiang:turn_13c4c1ae3f534940a55f)
 
 ## Lessons
 - 2026-12-06 · The only stylesheet the site serves is components/native/recipe-styles.ts (emit-static-assets writes it to dist/__shipsite/static/recipe.css). app/guide.css is dead code — nothing imports or reads it, and edits there nev — why: run_c764f4b0-f68: the redeem-conditions table and FAQ accordion styles were written into app/guide.css, the built page rendered them unstyled, and QA blocked route-1:table-unstyled. Always style in recipe-styles.ts. (from run_c764f4b0-f68)
