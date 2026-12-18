@@ -368,7 +368,25 @@
     {
       "id": "how-we-decide",
       "title": "How each status is decided",
-      "body": "A row is only as good as its check. Every status on the board comes from a source, dated the day we read it. When two dated lists disagree, the newer list wins: the row keeps both claims linked so you can judge them yourself, and every check since November 9 sits in the [update log](/updates/). Codes Bizarre Run also keeps expired rows on the board with their last check date, so a code that stops working shows what changed instead of vanishing. What Working, Expired and Unconfirmed each require, and the three-day re-check behind them, is on the [about page](/about/)."
+      "body": "A row is only as good as its check: every status on the board comes from a source, dated the day we read it.",
+      "items": [
+        {
+          "title": "When two dated lists disagree, the newer list wins",
+          "body": "The row keeps both claims linked so you can judge them yourself."
+        },
+        {
+          "title": "Every check since November 9 sits in the update log",
+          "body": "Dated and linked to the source that reported it: [update log](/updates/)."
+        },
+        {
+          "title": "Expired rows stay on the board",
+          "body": "Kept with their last check date, so a code that stops working shows what changed instead of vanishing."
+        },
+        {
+          "title": "What Working, Expired and Unconfirmed each require",
+          "body": "The rules behind every status are on the [about page](/about/)."
+        }
+      ]
     },
     {
       "id": "when-sources-disagree",
@@ -384,7 +402,7 @@
     {
       "id": "next-code-watch",
       "title": "The next new code",
-      "body": "The game's own \"400K LIKES FOR A NEW CODE!\" promise has landed: 400KLIKES joined the board with the December 5, 2026 check, alongside UPDATE4, MIDWEEKUPDATE and UPDATE3. The next nodes to watch are the developer's next update push and the 450KLIKES milestone: when one drops, this table changes first and the update log records the date. Codes Bizarre Run re-checks the whole table about every three days, so a fresh code shows here within days of landing.",
+      "body": "The game's own \"400K LIKES FOR A NEW CODE!\" promise has landed: 400KLIKES joined the board with the December 5, 2026 check, alongside UPDATE4, MIDWEEKUPDATE and UPDATE3. The next nodes to watch are the developer's next update push and the 450KLIKES milestone: when one drops, this table changes first and the update log records the date. Codes Bizarre Run re-checks the whole table, so a fresh code shows here within days of landing.",
       "items": [
         {
           "title": "Where codes appear first",
