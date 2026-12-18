@@ -18,6 +18,7 @@
   "sections": [
     {
       "id": "where-the-codes-entry-is",
+      "variant": "list",
       "title": "Where the redeem entry sits in the game",
       "body": "Every A Bizarre Run redeem code goes into the same text field, labelled Enter Code, which the Codes button opens from the bottom rail of the lobby. What the game expects before that button answers is the prerequisites just below; the field itself is the target of every step that follows.",
       "items": [
@@ -144,6 +145,7 @@
     },
     {
       "id": "where-these-steps-come-from",
+      "variant": "list",
       "title": "Where these steps come from",
       "body": "Every step above is attributable to a dated, public source. Where two sources route differently (the lobby button against the shop), both are named rather than averaged.",
       "items": [

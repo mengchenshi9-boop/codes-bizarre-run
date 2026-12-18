@@ -5,7 +5,7 @@ import { InlineText } from "@/components/native/InlineText";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageSection } from "@/lib/content";
-import type { PageProps } from "@/components/native/page-parts";
+import { EntryList, type PageProps } from "@/components/native/page-parts";
 
 const LINK_HINTS: [RegExp, string][] = [
   [/rewards page/, "/items/"],
@@ -38,39 +38,18 @@ function LinkedText({ text }: { text: string }) {
 }
 
 function HowBlock({ section }: { section: PageSection }) {
-  const dot = (title: string) => {
-    const t = title.toLowerCase();
-    if (t.includes("expired")) return "expired";
-    if (t.includes("unconfirmed")) return "unconfirmed";
-    return "working";
-  };
   return (
     <section className="section" id={section.id}>
       <div className="container">
         <div className="section-head">
           <h2>{section.title}</h2>
         </div>
+        {/* One short lead sentence, then the rules as stacked scannable
+            entries — the 101-word lead paragraph read poorly at 1440px. */}
         <p className="section-lead">
           <LinkedText text={section.body} />
         </p>
-        {/* A three-card checkpoint row: a deliberately different shape from the
-            dated-claims band that follows it (owner orq_r1l82nc46s). */}
-        <dl className="defs how-defs">
-          {section.items?.map((item) => (
-            <div className="def-card" key={item.title}>
-              <dt>
-                <span
-                  className={`checkpoint checkpoint--${dot(item.title)}`}
-                  aria-hidden="true"
-                />
-                {item.title}
-              </dt>
-              <dd>
-                <InlineText text={item.body} />
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <EntryList items={section.items} />
       </div>
     </section>
   );
