@@ -63,7 +63,7 @@
     {
       "body": "Work down this list in order: a refused code is almost always one of these.",
       "id": "the-four-causes",
-      "variant": "list",
+      "variant": "numbered",
       "items": [
         {
           "body": "The entry box is exact: codes are capital letters with no spaces ([A Bizarre Run Wiki](https://a-bizarre-run.wiki/codes/)). Re-copy from the table instead of retyping; a trailing space or a lowercase letter fails silently.",
