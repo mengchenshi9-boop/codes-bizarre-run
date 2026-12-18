@@ -265,6 +265,10 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
             {s.items?.length ? (
               s.variant === "list" ? (
                 <EntryList items={s.items} />
+              ) : s.variant === "numbered" ? (
+                <Steps steps={s.items} />
+              ) : s.variant === "ledger" ? (
+                <Ledger items={s.items} />
               ) : (
                 <Cards items={s.items} two={s.items.length % 3 !== 0} />
               )

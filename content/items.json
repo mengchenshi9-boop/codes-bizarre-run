@@ -229,7 +229,7 @@
     },
     {
       "id": "where-this-comes-from",
-      "variant": "list",
+      "variant": "ledger",
       "title": "Where this comes from",
       "body": "Reward descriptions come from the same dated sources as the code table. Confirming a claim yourself: redeem 10MINDELAY for 2,000 Cash (enough for the shop's starter horse) and check the amount against its row in the breakdown table above.",
       "items": [
