@@ -31,7 +31,7 @@
         },
         {
           "title": "Look for a status per row",
-          "body": "A list that calls every code working, or one that never marks anything expired, is not being checked. Rows marked Unconfirmed are codes only one source lists so far."
+          "body": "A list that calls every code working, or one that never marks anything expired, is not being checked. A row marked Unconfirmed is one this site does not yet stand behind: STAGE3FIX is the only such code on the table today, and it is kept apart from the working codes until it is confirmed."
         },
         {
           "title": "Look for sources on the row",
