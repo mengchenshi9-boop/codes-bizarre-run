@@ -117,5 +117,11 @@
       "question": "Is any codes site official?",
       "answer": "No. Every A Bizarre Run codes site — including this one — is an unofficial fan reference. Codes themselves are published by the game's developers through their own channels; any site is at best a dated, sourced relay of those announcements."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "How to Pick a Good A Bizarre Run Codes Site: 3 Checks",
+    "dateModified": "2026-12-05"
+  }
 }

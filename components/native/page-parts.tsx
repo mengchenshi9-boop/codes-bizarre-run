@@ -50,6 +50,21 @@ export function PageShell({
 export function PageOpen({ content }: { content: PageContent }) {
   const ctas = content.ctas ?? [];
   const [primary, ...rest] = ctas;
+  const iso =
+    typeof content.schema?.dateModified === "string"
+      ? (content.schema.dateModified.match(/\d{4}-\d{2}-\d{2}/) ?? [])[0]
+      : undefined;
+  const lastUpdated = iso
+    ? {
+        iso,
+        label: new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC",
+        }),
+      }
+    : null;
   return (
     <div className="container">
       <div className="page-hero">
@@ -58,6 +73,11 @@ export function PageOpen({ content }: { content: PageContent }) {
           <div className="lede">
             <InlineText text={content.heroText} />
           </div>
+        ) : null}
+        {lastUpdated ? (
+          <p className="updated-stamp">
+            Last updated <time dateTime={lastUpdated.iso}>{lastUpdated.label}</time>
+          </p>
         ) : null}
         {primary ? (
           <div className="cta-row">
@@ -109,10 +129,16 @@ export function Cards({
 }
 
 /** Ordered step list for a real sequence a visitor follows. */
-export function Steps({ steps }: { steps?: PageSection["steps"] }) {
+export function Steps({
+  steps,
+  cards = false,
+}: {
+  steps?: PageSection["steps"];
+  cards?: boolean;
+}) {
   if (!steps?.length) return null;
   return (
-    <ol className="steps">
+    <ol className={cards ? "steps steps--cards" : "steps"}>
       {steps.map((st) => (
         <li key={st.title}>
           <h3>{st.title}</h3>
@@ -266,7 +292,7 @@ export function ContentSections({ sections }: { sections: PageSection[] }) {
               s.variant === "list" ? (
                 <EntryList items={s.items} />
               ) : s.variant === "numbered" ? (
-                <Steps steps={s.items} />
+                <Steps steps={s.items} cards />
               ) : s.variant === "ledger" ? (
                 <Ledger items={s.items} />
               ) : (
