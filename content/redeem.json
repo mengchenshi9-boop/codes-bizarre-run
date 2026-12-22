@@ -38,6 +38,33 @@
     },
     {
       "body": "The prerequisites come from the sources' walkthroughs, which all assume the same starting point: past the tutorial, in the lobby, with the second stage unlocked (Try Hard Guides, Nov 27; Pocket Tactics, Nov 22). They are one-time costs, so clear them once and every later code goes straight to the Enter Code field.",
+      "table": {
+        "caption": "The starting point every walkthrough assumes",
+        "columns": [
+          "Prerequisite",
+          "Why the walkthrough assumes it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Past the tutorial",
+              "New accounts start in the game's short tutorial; every redeem guide's steps begin in the main lobby."
+            ]
+          },
+          {
+            "cells": [
+              "Second stage unlocked",
+              "Stage two opens after your first three races; codes that grant Stand Arrows only make sense once a stand can be summoned."
+            ]
+          },
+          {
+            "cells": [
+              "In the lobby, Codes button in view",
+              "The Codes button sits at the bottom of the lobby screen; on a small phone it can sit below the fold."
+            ]
+          }
+        ]
+      },
       "id": "before-you-start",
       "title": "Before you start: what the walkthroughs assume"
     },
@@ -80,16 +107,28 @@
       "body": "Most refusals that look like dead codes are paste slips. Three details prevent them, and if the paste is clean and the code still refuses, [the failure guide](/why-codes-not-working/) takes the diagnosis from there.",
       "table": {
         "caption": "The three paste details and what each one prevents",
-        "columns": ["Paste detail", "Why it matters"],
+        "columns": [
+          "Paste detail",
+          "Why it matters"
+        ],
         "rows": [
           {
-            "cells": ["Copy the code, never retype it", "The board's copy buttons put the exact string on the clipboard; retyping invites a trailing space or a swapped letter that fails silently."]
+            "cells": [
+              "Copy the code, never retype it",
+              "The board's copy buttons put the exact string on the clipboard; retyping invites a trailing space or a swapped letter that fails silently."
+            ]
           },
           {
-            "cells": ["Match the box: capitals, no spaces", "Codes are case-sensitive: capital letters with no spaces ([A Bizarre Run Wiki, checked Nov 21](https://a-bizarre-run.wiki/codes/)). The Enter Code field does not trim or lower-case for you."]
+            "cells": [
+              "Match the box: capitals, no spaces",
+              "Codes are case-sensitive: capital letters with no spaces ([A Bizarre Run Wiki, checked Nov 21](https://a-bizarre-run.wiki/codes/)). The Enter Code field does not trim or lower-case for you."
+            ]
           },
           {
-            "cells": ["Remember each code redeems once per account", "A code your account has redeemed before refuses a second time however perfectly it is pasted; take a fresh one from [the board's](/) Working rows instead."]
+            "cells": [
+              "Remember each code redeems once per account",
+              "A code your account has redeemed before refuses a second time however perfectly it is pasted; take a fresh one from [the board's](/) Working rows instead."
+            ]
           }
         ]
       }
@@ -123,16 +162,28 @@
       "id": "when-a-code-is-refused",
       "table": {
         "caption": "Three fixes, in the order to try them",
-        "columns": ["Fix", "What it does"],
+        "columns": [
+          "Fix",
+          "What it does"
+        ],
         "rows": [
           {
-            "cells": ["Leave the game and rejoin", "A refused code is often a lobby sync glitch; rejoining reloads it."]
+            "cells": [
+              "Leave the game and rejoin",
+              "A refused code is often a lobby sync glitch; rejoining reloads it."
+            ]
           },
           {
-            "cells": ["Re-copy from the codes table", "Codes are case-sensitive: re-paste with capitals and no spaces."]
+            "cells": [
+              "Re-copy from the codes table",
+              "Codes are case-sensitive: re-paste with capitals and no spaces."
+            ]
           },
           {
-            "cells": ["Try Hard Guides' Nov 27 list", "Missing from that list means the code expired; this table drops dead codes within three days."]
+            "cells": [
+              "Try Hard Guides' Nov 27 list",
+              "Missing from that list means the code expired; this table drops dead codes within three days."
+            ]
           }
         ]
       },
