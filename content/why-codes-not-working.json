@@ -58,7 +58,42 @@
           "title": "Dates on every row"
         }
       ],
-      "title": "Why other sites still list expired codes as working"
+      "title": "Why other sites still list expired codes as working",
+      "table": {
+        "caption": "How 100KLIKES reads on three dated lists",
+        "columns": [
+          "List",
+          "Date",
+          "Says about 100KLIKES",
+          "What the board does with it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Sportskeeda",
+              "Nov 9, 2026",
+              "Working",
+              "Oldest claim; kept as the row's first dated source"
+            ]
+          },
+          {
+            "cells": [
+              "Pocket Tactics",
+              "Nov 22, 2026",
+              "Dropped",
+              "Newer claim: retired"
+            ]
+          },
+          {
+            "cells": [
+              "Try Hard Guides",
+              "Nov 27, 2026",
+              "Dropped",
+              "Newest claim decides: the row is marked Expired"
+            ]
+          }
+        ]
+      }
     },
     {
       "body": "Work down this list in order: a refused code is almost always one of these.",
@@ -103,7 +138,34 @@
       "body": "300KLIKES shows how the table handles a live disagreement: Pocket Tactics retired it on Nov 22, while Try Hard Guides' Nov 27 list keeps it working. The row shows both claims side by side and marks the code Working, because the newer dated claim wins until a newer one says otherwise.",
       "id": "when-two-sources-disagree",
       "items": [],
-      "title": "When two sources disagree"
+      "title": "When two sources disagree",
+      "table": {
+        "caption": "300KLIKES: two dated claims on one row",
+        "columns": [
+          "Source",
+          "Date",
+          "Its claim",
+          "Outcome on the board"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pocket Tactics",
+              "Nov 22, 2026",
+              "Retired",
+              "Older claim: linked on the row, not followed"
+            ]
+          },
+          {
+            "cells": [
+              "Try Hard Guides",
+              "Nov 27, 2026",
+              "Working",
+              "Newer dated claim wins: status Working"
+            ]
+          }
+        ]
+      }
     },
     {
       "body": "Two of the four causes above (a paste slip and a one-time limit) are settled by how the code gets from the table into the game, and that part belongs to the [redeem guide](/redeem/): the five in-game steps, the three details that keep a paste clean (copy, never retype; capitals, no spaces; once per account) and the rejoin fix for a lobby sync glitch. The cross-links run both ways, so a refusal that survives a clean paste comes back here for the cause-by-cause diagnosis without losing the thread.",

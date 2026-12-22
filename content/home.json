@@ -371,10 +371,6 @@
       "body": "A row is only as good as its check: every status on the board comes from a source, dated the day we read it.",
       "items": [
         {
-          "title": "When two dated lists disagree, the newer list wins",
-          "body": "The row keeps both claims linked so you can judge them yourself."
-        },
-        {
           "title": "Every check since November 9 sits in the update log",
           "body": "Dated and linked to the source that reported it: [update log](/updates/)."
         },
