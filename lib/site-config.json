@@ -295,6 +295,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/a-bizarre-run-codes-site/",
+      "contentKey": "a-bizarre-run-codes-site",
+      "role": "compare",
+      "title": "How to Pick a Good A Bizarre Run Codes Site: 3 Checks",
+      "description": "Three checks to judge any A Bizarre Run codes site: dated rewards, honest expired-code handling and sourced disputes, with a real disputed code as the example.",
+      "index": true,
+      "navLabel": "Choose a Codes Site",
+      "lastModified": "2026-12-22",
+      "canonical": "/a-bizarre-run-codes-site/"
     }
   ],
   "nav": [
@@ -322,6 +333,10 @@
         {
           "label": "Updates",
           "href": "/updates/"
+        },
+        {
+          "label": "Choose a Codes Site",
+          "href": "/a-bizarre-run-codes-site/"
         }
       ]
     }
@@ -1364,6 +1379,10 @@
         {
           "label": "Where codes drop",
           "href": "/discord/"
+        },
+        {
+          "label": "Choose a Codes Site",
+          "href": "/a-bizarre-run-codes-site/"
         }
       ]
     },
