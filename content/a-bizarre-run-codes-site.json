@@ -1,0 +1,121 @@
+{
+  "title": "How to Pick a Good A Bizarre Run Codes Site: 3 Checks",
+  "description": "Three checks to judge any A Bizarre Run codes site: dated rewards, honest expired-code handling and sourced disputes, with a real disputed code as the example.",
+  "h1": "What Makes a Good A Bizarre Run Codes Site",
+  "heroText": "Three standards separate a trustworthy codes site for A Bizarre Run from a stale one: every code names its reward, expired codes are removed or marked, and disputed codes show two dated sources side by side. Run these checks on any list before you copy from it.",
+  "ctas": [
+    {
+      "label": "Check the live board",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How to redeem",
+      "href": "/redeem/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "three-checks",
+      "title": "The three checks, in one look",
+      "body": "You do not need to read a codes article to judge it. Scan for these three things; if any is missing, find another list before you spend time copying.",
+      "items": [
+        {
+          "title": "1. Every code names its reward",
+          "body": "Each row should say what the code gives — cash, Stand Arrows, Rokakaka Fruits, Spin Tickets — in the site's own words. A code with no reward written is a row to skip: you cannot tell a typo from a real code, and the writer clearly did not check it."
+        },
+        {
+          "title": "2. Expired codes are removed or marked",
+          "body": "Working and expired codes are kept apart, each with its last checked date. A list that never lists an expired code is not a signal of accuracy — the big lists disagree about which codes have expired right now."
+        },
+        {
+          "title": "3. Disputes show two dated sources",
+          "body": "When two dated lists disagree, the better site shows both claims with their dates instead of hiding one, and you can click through to each source yourself."
+        }
+      ]
+    },
+    {
+      "id": "expired-codes-check",
+      "title": "Why an empty expired list proves nothing",
+      "body": "It feels cleaner when a site shows only working codes, but right now the big lists flatly contradict each other. Try Hard Guides says no code has expired, Pocket Tactics keeps an expired list, and Sportskeeda credits only part of the current set. At least two of those three are wrong at any moment. A site that quietly drops codes — or never marks one expired — gives you no way to see which side of the disagreement it took. A kept-apart expired section with its own last checked date is the honest shape, because it shows the site makes a call and lets you check when.",
+      "items": [
+        {
+          "title": "What honest handling looks like",
+          "body": "Two clearly separated lists, each row dated to its last check, and a note on any code that moved between them."
+        },
+        {
+          "title": "What to distrust",
+          "body": "One undated block of codes, no expired section at all, or a page-wide \"updated\" stamp standing in for per-row dates. A stale list is the most common reason a code fails — if one already has, the fixes are on [why codes are not working](/why-codes-not-working/)."
+        }
+      ]
+    },
+    {
+      "id": "disputed-codes",
+      "title": "When two sites disagree",
+      "body": "Disagreement between lists is normal: codes flip status, sources check at different times, and one list copies another without re-verifying. What separates a good site is what it does with the conflict. The better site shows both claims with their dates, side by side, and links each source so you can verify the dispute yourself. A site that silently shows only one claim — whichever it copied first — leaves you trusting a coin flip you cannot see. When you hit a disagreement on a list that hides it, open both sources yourself and prefer the newer dated claim.",
+      "items": [
+        {
+          "title": "Read the date, not the confidence",
+          "body": "A louder claim is not a newer one. The date each list was actually checked is the only thing that settles a dispute."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A real disputed code, worked through",
+      "body": "Here is the check in practice, using a dispute straight from this week's home board. On November 22, 2026, Pocket Tactics published a rewrite that retired 300KLIKES, WIRED, D4C and 150KLIKES. On November 27, 2026, the board read Try Hard Guides' updated list, which still carried all four as working — the newer dated claim. The board kept the four codes live and recorded the Pocket Tactics retirement as superseded, with both sources and both dates on the row. Nothing was erased: the older claim stays linked on the [update log](/updates/) so you can see exactly who said what, and when.",
+      "items": [
+        {
+          "title": "Input",
+          "body": "Two dated lists, one saying retired (Pocket Tactics, Nov 22), one saying working (Try Hard Guides, Nov 27)."
+        },
+        {
+          "title": "Output",
+          "body": "Code kept working, both sources shown, newer date wins, older claim preserved and linked. You can click through to either source before you copy — that is the whole standard."
+        }
+      ]
+    },
+    {
+      "id": "site-types",
+      "title": "How the three types of codes sites differ",
+      "body": "Most lists fall into one of three shapes, and each trades something away. Knowing which you are on tells you what to double-check before trusting a row.",
+      "items": [
+        {
+          "title": "News-site code lists",
+          "body": "Fast to pick up a new code, but the rows are often undated — one article-wide update stamp covers codes checked at very different times."
+        },
+        {
+          "title": "Dedicated codes sites",
+          "body": "Status and a last-checked date per row, so you can see how fresh each claim is; the trade-off is that depth of background per code varies."
+        },
+        {
+          "title": "Wikis",
+          "body": "The most background detail — what a reward does, when a code appeared — but slower to reflect a code that has just expired."
+        }
+      ]
+    },
+    {
+      "id": "after-checking",
+      "title": "After you have checked a list",
+      "body": "Once a code passes the three checks, take it from the [home board](/), filter by status and copy it in one tap, then redeem it through the game's Codes menu. The prerequisites and the button's position are on the [redeem guide](/redeem/), and what each reward actually grants is on the [items page](/items/) — neither is repeated here."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I trust a site with no expired codes listed?",
+      "answer": "Not on that basis alone. The big lists currently disagree about which codes have expired, so an empty expired section usually means the site never marks expiries — not that nothing has expired. Prefer a list that keeps expired codes visible with their own last checked date."
+    },
+    {
+      "question": "What should \"last checked\" mean?",
+      "answer": "It should mean the date a human or a fixed process actually confirmed each code's status — per row, not one stamp for the whole page. On this site the board is re-checked about every three days, and every change is recorded on the [update log](/updates/) so the stamp is something you can verify."
+    },
+    {
+      "question": "What do I do when two sites disagree?",
+      "answer": "Open both sources, find when each was last updated, and prefer the newer dated claim. If neither shows a date, treat the code as unverified and try it — the game will tell you. If it fails, the fixes are on [why codes are not working](/why-codes-not-working/)."
+    },
+    {
+      "question": "Is any codes site official?",
+      "answer": "No. Every A Bizarre Run codes site — including this one — is an unofficial fan reference. Codes themselves are published by the game's developers through their own channels; any site is at best a dated, sourced relay of those announcements."
+    }
+  ]
+}
